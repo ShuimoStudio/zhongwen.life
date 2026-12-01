@@ -66,7 +66,9 @@ more characters, clearer explanations. Keep the tone: calm, warm, unhurried.
 ## Support
 
 If Zhong Wen helped you, consider buying me a coffee — every cup keeps the
-audio server warm. ❤️ (links coming soon)
+audio server warm. ❤️
+
+**PayPal: 7107971@qq.com**
 
 ## License
 
