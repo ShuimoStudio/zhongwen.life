@@ -504,7 +504,8 @@ function patch(){var sec=document.getElementById('titles');if(!sec)return;
   var seal=li.querySelector('span');if(seal){var sc='grid h-11 w-11 flex-none place-items-center font-li text-2xl leading-none '+(ach?'bg-[#f0d68a] text-[#5c1914]':'border border-silk/40 text-silk/80');if(seal.className!==sc)seal.className=sc}
   var h3=li.querySelector('h3');if(h3)h3.classList.toggle('opacity-80',!ach)}
  var p=sec.querySelector('p[aria-live]');if(p){var nx=LV[want+1],need=nx?nx.need-meritScore:0;
-  var txt=nx?(need>0?('Next title: '+nx.zh+' — '+need+' more merit points.') :'Next title: '+nx.zh+' — almost there.'):'There is no higher title. The library is yours.';
+  var __en=(function(){try{var v=localStorage.getItem('zw.lang');if(v==='en')return true;if(v==='zh')return false}catch(e){}return document.documentElement.classList.contains('zw-op-en')})();
+  var txt=nx?(__en?(need>0?('Next title: '+nx.en+' — '+need+' more merit points.') :'Next title: '+nx.en+' — almost there.'):(need>0?('下一称号：'+nx.zh+'——还差 '+need+' 功勋点'):'下一称号：'+nx.zh+'——就差一步')):(__en?'There is no higher title. The library is yours.':'已是最高称号。图书馆归你了。');
   if(p.textContent!==txt)p.textContent=txt}}
 function toastRank(r){if(r<=seenRank)return;seenRank=r;
  var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:9999;padding:10px 20px;border-radius:99px;background:#16130f;color:#ffd98a;font-size:13px;letter-spacing:.08em;box-shadow:0 14px 40px -12px rgba(0,0,0,.6)';
@@ -1535,5 +1536,56 @@ footer a{text-underline-offset:3px}
  .btn:hover,#titles ol li:hover{transform:none}
 }
 </style>
+<script>
+/* ZW-I18N: bilingual text patch layer — replaces text nodes/attrs only, reversible */
+(function(){
+var ZH={"Skip to the writing desk": "跳到习字台", "begin typing": "开始输入", "Play the music": "播放音乐", "Pause the music": "暂停音乐", "Chinese typing for the curious · no keyboard set-up": "写给好奇者的中文输入 · 无需中文键盘", "Learn to type Chinese in the halls of the Forbidden City.": "在紫禁城中，学会打出中文。", "— and the characters": "——汉字", "write themselves. Each one arrives with its pinyin, its meaning, its voice, and a note on where it came from.": "便自己写出来。每个字都带着拼音、释义、读音，和它的来历。", "Start": "开始", "Here": "从这里", "Example: typing the letters g u g o n g produces the characters 故宫, the Forbidden City.": "示例：敲入字母 g u g o n g，便得到汉字「故宫」——紫禁城。", "you type": "你输入", "it writes": "它写下", "Candidates appear here as you type": "输入拼音，候选字会出现在这里", "Characters": "", "Words": "", "Classics": "", "cards ·": "张 ·", "Single characters and the pictures inside them": "单字，以及字里藏的图画", "Palace treasures and everyday phrases": "宫廷珍宝与日常词语", "Lines of poetry, calligraphy and scripture": "诗词、书法与经卷", "The writing desk": "动手写一写", "Read the pinyin above each character and type those letters on any keyboard. The built-in input method finds the character and sets it down for you.": "看着每个字上方的拼音，在任何键盘上敲出那些字母。自带输入法会找到汉字，把它请到纸上。", "Titles of the brush": "金榜题名", "For thirteen centuries China chose its officials by written examination. Your speed and accuracy are read against that ladder — from a newcomer at the gate to Grand Secretary of the Wenyuan Pavilion, the imperial library.": "十三个世纪里，中国以笔试选拔官员。你的速度与准确，会被放在这架梯子上衡量——从初入门墙的童生，一直到文渊阁大学士，帝国的文渊。", "Speed": "速度", "wpm": "字/分", "Accuracy": "准确率", "Young candidate, admitted to sit the examinations": "初入仕途的年轻考生", "Cultivated talent — passed at county level": "秀才——县试及格", "Recommended man — passed at provincial level": "举人——乡试及格", "Presented scholar — passed in the capital": "进士——会试及格", "Member of the imperial academy of letters": "翰林院成员", "The highest scholar-official at court": "朝中最高的文臣", "Speed counts five correct keystrokes as one word, the usual typing measure; pauses longer than two seconds are treated as reading and left out. Titles, once conferred, are kept on this device.": "速度按五个正确击键计一字词，与通常打字计量相同；停顿超过两秒视为阅读，不计入。称号一经授予，便保存在本机。", "The advisory circle": "翰林雅集", "Four ways of looking at a character — a Palace Museum researcher, a thangka collector, a calligrapher and a master of ink painting — unrolled as a handscroll, with one character to study each day.": "四种看待汉字的眼光——故宫研究员、唐卡收藏家、书法家与国画大师——如手卷般徐徐展开，每天认一字。", "Words from the advisers. Unroll to the right.": "名家的话。向右徐徐展开。", "A character a day": "一日一字", "middle; centre": "中央；中心", "Shown in clerical script; as printed it is": "此处作隶书；楷体写作", "A banner pole planted through the centre of a space. 中国, the Middle Country, is China.": "一根旗杆插在空间正中。「中国」，即中央之国。", "Practise": "去练一练", "at the desk": "在习字台", "Palace Museum researcher": "", "Court history and objects": "", "Thangka collector": "", "Tibetan Buddhist painting": "", "A thangka is coloured with ground stone and does not fade; a character is built on its strokes and does not lose them. Go slowly — that is how you begin to see.": "唐卡以矿石为色，历久不褪；汉字以笔画为骨，万变不离。慢一点，才看得见。", "Calligrapher": "", "Clerical and regular script": "", "First seek balance, then pursue daring — so the old treatise on calligraphy teaches. The keyboard is no different: accuracy first, speed after.": "先求平正，后追险绝——这是古代书论的教诲。键盘也一样：先准，再快。", "Master of ink painting": "", "Blue-green landscape": "", "The blank silk is not empty; it is where the landscape breathes. A language is the same: meaning arrives in the pauses.": "留白不是空，是山水呼吸的地方。语言也一样：停顿之处，意思才生。", "The scroll ends here. The characters are waiting at the desk.": "卷终请赏字。汉字正在案上等你。", "Back to the desk": "回到习字台", "A place to learn the Chinese keyboard slowly, one character at a time, in good company.": "一个慢慢学中文键盘的地方，一次一字，好伙伴相伴。", "Walk the halls": "游历殿宇", "Back to the gate": "回到宫门", "Colophon": "跋", "The homepage title is set in 朝华标题 B. Practice text is set in Noto Serif SC, English in Cormorant Garamond, and tone-marked pinyin in Merriweather.": "首页标题使用朝华标题 B。练习文本用 Noto Serif SC，英文用 Cormorant Garamond，带声调拼音用 Merriweather。", "The landscape at the top of the page is a new illustration in the blue-green manner, made for this site. It is not an object from any museum collection. The design is by Shuimo Studio.": "页首山水是本站新绘的青绿山水，并非任何博物馆藏品。设计由 Shuimo Studio 完成。", "All speech is from Azure.": "全部语音由 Azure 提供。", "Every character, like every object in the collection, has a provenance. Learn to read 宫 and you have already pushed open the first gate.": "一字一器，皆有来处。认得「宫」字，便已推开了第一道门。", "Type the sounds you see —": "照见读音，敲下字母——", "Newcomer at the Gate": "", "Hanlin Academician": "", "Grand Secretary of the Wenyuan Pavilion": "", "A first glimpse through the doorway": "门墙前的第一眼", "Where everyone begins": "人人起步之处", "WALK THE HALLS": "游历殿宇", "COLOPHON": "跋"}, EN={"字 / min": "chars / min"}, SC=[["h2", "习字台", "习字台", "The Writing Desk"], ["h2", "雅号", "雅号", "Titles of the Brush"], ["h2", "名家长廊", "名家长廊", "The Advisory Circle"], ["p", "名家寄语", "名家寄语", "Words from the Advisers"], ["h3", "每日一字", "每日一字", "A Character a Day"], ["p", "卷终请赏字", "卷终请赏字", "The Scroll Ends Here"], ["footer a", "The writing desk", "", "The writing desk"], ["footer a", "Titles of the brush", "", "Titles of the brush"], ["footer a", "The advisory circle", "", "The advisory circle"], ["footer a", "Back to the gate", "", "Back to the gate"], ["footer a", "习字台", "习字台", ""], ["footer a", "雅号", "雅号", ""], ["footer a", "名家长廊", "名家长廊", ""], ["footer a", "入宫", "入宫", ""], ["section", "识字", "识字", ""], ["section", "词语", "词语", ""], ["section", "名句", "名句", ""]];
+var RXZ=[
+ [/^(\d+) wpm$/,function(m){return m[1]+' 字/分'}],
+ [/^% accurate$/,function(){return '% 准确率'}],
+ [/^([A-Z][a-z]+), (\d{1,2}) ([A-Z][a-z]+) (\d{4})$/,function(m){
+  var WD={Monday:'星期一',Tuesday:'星期二',Wednesday:'星期三',Thursday:'星期四',Friday:'星期五',Saturday:'星期六',Sunday:'星期日'};
+  var MO={January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12};
+  return m[4]+'年'+(MO[m[3]]||m[3])+'月'+(+m[2])+'日 '+(WD[m[1]]||m[1])}]
+];
+function lang(){try{var v=localStorage.getItem('zw.lang');if(v==='en')return 'en';if(v==='zh')return 'zh'}catch(e){}return document.documentElement.classList.contains('zw-op-en')?'en':'zh'}
+function lookup(t,node){
+ var L=lang(),D=(L==='zh'?ZH:EN),r;
+ var el=node.parentElement;
+ for(var i=0;i<SC.length;i++){var s=SC[i],hit=null;
+  try{hit=el&&el.closest(s[0])}catch(e){}
+  if(!hit||s[1]!==t)continue;
+  return L==='zh'?s[2]:s[3];}
+ if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+ if(L==='zh'){for(var j=0;j<RXZ.length;j++){var m=t.match(RXZ[j][0]);if(m)return RXZ[j][1](m)}}
+ return null;}
+function applyText(n){
+ var raw=n.nodeValue;if(raw==null)return;
+ /* remember bundle-original text; detect external (React) rewrites */
+ if(n.__zwW!==undefined&&raw!==n.__zwW){n.__zwO=raw;delete n.__zwW;}
+ if(n.__zwO===undefined)n.__zwO=raw;
+ var t=n.__zwO.trim();if(!t||t.length<2)return;
+ var p=n.parentElement;if(!p||p.closest('script,style,noscript,template'))return;
+ var r=lookup(t,n),nv;
+ if(r===null||r===undefined){nv=n.__zwO;}
+ else{var lead=n.__zwO.match(/^\s*/)[0],trail=n.__zwO.match(/\s*$/)[0];nv=r===''?'':lead+r+trail;}
+ n.__zwW=nv;
+ if(n.nodeValue!==nv)n.nodeValue=nv;}
+function applyAttrs(root){['aria-label','placeholder','title','alt'].forEach(function(a){
+ root.querySelectorAll('['+a+']').forEach(function(e){var v=e.getAttribute(a);if(!v)return;
+  var k='__zwA_'+a;if(e[k]===undefined)e[k]=v;
+  if(e[k+'w']!==undefined&&v!==e[k+'w']){e[k]=v;delete e[k+'w'];}
+  var r=lookup(e[k].trim(),{parentElement:e});if(r==null||r==='')return;
+  var nv=r;e[k+'w']=nv;if(e.getAttribute(a)!==nv)e.setAttribute(a,nv);});});}
+function apply(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())ns.push(n);ns.forEach(function(n){try{applyText(n)}catch(e){(window.__zwErr=window.__zwErr||[]).push(String(e&&e.message)+' @ '+(n.nodeValue||'').slice(0,40))}});try{applyAttrs(root)}catch(e){}}
+var T=null;function sched(){clearTimeout(T);T=setTimeout(function(){try{apply(document.body)}catch(e){}},60)}
+window.addEventListener('zw-lang',function(){setTimeout(function(){apply(document.body);try{document.documentElement.lang=lang()==='zh'?'zh-CN':'en'}catch(e){}},30)});
+window.addEventListener('storage',function(e){if(e.key==='zw.lang')setTimeout(function(){apply(document.body)},30)});
+if(document.body)new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+window.addEventListener('load',function(){apply(document.body)});
+setTimeout(function(){apply(document.body)},800);
+setTimeout(function(){apply(document.body)},2500);
+})();
+</script>
 </body>
 </html>

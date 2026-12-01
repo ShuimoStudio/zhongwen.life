@@ -2259,5 +2259,56 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 <script src="./ime/dict.js"></script>
 <script src="./ime/ime.js"></script>
 <script src="./ime/zw-bridge.js"></script>
+<script>
+/* ZW-I18N: bilingual text patch layer — replaces text nodes/attrs only, reversible */
+(function(){
+var ZH={"Snake": "贪吃蛇", "Falling": "落字", "Chess": "象棋", "Dialects": "方言", "Numbers": "读数", "Tones": "发音", "Listening": "听力", "Synonyms": "同义词", "Brush": "书法", "Dialogue": "对话", "Read aloud": "朗读", "Dictation": "听写", "Games": "游戏", "Tests": "测试", "Tools": "工具", "Stroke Order": "笔顺", "Step by step": "逐笔分解", "Tap or type · Space = 1st · 1–9 = pick": "点按或输入 · 空格=第一候选 · 1–9=选择", "type pinyin letters…": "输入拼音字母…", "Space = 1st · 1–9 = pick · ⌫ · Esc": "空格=第一候选 · 1–9=选择 · ⌫ · Esc", "TYPE": "输入", "Pinyin & Tone": "拼音与声调", "Tone 1": "第一声", "Tone 2": "第二声", "Tone 3": "第三声", "Tone 4": "第四声", "Initial": "声母", "Final": "韵母", "Listen": "朗读", "Candidates appear here as you type": "输入拼音，候选字会出现在这里", "Candidates will appear here": "候选字会出现在这里", "Word": "词语", "Origin": "字源", "Verse": "诗文", "No.": "号", "sky; heaven; day": "天空；天；日", "today": "今天", "Heaven & Earth": "天地", "Pitch": "调值", "Structure": "结构", "Strokes": "笔画", "Radical": "部首", "Meaning": "释义", "Example": "例句", "Literal": "字面", "Memory": "记忆", "Play Syllable": "朗读此音", "Steps": "书写步骤", "Horizontal": "横", "Left sweep": "撇", "Right sweep": "捺", "Vertical": "竖", "Top–bottom": "上下", "Left–right": "左右", "拼音输入 · PINYIN INPUT": "拼音输入", "Candidates will appear here · 候选字": "输入拼音，候选字会出现在这里"}, EN={"单字": "Characters", "词语": "Words", "三字": "Triple", "成语": "Idioms", "笔顺": "Stroke Order", "逐笔分解": "Step by step", "组词": "Word family", "字源": "Origin", "诗文": "Verse", "音韵": "Pronunciation", "阴平": "Level", "调值": "Pitch", "声母": "Initial", "韵母": "Final", "口诀": "Mnemonic", "已习": "Learned", "天空；一日": "sky; one day", "拼音输入 · PINYIN INPUT": "Pinyin input", "Candidates will appear here · 候选字": "Candidates will appear here", "习字台使用自带拼音，请将系统输入法切换为英文 / ABC": "This desk has its own pinyin — please switch your system input method to English / ABC", "朗读": "Read aloud"}, SC=[[".zw-lpan", "贪吃蛇", "贪吃蛇", ""], [".zw-lpan", "Snake", "", "Snake"], [".zw-lpan", "落字", "落字", ""], [".zw-lpan", "Falling", "", "Falling"], [".zw-lpan", "象棋", "象棋", ""], [".zw-lpan", "Chess", "", "Chess"], [".zw-lpan", "方言", "方言", ""], [".zw-lpan", "Dialects", "", "Dialects"], [".zw-lpan", "读数", "读数", ""], [".zw-lpan", "Numbers", "", "Numbers"], [".zw-lpan", "发音", "发音", ""], [".zw-lpan", "Tones", "", "Tones"], [".zw-lpan", "听力", "听力", ""], [".zw-lpan", "Listening", "", "Listening"], [".zw-lpan", "同义词", "同义词", ""], [".zw-lpan", "Synonyms", "", "Synonyms"], [".zw-lpan", "书法", "书法", ""], [".zw-lpan", "Brush", "", "Brush"], [".zw-lpan", "对话", "对话", ""], [".zw-lpan", "Dialogue", "", "Dialogue"], [".zw-lpan", "朗读", "朗读", ""], [".zw-lpan", "Read aloud", "", "Read aloud"], [".zw-lpan", "听写", "听写", ""], [".zw-lpan", "Dictation", "", "Dictation"], [".zw-lpan", "游戏", "游戏", ""], [".zw-lpan", "Games", "", "Games"], [".zw-lpan", "测试", "测试", ""], [".zw-lpan", "Tests", "", "Tests"], [".zw-lpan", "工具", "工具", ""], [".zw-lpan", "Tools", "", "Tools"]];
+var RXZ=[
+ [/^(\d+) wpm$/,function(m){return m[1]+' 字/分'}],
+ [/^% accurate$/,function(){return '% 准确率'}],
+ [/^([A-Z][a-z]+), (\d{1,2}) ([A-Z][a-z]+) (\d{4})$/,function(m){
+  var WD={Monday:'星期一',Tuesday:'星期二',Wednesday:'星期三',Thursday:'星期四',Friday:'星期五',Saturday:'星期六',Sunday:'星期日'};
+  var MO={January:1,February:2,March:3,April:4,May:5,June:6,July:7,August:8,September:9,October:10,November:11,December:12};
+  return m[4]+'年'+(MO[m[3]]||m[3])+'月'+(+m[2])+'日 '+(WD[m[1]]||m[1])}]
+];
+function lang(){try{var v=localStorage.getItem('zw.lang');if(v==='en')return 'en';if(v==='zh')return 'zh'}catch(e){}return document.documentElement.classList.contains('zw-op-en')?'en':'zh'}
+function lookup(t,node){
+ var L=lang(),D=(L==='zh'?ZH:EN),r;
+ var el=node.parentElement;
+ for(var i=0;i<SC.length;i++){var s=SC[i],hit=null;
+  try{hit=el&&el.closest(s[0])}catch(e){}
+  if(!hit||s[1]!==t)continue;
+  return L==='zh'?s[2]:s[3];}
+ if(Object.prototype.hasOwnProperty.call(D,t))return D[t];
+ if(L==='zh'){for(var j=0;j<RXZ.length;j++){var m=t.match(RXZ[j][0]);if(m)return RXZ[j][1](m)}}
+ return null;}
+function applyText(n){
+ var raw=n.nodeValue;if(raw==null)return;
+ /* remember bundle-original text; detect external (React) rewrites */
+ if(n.__zwW!==undefined&&raw!==n.__zwW){n.__zwO=raw;delete n.__zwW;}
+ if(n.__zwO===undefined)n.__zwO=raw;
+ var t=n.__zwO.trim();if(!t||t.length<2)return;
+ var p=n.parentElement;if(!p||p.closest('script,style,noscript,template'))return;
+ var r=lookup(t,n),nv;
+ if(r===null||r===undefined){nv=n.__zwO;}
+ else{var lead=n.__zwO.match(/^\s*/)[0],trail=n.__zwO.match(/\s*$/)[0];nv=r===''?'':lead+r+trail;}
+ n.__zwW=nv;
+ if(n.nodeValue!==nv)n.nodeValue=nv;}
+function applyAttrs(root){['aria-label','placeholder','title','alt'].forEach(function(a){
+ root.querySelectorAll('['+a+']').forEach(function(e){var v=e.getAttribute(a);if(!v)return;
+  var k='__zwA_'+a;if(e[k]===undefined)e[k]=v;
+  if(e[k+'w']!==undefined&&v!==e[k+'w']){e[k]=v;delete e[k+'w'];}
+  var r=lookup(e[k].trim(),{parentElement:e});if(r==null||r==='')return;
+  var nv=r;e[k+'w']=nv;if(e.getAttribute(a)!==nv)e.setAttribute(a,nv);});});}
+function apply(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[],n;while(n=w.nextNode())ns.push(n);ns.forEach(function(n){try{applyText(n)}catch(e){(window.__zwErr=window.__zwErr||[]).push(String(e&&e.message)+' @ '+(n.nodeValue||'').slice(0,40))}});try{applyAttrs(root)}catch(e){}}
+var T=null;function sched(){clearTimeout(T);T=setTimeout(function(){try{apply(document.body)}catch(e){}},60)}
+window.addEventListener('zw-lang',function(){setTimeout(function(){apply(document.body);try{document.documentElement.lang=lang()==='zh'?'zh-CN':'en'}catch(e){}},30)});
+window.addEventListener('storage',function(e){if(e.key==='zw.lang')setTimeout(function(){apply(document.body)},30)});
+if(document.body)new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+window.addEventListener('load',function(){apply(document.body)});
+setTimeout(function(){apply(document.body)},800);
+setTimeout(function(){apply(document.body)},2500);
+})();
+</script>
 </body>
 </html>
