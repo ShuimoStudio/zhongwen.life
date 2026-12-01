@@ -1,0 +1,1539 @@
+<!doctype html>
+<html lang="en" data-theme="xuan">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="description" content="Learn to type Chinese in the halls of the Forbidden City: pinyin, meaning, voice and a built-in input method that needs no Chinese keyboard." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Merriweather:wght@400;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <script>try{var __ts=['xuan','palace','ink','indigo'],__t=JSON.parse(localStorage.getItem('zw.theme3')||'null')||localStorage.getItem('zw.home.theme')||'xuan';if(__ts.indexOf(__t)<0)__t='xuan';document.documentElement.dataset.theme=__t;localStorage.setItem('zw.home.theme',__t);localStorage.setItem('zw.theme3',JSON.stringify(__t));var __o=JSON.parse(localStorage.getItem('zhongwen-palace-v1')||'{}');__o.theme=__t;localStorage.setItem('zhongwen-palace-v1',JSON.stringify(__o))}catch(e){document.documentElement.dataset.theme='xuan'}</script>
+    <script>try{window.__zwHomeAudio=new Audio();window.__zwHomeAudio.preload='auto';if(navigator.onLine!==false){window.__zwHomeAudio.src='music/01.m4a';var __np=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},__ok=(__np.type!=='back_forward')&&!/\/pro\//.test(document.referrer||'');if(__ok){var __p=window.__zwHomeAudio.play();if(__p&&__p.catch)__p.catch(function(){})}}}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#112241" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <title>中文生活 Zhong Wen — Type Chinese in the Forbidden City</title>
+    <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.ready.then(function(reg){var seen={},urls=[];((window.__ZW_LIBRARY&&window.__ZW_LIBRARY.entries)||[]).forEach(function(e){var h=e&&e.hanzi;if(!h||seen[h])return;seen[h]=1;Array.from(h).forEach(function(ch){urls.push(new URL('pro/strokes/'+ch.codePointAt(0).toString(16)+'.json',location.href).href)})});if(urls.length&&reg.active)reg.active.postMessage({type:'ZW_CACHE_STROKES',urls:urls})}).catch(function(){})})}</script>
+  <script defer src="assets/index-d8a06cb9.js"></script>
+  <link rel="stylesheet" href="assets/index-Be3NyGV3.css">
+  <script src="pro/api/library.js"></script>
+  <link rel="stylesheet" href="shared/zw-sheet.css?v=20">
+    <style id="zw-zhaohua-title">
+      @font-face {
+        font-family: "ZhaohuaMinB";
+        src: url("fonts/ZhaohuaMinB-title.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* Hero title 「中文觉醒」 only. Site-wide --font-li / .font-li stack is left alone. */
+      h1.rise > span.font-li {
+        font-family: "ZhaohuaMinB", "Noto Serif SC", serif;
+      }
+    </style>
+    <style id="zw-hero-actions">
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 {
+        align-items: center;
+        gap: 14px;
+        margin-top: 30px;
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn {
+        min-height: 50px;
+        border-radius: 2px;
+        font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        transition: transform .18s var(--zw-ease, ease), background-color .18s, color .18s, border-color .18s, box-shadow .18s;
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-ghost {
+        gap: 12px;
+        padding: 0 6px 0 0;
+        border: 0;
+        background: transparent !important;
+        color: var(--ink);
+        box-shadow: none;
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-ghost svg {
+        width: 34px;
+        height: 34px;
+        padding: 8px;
+        border: 1px solid var(--line-strong);
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--surface) 55%, transparent);
+        transition: transform .18s var(--zw-ease, ease), background-color .18s, border-color .18s, color .18s;
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-ghost:hover {
+        color: var(--cinnabar-ink);
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-ghost:hover svg {
+        transform: translateX(3px);
+        border-color: var(--gold);
+        background: var(--gold);
+        color: var(--paper);
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary {
+        --hero-accent: color-mix(in srgb, var(--cinnabar) 90%, #000);
+        --hero-on-accent: #fff8e8;
+        position: relative;
+        min-width: 142px;
+        padding: 0 28px;
+        border: 1px solid var(--gold);
+        background: var(--hero-accent);
+        color: var(--hero-on-accent);
+        box-shadow:
+          0 12px 26px -16px color-mix(in srgb, var(--cinnabar) 80%, transparent),
+          inset 0 0 0 3px var(--hero-accent),
+          inset 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent);
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border: 1px solid color-mix(in srgb, var(--hero-on-accent) 32%, transparent);
+        pointer-events: none;
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 16px 30px -16px color-mix(in srgb, var(--cinnabar) 90%, transparent),
+          inset 0 0 0 3px var(--hero-accent),
+          inset 0 0 0 4px color-mix(in srgb, var(--gold) 72%, transparent);
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary:active {
+        transform: translateY(0);
+      }
+      section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+      html[data-theme="palace"] section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary {
+        --hero-accent: var(--cinnabar);
+        --hero-on-accent: #2a1d14;
+      }
+      html[data-theme="indigo"] section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary {
+        --hero-accent: color-mix(in srgb, var(--cinnabar) 82%, #000);
+      }
+      @media (max-width: 480px) {
+        section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 {
+          gap: 10px;
+        }
+        section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary {
+          min-width: 132px;
+          padding: 0 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn,
+        section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn svg {
+          transition: none;
+        }
+        section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-primary:hover,
+        section[data-source-loc^="src/components/Hero.tsx:87"] .rise.mt-7 .btn-ghost:hover svg {
+          transform: none;
+        }
+      }
+    </style>
+</head>
+  <body>
+    <div id="root"></div>
+<style>#desk-case{display:none!important}#zw-pro-demo{display:block;width:100%;height:960px;border:1px solid rgba(120,90,40,.35);border-radius:4px;background:transparent;box-shadow:0 18px 50px -20px rgba(60,30,10,.35)}section:has(#zw-pro-demo){padding-bottom:36px!important}
+#titles .py-16{padding-top:2.5rem!important}@media(max-width:900px){#zw-pro-demo{height:1500px}}</style>
+<script>(function(){function put(){var c=document.getElementById('desk-case');if(!c)return false;if(document.getElementById('zw-pro-demo'))return true;var f=document.createElement('iframe');f.id='zw-pro-demo';f.title='Zhong Wen Pro writing desk';f.loading='lazy';f.src='pro/index.html?embed=1';c.parentNode.insertBefore(f,c.nextSibling);return true}
+var t=setInterval(function(){if(put())clearInterval(t)},150);new MutationObserver(put).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<style>
+#zwmu{display:none;align-items:center;min-width:0}
+@media (min-width:1024px){#zwmu{display:flex}}
+#zwmu .zwp{display:flex;align-items:center;gap:7px;width:100%;min-width:0;color:inherit}
+/* ZW-HEADER-LEFT v3: 印章排版 —— 与右上同一语言：散置无容器、竖排小字标签、金线选中态 */
+#zwmu .zwp::before{display:none}
+#zwmu .zb{display:grid;place-items:center;flex:none;border:0;border-radius:0;background:transparent;color:inherit;cursor:pointer;padding:0;transition:color .15s,opacity .15s,box-shadow .15s}
+#zwmu .zb:hover{color:var(--gold)}
+#zwmu .zb.on{color:var(--gold)}
+#zwmu .zb[aria-label="Pause the music"]{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){#zwmu .zb{transition:none}}
+#zwmu .zp{width:32px;height:32px}
+#zwmu .zn,#zwmu .zs{width:25px;height:25px}
+#zwmu .zn svg,#zwmu .zs svg{width:13px;height:13px}
+#zwmu .zbar{flex:0 0 96px;height:3px;border-radius:2px;background:rgba(160,120,50,.25);position:relative;cursor:pointer;min-width:24px}
+#zwmu .zm{width:25px;height:25px}
+#zwmu .zbar::before{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+#zwmu .zbar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:2px;background:#9a6b1c;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}
+#zwmu .zbar:hover i{background:#c9a45c}
+#zwmu .ztt{flex:none;font-size:18px;line-height:1;font-family:"Cormorant Garamond","Noto Serif SC",Georgia,"Songti SC",serif;opacity:.6;white-space:nowrap;font-variant-numeric:tabular-nums}
+#zwmu .ztt b{font-weight:400}
+#zwmu .ztx{flex:0 1 auto;min-width:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;font-size:18px;line-height:1.2;font-family:inherit;margin-left:18px}
+#zwmu .zt1{overflow:hidden;text-overflow:ellipsis}#zwmu .zw-shuimo{color:inherit;text-decoration:none;opacity:.85;margin-left:.15em}#zwmu .zw-shuimo:hover{color:var(--gold,#c9a45c);text-decoration:underline;opacity:1}
+@media (max-width:1279px){#zwmu .zs,#zwmu .ztt{display:none}}
+/* ---- 打磨层：焦点环 / 横向裁剪 / 标题断行 ---- */
+html,body{overflow-x:hidden;overflow-x:clip}
+:focus-visible{outline:2px solid #c9a45c;outline-offset:2px;border-radius:2px}
+#zwmu button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+/* ---- 四主题（与习字台 palace/xuan/ink/indigo 一致，只改配色） ---- */
+html[data-theme=palace]{--paper:#6e130d;--surface:#7c1a12;--sunken:#571009;--ink:#f7ecd8;--ink-soft:#e8cfa8;--line:#f7ecd82e;--line-strong:#e8bd5266;--cinnabar:#e8bd52;--cinnabar-ink:#f6dfa8;--gold:#e8bd52;--gold-ink:#f6dfa8;--azurite:#c98d4e;--celadon:#a8bfb2;--wall:#8a231d;--wall-deep:#4a0f0a;--case-shadow:0 40px 80px -40px #000000cc;color-scheme:dark}
+html[data-theme=xuan]{--paper:#ebe3d1;--surface:#f6f1e4;--sunken:#e5dcc8;--ink:#211c18;--ink-soft:#746a5c;--line:#211c1826;--line-strong:#211c184d;--cinnabar:#ac3227;--cinnabar-ink:#8a231d;--gold:#8a6428;--gold-ink:#6b4c1c;--azurite:#2e4a62;--celadon:#7b9e9d;--wall:#a8261b;--wall-deep:#7c1f16;--case-shadow:0 40px 70px -48px #3c260e8c;color-scheme:light}
+html[data-theme=ink]{--paper:#100e0c;--surface:#1a1714;--sunken:#0b0a08;--ink:#ece4d3;--ink-soft:#a89e8e;--line:#ece4d324;--line-strong:#c9a45c66;--cinnabar:#c04536;--cinnabar-ink:#e07a6c;--gold:#c9a45c;--gold-ink:#d9b262;--azurite:#3a4a5c;--celadon:#8fb3b1;--wall:#5c1914;--wall-deep:#40100d;--case-shadow:0 40px 80px -40px #000000e6;color-scheme:dark}
+html[data-theme=indigo]{--paper:#0f1838;--surface:#17224a;--sunken:#0b122b;--ink:#ece7da;--ink-soft:#9aa3b8;--line:#e8e5db24;--line-strong:#d6b46c66;--cinnabar:#d0604c;--cinnabar-ink:#ee7a64;--gold:#d6b46c;--gold-ink:#e0c184;--azurite:#2a3a6e;--celadon:#8fb3b1;--wall:#1d2f66;--wall-deep:#101c42;--case-shadow:0 40px 80px -40px #000308d9;color-scheme:dark}
+html[data-theme=ink] .brocade{background-color:#141210}
+html[data-theme=indigo] .brocade{background-color:#0d1330}
+html[data-theme=ink] .hero-art,html[data-theme=indigo] .hero-art{filter:brightness(.62)saturate(.92)contrast(1.05)}
+html[data-theme=ink] body:before,html[data-theme=indigo] body:before{opacity:.5;mix-blend-mode:soft-light}
+/* 主题切换器：与习字台「纸色 Theme」完全一致 —— 18px 圆珠、双色渐变、选中墨环 */
+.zw-themes{display:flex;align-items:center;gap:8px;margin-left:8px;flex:none}
+.zw-themes button{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-strong,#c89b4080);cursor:pointer;padding:0;transition:transform .15s;flex:none}
+.zw-themes button:hover{transform:scale(1.1)}
+.zw-themes button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 0 0 3px var(--paper)}
+/* 社交图标：与任务栏控件同一发丝边框语言，位于主题珠之前 */
+.zw-social{display:flex;align-items:center;gap:8px;margin-left:0;flex:none}
+.zw-social a{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line-strong,#c89b4080);border-radius:6px;color:inherit;opacity:.75;transition:opacity .15s,color .15s,border-color .15s,background .15s}
+.zw-social a:hover{opacity:1;color:var(--gold);border-color:var(--gold);background:rgba(201,164,92,.1)}
+.zw-social a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.zw-social svg{width:15px;height:15px;display:block}
+/* 移除原版日/夜切换（已被四主题取代）与右上角雅号印章 */
+header button[aria-label*="palace theme"],header button[aria-label*="paper theme"],header a[href="#titles"]{display:none!important}
+</style>
+<script>(function(){
+var L=[{f:"music/01.m4a",zh:"外婆说",en:"Grandma Says"},{f:"music/02.m4a",zh:"当我向故宫外望去",en:"When I Look Beyond the Forbidden City"},{f:"music/03.m4a",zh:"雪飘过城墙",en:"Snow Drifting Over the City Walls"},{f:"music/04.m4a",zh:"寺庙旁的教堂",en:"The Church Beside the Temple"}];
+var K="zw.home.music",st={i:0,paused:false,mode:"loop"};try{Object.assign(st,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}st.i=0;/* 默认永远从 Grandma Says 开始 */
+/* 旧版 shuffle/repeat 状态迁移为单一 mode */
+if(!st.mode){st.mode=st.shuffle?"shuffle":({one:"one",off:"order"})[st.repeat]||"loop"}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var A=window.__zwHomeAudio||new Audio();A.preload="auto";var ui=null;
+var IC={
+ play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="transform:translateX(1px)"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>',
+ pause:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+ prev:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 5.5v13a1 1 0 0 1-1.5.9l-8-5.5 8-5.5a1 1 0 0 1 1.5.9z"/><rect x="5.6" y="5" width="2.4" height="14" rx="1"/></svg>',
+ next:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5.5v13a1 1 0 0 0 1.5.9l8-5.5-8-5.5A1 1 0 0 0 6 5.5z"/><rect x="16" y="5" width="2.4" height="14" rx="1"/></svg>',
+ shuf:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+ rep:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+ ord:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+ one:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><text x="10" y="16" font-size="8" fill="currentColor" stroke="none" font-family="sans-serif">1</text></svg>'};
+var MODES=["order","loop","one","shuffle"],MIN={order:"Play all once",loop:"Loop all",one:"Repeat one",shuffle:"Shuffle"};
+var T=function(s){s=Math.max(0,s||0);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+function draw(){if(!ui)return;var t=L[st.i];ui.p.innerHTML=A.paused?IC.play:IC.pause;ui.p.setAttribute("aria-label",A.paused?"Play the music":"Pause the music");
+ ui.pv.innerHTML=IC.prev;ui.nx.innerHTML=IC.next;
+ ui.md.innerHTML=IC[{order:"ord",loop:"rep",one:"one",shuffle:"shuf"}[st.mode]||"rep"];
+ ui.md.classList.toggle("on",st.mode!=="order");ui.md.title=MIN[st.mode]||"";ui.md.setAttribute("aria-label","Play mode: "+(MIN[st.mode]||""));
+ paintTitle(t);ui.fill.style.transform="scaleX("+(A.duration?Math.min(1,A.currentTime/A.duration):0)+")";
+ ui.cur.textContent='-'+T(Math.max(0,(A.duration||0)-(A.currentTime||0)));ui.dur.textContent=T(A.duration||0);push()}
+function load(i){st.i=(i+L.length)%L.length;var f=L[st.i].f;if(navigator.onLine===false){A.pause();A.removeAttribute('src');save();draw();return}if(A.getAttribute('src')!==f)A.src=f;save();draw()}
+function play(){if(navigator.onLine===false){draw();return}if(!A.src)load(st.i);var q=A.play();if(q&&q.then)q.then(draw,function(){draw()});else draw()}
+function next(auto){if(auto&&st.mode==="one"){A.currentTime=0;play();return}
+ if(st.mode==="shuffle"&&L.length>1){var j;do j=Math.floor(Math.random()*L.length);while(j===st.i);load(j);play();return}
+ if(auto&&st.mode==="order"&&st.i===L.length-1){st.paused=true;save();A.pause();return}load(st.i+1);play()}
+function push(){var f=document.getElementById("zw-pro-demo");if(f&&f.contentWindow){try{f.contentWindow.postMessage({zwmu:"state",playing:!A.paused,i:st.i,mode:st.mode,dur:A.duration||0,cur:A.currentTime||0,title:L[st.i].en||""},location.origin)}catch(e){}}
+ saveX()}
+/* 跨页续播：把播放状态写入 localStorage，习字台独立页/返回首页时接续 */
+var __muT=0;
+function saveX(force){var n=Date.now();if(!force&&n-__muT<2000)return;__muT=n;
+ try{localStorage.setItem("zw.mu.x",JSON.stringify({f:L[st.i].f,cur:A.currentTime||0,playing:!A.paused,mode:st.mode,ts:n}))}catch(e){}}
+addEventListener("pagehide",function(){saveX(true)});
+window.addEventListener("message",function(e){var d=e.data||{},f=document.getElementById("zw-pro-demo");if(!d.zwmu||e.origin!==location.origin||!f||e.source!==f.contentWindow)return;
+ if(d.zwmu==="play"){st.paused=false;save();play()}
+ else if(d.zwmu==="pause"){st.paused=true;save();A.pause()}
+ else if(d.zwmu==="next"){st.paused=false;save();next(false)}
+ else if(d.zwmu==="prev"){if(A.currentTime>3)A.currentTime=0;else{load(st.i-1);if(!A.paused)play()}}
+ else if(d.zwmu==="mode"&&MODES.indexOf(d.mode)>=0){st.mode=d.mode;save();draw()}
+ else if(d.zwmu==="seek"&&A.duration)A.currentTime=Math.max(0,Math.min(1,d.t||0))*A.duration});
+A.addEventListener("play",function(){window.__zwPlaying=true;draw();dispatchEvent(new CustomEvent("zw-music",{detail:true}))});
+A.addEventListener("playing",draw);
+A.addEventListener("pause",function(){window.__zwPlaying=false;draw();dispatchEvent(new CustomEvent("zw-music",{detail:false}))});
+A.addEventListener("ended",function(){next(true)});
+A.addEventListener("timeupdate",function(){if(ui){ui.fill.style.transform="scaleX("+(A.duration?Math.min(1,A.currentTime/A.duration):0)+")";ui.cur.textContent='-'+T(Math.max(0,(A.duration||0)-(A.currentTime||0)));ui.dur.textContent=T(A.duration||0)}push()});
+A.addEventListener("loadedmetadata",function(){if(ui)ui.dur.textContent=T(A.duration||0)});
+function pauseThenShuimo(){try{st.paused=true;save();A.pause()}catch(e){}
+  try{draw()}catch(e){}
+  window.open("https://www.shuimo.studio/","_blank","noopener")}
+function paintTitle(track){if(!ui||!ui.t1)return;var name=(track&&(track.en||track.zh))||"";
+  ui.t1.innerHTML=name.replace(/</g,"&lt;")+' <a class="zw-shuimo" href="https://www.shuimo.studio/" target="_blank" rel="noopener">- Shuimo Studio</a>';
+  var a=ui.t1.querySelector("a.zw-shuimo");if(a)a.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();pauseThenShuimo()})}
+function mount(){var h=document.getElementById("zwmu");if(!h)return false;if(h.dataset.on)return true;h.dataset.on=1;
+ h.innerHTML='<div class="zwp"><button type="button" class="zb zn" aria-label="Previous"></button><button type="button" class="zb zp" aria-label="Play the music"></button><button type="button" class="zb zn" aria-label="Next"></button><button type="button" class="zb zm" aria-label="Play mode"></button><div class="zbar" title="Seek"><i></i></div><span class="ztt"><b class="zc"></b><b class="zd" hidden></b></span><div class="ztx"><span class="zt1"></span></div></div>';
+ ui={p:h.querySelector(".zp"),pv:h.querySelectorAll(".zn")[0],nx:h.querySelectorAll(".zn")[1],md:h.querySelector(".zm"),bar:h.querySelector(".zbar"),fill:h.querySelector(".zbar i"),cur:h.querySelector(".zc"),dur:h.querySelector(".zd"),t1:h.querySelector(".zt1")};
+ ui.p.onclick=function(){if(A.paused){st.paused=false;save();play()}else{st.paused=true;save();A.pause();draw()}};
+ ui.pv.onclick=function(){if(A.currentTime>3)A.currentTime=0;else{load(st.i-1);if(!A.paused)play()}};
+ ui.nx.onclick=function(){st.paused=false;save();next(false)};
+ ui.md.onclick=function(){st.mode=MODES[(MODES.indexOf(st.mode)+1)%MODES.length];save();draw()};
+ ui.bar.onclick=function(e){var r=e.currentTarget.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),go=function(){if(A.duration)A.currentTime=f*A.duration};if(A.readyState>=1)go();else A.addEventListener("loadedmetadata",go,{once:true});if(A.paused){st.paused=false;save();play()}};
+ draw();return true}
+/* 浏览器前进/后退返回首页：从习字台带回来的播放状态续播（全新进入仍从 Grandma Says 起） */
+var __np0=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+/* back_forward 或从 /pro/ 独立页点 Logo 回来时：按 zw.mu.x 断点续播（全新进入仍从 Grandma Says 起） */
+if(__np0.type==='back_forward'||/\/pro\//.test(document.referrer||'')){try{var __xs=JSON.parse(localStorage.getItem('zw.mu.x')||'null');
+ if(__xs){var __xi=L.findIndex(function(l){return l.f===__xs.f});if(__xi>=0){st.i=__xi;if(__xs.mode&&MODES.indexOf(__xs.mode)>=0)st.mode=__xs.mode;
+  if(__xs.cur>1){var __sk=function(){try{if(A.duration)A.currentTime=Math.min(__xs.cur,A.duration-.5)}catch(e){}};if(A.readyState>=1)__sk();else A.addEventListener('loadedmetadata',__sk,{once:true})}
+  if(__xs.playing&&navigator.onLine!==false){var __q=A.play();if(__q&&__q.catch)__q.catch(function(){})}}}}catch(e){}}
+load(st.i);
+setInterval(push,1000);
+var t=setInterval(function(){if(mount())clearInterval(t)},120);
+{var __np=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var __fromPro=/\/pro\//.test(document.referrer||'');var __auto=(__np.type!=='back_forward')&&!__fromPro;
+ if(__auto){play();var __try=function(){if(A.paused&&!st.paused&&document.visibilityState!=='hidden')play()};
+  var __off=function(){A.removeEventListener('canplay',__try);A.removeEventListener('loadeddata',__try);A.removeEventListener('playing',__off);clearInterval(__rt);removeEventListener('load',__ld)};
+  var __rt=setInterval(__try,2000);setTimeout(function(){clearInterval(__rt)},20000);
+  A.addEventListener('canplay',__try);A.addEventListener('loadeddata',__try);A.addEventListener('playing',__off,{once:true});
+  var __ld=function(){setTimeout(__try,300)};addEventListener('load',__ld);
+  [800,1600,3000,5000,8000,12000].forEach(function(ms){setTimeout(function(){if(!st.paused)__try()},ms)})}
+ var go=function(e){if(e&&e.target&&e.target.closest&&e.target.closest("#zwmu"))return;if(A.paused)play();["pointerdown","keydown","touchstart","click","mousedown","touchend"].forEach(function(ev){removeEventListener(ev,go,true)})};
+ if(__auto)["pointerdown","keydown","touchstart","click","mousedown","touchend"].forEach(function(ev){addEventListener(ev,go,true)})}
+})();</script>
+<style>#zwSheen,#zwDust{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:0;transition:opacity 4s ease}
+#zwSheen{background:radial-gradient(60% 50% at 14% 6%,rgba(222,176,98,.20),transparent 62%),radial-gradient(55% 55% at 92% 94%,rgba(195,58,36,.11),transparent 66%);animation:zwBreath 9s ease-in-out infinite}
+:root[data-theme="night"] #zwSheen,:root[data-theme="dark"] #zwSheen{background:radial-gradient(60% 50% at 14% 6%,rgba(255,229,180,.14),transparent 62%),radial-gradient(55% 55% at 92% 94%,rgba(195,58,36,.16),transparent 66%)}
+@keyframes zwBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+html.zw-on #zwSheen{opacity:1}html.zw-on #zwDust{opacity:1}
+@media (prefers-reduced-motion:reduce){#zwDust{display:none}#zwSheen{animation:none}}</style>
+<div id="zwSheen" aria-hidden="true"></div><canvas id="zwDust" aria-hidden="true"></canvas>
+<script>(function(){
+var R=document.documentElement,c=document.getElementById('zwDust'),x=c.getContext('2d'),W,H,d=Math.min(2,devicePixelRatio||1),P=[],on=false,run=false,t=0,kind='';
+var AZ=[];function av(){AZ=[];var sel=document.querySelectorAll('header,h1.rise>span.font-li[lang="zh-Hans"],main .btn-primary,main .btn-ghost');for(var i=0;i<sel.length;i++){var r=sel[i].getBoundingClientRect();if(r.width&&r.height)AZ.push({l:r.left-18,t:r.top-18,r:r.right+18,b:r.bottom+18})}}function fadeAZ(px,py){var m=1;for(var i=0;i<AZ.length;i++){var z=AZ[i],dx=px<z.l?z.l-px:px>z.r?px-z.r:0,dy=py<z.t?z.t-py:py>z.b?py-z.b:0,dist=dx||dy?Math.hypot(dx,dy):0;if(dist===0)return 0;if(dist<36)m=Math.min(m,dist/36)}return m}function rs(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);av()}rs();addEventListener('resize',rs);
+/* 四主题氛围粒子：素宣=浮沉金尘 / 宫墙=飘花瓣 / 乌金=飘雪 / 霁蓝=萤火虫 */
+function mkMote(y){var big=Math.random()<.16;
+ return{k:'m',x:Math.random()*W,y:y==null?Math.random()*H:y,r:big?2.3+Math.random()*2.3:.92+Math.random()*1.61,
+  vx:(Math.random()-.5)*.12,vy:(Math.random()<.6?-1:1)*(.03+Math.random()*.13),ph:Math.random()*6.28,
+  tw:.004+Math.random()*.012,a:big?.58:.46+Math.random()*.52,b:big,rot:0,vr:0,c:'160,118,48'}}
+function mkPetal(y){return{k:'p',x:Math.random()*W,y:y==null?Math.random()*H:y,
+  rx:3+Math.random()*3.2,ry:.5+Math.random()*.4,rot:Math.random()*6.28,vr:(Math.random()-.5)*.025,
+  vx:(Math.random()-.5)*.35,vy:.3+Math.random()*.45,ph:Math.random()*6.28,a:.45+Math.random()*.4,
+  c:Math.random()<.72?'233,158,148':'232,189,82'}}
+function mkSnow(y){return{k:'s',x:Math.random()*W,y:y==null?Math.random()*H:y,r:.9+Math.random()*2,
+  vx:(Math.random()-.5)*.18,vy:.14+Math.random()*.28,ph:Math.random()*6.28,a:.4+Math.random()*.5,
+  c:'236,230,214'}}
+function mkRain(y){return{k:'r',x:Math.random()*W,y:y==null?Math.random()*H:y,
+  vx:-(.7+Math.random()*.5),vy:5.5+Math.random()*4.5,a:.18+Math.random()*.3,c:'238,242,250'}}
+function mkFirefly(yy){var x0,y0,tries=0;do{x0=Math.random()*W;y0=yy==null?Math.random()*H:yy;tries++}while(tries<10&&fadeAZ(x0,y0)<.55);
+ return{k:'f',x:x0,y:y0,r:1.15+Math.random()*1.2,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.12,
+  ph:Math.random()*6.28,wph:Math.random()*6.28,tw:.01+Math.random()*.012,a:.34+Math.random()*.2,
+  c:Math.random()<.55?'236,228,130':'214,234,150'}}
+var CONF={xuan:{n:function(){return Math.round(Math.min(103,W*H/15600))},mk:mkMote},
+ palace:{n:function(){return Math.round(Math.min(36,W*H/26000)+8)},mk:mkPetal},
+ ink:{n:function(){return Math.round(Math.min(85,W*H/19000))},mk:mkSnow},
+ indigo:{n:function(){return Math.round(Math.min(36,W*H/26000)+8)},mk:mkFirefly}};
+function step(){if(!run)return;requestAnimationFrame(step);if(document.hidden)return;t++;x.clearRect(0,0,W,H);
+ var th=R.dataset.theme||'xuan';if(th!==kind){kind=th;var cf=CONF[th]||CONF.xuan;P=[];var nn=cf.n();for(var i=0;i<nn;i++)P.push(cf.mk());if(th==='indigo')av()}if(kind==='indigo'&&(t&63)===0)av()
+ for(var i=0;i<P.length;i++){var p=P[i],al=p.a*(.55+.45*Math.sin(t*.01+p.ph*3));
+  if(p.k==='m'){p.x+=p.vx+Math.sin(t*.003+p.ph)*.08;p.y+=p.vy;
+   if(p.y<-12||p.y>H+12||p.x<-12||p.x>W+12){P[i]=mkMote(p.y<0?H+8:-8);continue}
+   if(p.b){var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3.2);g.addColorStop(0,'rgba('+p.c+','+al*.7+')');g.addColorStop(1,'rgba('+p.c+',0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*3.2,0,6.283);x.fill()}
+   else{x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}
+  else if(p.k==='p'){p.x+=p.vx+Math.sin(t*.004+p.ph)*.55;p.y+=p.vy;p.rot+=p.vr;
+   if(p.y>H+14||p.x<-20||p.x>W+20){P[i]=mkPetal(-12);continue}
+   x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.scale(1,p.ry);
+   x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();x.ellipse(0,0,p.rx,p.rx,0,0,6.283);x.fill();x.restore()}
+  else if(p.k==='s'){p.x+=p.vx+Math.sin(t*.0022+p.ph)*.35;p.y+=p.vy;
+   if(p.y>H+10||p.x<-10||p.x>W+10){P[i]=mkSnow(-8);continue}
+   x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
+  else if(p.k==='f'){p.vx+=Math.sin(t*.0016+p.wph)*.0022;p.vy+=Math.cos(t*.0013+p.ph)*.0018;
+   var sp=Math.hypot(p.vx,p.vy);if(sp>.32){p.vx*=.32/sp;p.vy*=.32/sp}if(sp<.06){p.vx+=(Math.random()-.5)*.05;p.vy+=(Math.random()-.5)*.04}
+   p.x+=p.vx+Math.sin(t*.0035+p.ph)*.18;p.y+=p.vy+Math.cos(t*.0028+p.wph)*.14;
+   if(p.y<-16||p.y>H+16||p.x<-16||p.x>W+16){var edge=Math.floor(Math.random()*4),nx,ny;
+    if(edge===0){nx=Math.random()*W;ny=-8}else if(edge===1){nx=Math.random()*W;ny=H+8}else if(edge===2){nx=-8;ny=Math.random()*H}else{nx=W+8;ny=Math.random()*H}
+    P[i]=mkFirefly(ny);P[i].x=nx;continue}
+   var pulse=Math.pow(.5+.5*Math.sin(t*p.tw+p.ph),1.7),alF=p.a*(.38+.62*pulse)*fadeAZ(p.x,p.y);
+   if(alF<.012)continue;
+   var rad=p.r*6.5,g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);
+   g.addColorStop(0,'rgba('+p.c+','+alF+')');g.addColorStop(.18,'rgba('+p.c+','+alF*.45+')');g.addColorStop(1,'rgba('+p.c+',0)');
+   x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,rad,0,6.283);x.fill();
+   x.fillStyle='rgba(255,252,220,'+(alF*.8)+')';x.beginPath();x.arc(p.x,p.y,p.r*.7,0,6.283);x.fill()}
+  else{p.x+=p.vx;p.y+=p.vy;
+   if(p.y>H+16||p.x<-30){P[i]=mkRain(-20);continue}
+   x.strokeStyle='rgba('+p.c+','+al+')';x.lineWidth=1;
+   x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*1.1,p.y-p.vy*1.1);x.stroke()}}}
+function setOn(v){on=v;R.classList.toggle('zw-on',on);if(on&&!run){run=true;step()}if(!on)setTimeout(function(){if(!on)run=false},4200)}setOn(true);
+})();</script>
+
+<!-- ZW-LANG: 操作语言 中/EN（替代设置图标；与习字台释文语言共用 zw.lang） -->
+<style>
+.zw-lang{display:flex;align-items:center;margin-left:4px;border:1px solid;border-radius:4px;overflow:hidden;flex:none}
+.zw-lang button{height:30px;padding:0 9px;border:0;background:transparent;color:inherit;font-size:11px;letter-spacing:.1em;cursor:pointer;opacity:.6}
+.zw-lang button.on{opacity:1;background:rgba(201,164,92,.16);color:var(--gilt,#c9a45c);font-weight:600}
+</style>
+<script>(function(){
+function cur(){try{var v=localStorage.getItem('zw.lang');return v==='en'?'en':'zh'}catch(e){return 'zh'}}
+function paint(){var en=cur()==='en';[].forEach.call(document.querySelectorAll('.zw-lang button'),function(x){x.classList.toggle('on',(/EN/i.test(x.textContent))===en)})}
+window.addEventListener('storage',function(e){if(e.key==='zw.lang')paint()});
+function mount(){var ml=document.querySelector('header .ml-auto');if(!ml)return false;
+ [].forEach.call(ml.querySelectorAll('button[aria-label]'),function(b){if(/^Settings/i.test(b.getAttribute('aria-label')||''))b.style.display='none'});
+ if(ml.querySelector('.zw-lang')){paint();return true}
+ var w=document.createElement('div');w.className='zw-lang';w.setAttribute('role','group');w.setAttribute('aria-label','Operation language');
+ w.innerHTML='<button type="button">中</button><button type="button">EN</button>';
+ [].forEach.call(w.querySelectorAll('button'),function(btn){btn.onclick=function(){var L=/EN/i.test(btn.textContent)?'en':'zh';try{localStorage.setItem('zw.lang',L);localStorage.setItem('zw.oplang',L)}catch(e){}document.documentElement.classList.toggle('zw-op-en',L==='en');paint();dispatchEvent(new CustomEvent('zw-lang',{detail:L}))}});
+ ml.appendChild(w);paint();return true}
+var t=setInterval(function(){if(mount())clearInterval(t)},300);
+/* 语言切换：所有已打开的弹窗/面板实时重绘（同步重建，无动画不闪烁） */
+function zwRerenderLang(){try{if(window.ZW_JOY&&ZW_JOY.refresh)ZW_JOY.refresh()}catch(e){}
+ try{if(window.__zwRerenderModals)window.__zwRerenderModals()}catch(e){}}
+window.addEventListener('zw-lang',zwRerenderLang);
+window.addEventListener('message',function(e){try{var f=document.getElementById('zw-pro-demo');if(e.data&&e.data.zw==='need-login'&&e.origin===location.origin&&f&&e.source===f.contentWindow&&typeof window.openAuth==='function')window.openAuth()}catch(_){}});
+window.addEventListener('storage',function(e){if(e.key==='zw.lang')zwRerenderLang()});
+})();</script>
+<!-- ZW-SCROLL: 滚动速度感应的上下边缘渐隐（原生滚动，零劫持） -->
+<style>
+#zwEdgeT,#zwEdgeB{position:fixed;left:0;right:0;height:120px;z-index:18;pointer-events:none;opacity:0;will-change:opacity}
+#zwEdgeT{top:0;background:linear-gradient(to bottom,var(--zwEdgeC,rgba(16,12,9,.55)) 0%,transparent 100%)}
+#zwEdgeB{bottom:0;background:linear-gradient(to top,var(--zwEdgeC,rgba(16,12,9,.55)) 0%,transparent 100%)}
+:root[data-theme="night"] #zwEdgeT,:root[data-theme="dark"] #zwEdgeT,:root[data-theme="night"] #zwEdgeB,:root[data-theme="dark"] #zwEdgeB{--zwEdgeC:rgba(13,10,7,.6)}
+:root[data-theme="day"] #zwEdgeT,:root[data-theme="day"] #zwEdgeB{--zwEdgeC:rgba(243,236,222,.7)}
+@media (prefers-reduced-motion:reduce){#zwEdgeT,#zwEdgeB{display:none}}
+</style>
+<div id="zwEdgeT" aria-hidden="true"></div><div id="zwEdgeB" aria-hidden="true"></div>
+<script>(function(){
+var ET=document.getElementById('zwEdgeT'),EB=document.getElementById('zwEdgeB'),op=0,tgt=0,raf=0,lastY=scrollY,still=false;
+function edge(v){tgt=Math.min(1,v/30)*.85;if(tgt>op&&!raf)raf=requestAnimationFrame(tick)}
+function tick(){raf=0;op+= (tgt-op)*.12;if(Math.abs(tgt-op)<.008)op=tgt;
+ ET.style.opacity=EB.style.opacity=op.toFixed(3);
+ if(op>.01||tgt>.01)raf=requestAnimationFrame(tick)}
+addEventListener('scroll',function(){var dy=Math.abs(scrollY-lastY);lastY=scrollY;if(dy>0.5)edge(dy);else if(op>.01){tgt=0;if(!raf)raf=requestAnimationFrame(tick)}},{passive:true});
+})();</script>
+
+<!-- ZW-SMOOTH: 轻量滚轮阻尼 —— 只平滑离散滚轮刻度，触板小增量走原生动量；prefers-reduced-motion 时关闭；不碰 ZW-SCROLL -->
+<script>(function(){
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var target=null,raf=0,last=0;
+function step(now){
+  if(!raf)return;
+  var y=scrollY,d=target-y;
+  if(Math.abs(d)<1){scrollTo({top:target,left:0,behavior:'instant'});target=null;raf=0;return}
+  var k=1-Math.pow(.001,Math.max(0,now-last)/300);last=now;
+  scrollTo({top:y+d*k,left:0,behavior:'instant'});
+  raf=requestAnimationFrame(step);
+}
+addEventListener('wheel',function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  var dy=e.deltaY,ad=Math.abs(dy);
+  var disc=ad>=100&&(ad%100===0||ad%120===0);
+  if(!disc){if(raf){cancelAnimationFrame(raf);raf=0;target=null}return}
+  e.preventDefault();
+  if(target===null)target=scrollY;
+  target=Math.max(0,Math.min(target+dy,document.documentElement.scrollHeight-innerHeight));
+  last=performance.now();
+  if(!raf)raf=requestAnimationFrame(step);
+},{passive:false});
+/* 锚点跳转平滑：只拦截站内锚点链接（#titles 等），滚轮/触板一律走原生 */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a)return;var h=a.getAttribute('href');
+  if(!h||h==='#')return;var t=document.querySelector(h);if(!t)return;
+  e.preventDefault();
+  t.scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});
+});
+})();
+</script>
+
+<!-- ZW-THEME4: 四主题切换（宫墙/素宣/乌金/霁蓝，与习字台一致） -->
+<script>(function(){
+var TH=[['xuan','素宣','Xuan paper','#f6f1e4','#b3362b'],['palace','宫墙','Palace','#8a231d','#e8bd52'],['ink','乌金','Gold ink','#1a1714','#c9a45c'],['indigo','霁蓝','Indigo','#17224a','#d6b46c']];
+function valid(t){return TH.some(function(x){return x[0]===t})}
+function cur(){try{var t=JSON.parse(localStorage.getItem('zw.theme3')||'null')||localStorage.getItem('zw.home.theme')||'xuan';return valid(t)?t:'xuan'}catch(e){return 'xuan'}}
+function persist(t){try{localStorage.setItem('zw.home.theme',t);localStorage.setItem('zw.theme3',JSON.stringify(t));var o=JSON.parse(localStorage.getItem('zhongwen-palace-v1')||'{}');o.theme=t;localStorage.setItem('zhongwen-palace-v1',JSON.stringify(o))}catch(e){}}
+function demo(){return document.getElementById('zw-pro-demo')}
+function fromDemo(e){var f=demo();return !!(f&&f.contentWindow&&e.source===f.contentWindow)}
+function paint(){var c=cur();[].forEach.call(document.querySelectorAll('.zw-themes button'),function(x){var on=x.dataset.t===c;x.classList.toggle('on',on);x.setAttribute('aria-checked',on?'true':'false')})}
+function syncPro(t){var f=demo();if(f&&f.contentWindow){try{f.contentWindow.postMessage({zwtheme:t},location.origin)}catch(e){}}}
+function apply(t){if(!valid(t))return;persist(t);document.documentElement.dataset.theme=t;paint();syncPro(t)}
+window.zwSetTheme=apply;
+window.zwGetTheme=cur;
+window.addEventListener('storage',function(e){if(['zw.home.theme','zw.theme3','zhongwen-palace-v1'].indexOf(e.key)<0)return;var t=cur();document.documentElement.dataset.theme=t;paint();syncPro(t)});
+function mount(){var ml=document.querySelector('header .ml-auto');if(!ml)return false;
+ if(ml.querySelector('.zw-themes')){paint();return true}
+ var w=document.createElement('div');w.className='zw-themes';w.setAttribute('role','radiogroup');w.setAttribute('aria-label','Theme');
+ w.innerHTML=TH.map(function(t){return '<button type="button" data-t="'+t[0]+'" role="radio" aria-checked="false" title="'+t[1]+' · '+t[2]+'" aria-label="'+t[1]+' · '+t[2]+'" style="--t1:'+t[3]+';--t2:'+t[4]+'"></button>'}).join('');
+ [].forEach.call(w.querySelectorAll('button'),function(btn){btn.onclick=function(){apply(btn.dataset.t)}});
+ var lg=ml.querySelector('.zw-lang');ml.insertBefore(w,lg||null);paint();syncPro(cur());return true}
+window.addEventListener('message',function(e){var d=e.data||{};if(e.origin!==location.origin||!fromDemo(e))return;
+ if(d.zwh&&Number.isFinite(d.zwh)){var f=demo();f.style.height=Math.max(560,d.zwh)+'px'}
+ else if(d.zwtheme&&valid(d.zwtheme))apply(d.zwtheme);
+ else if(d.zwthemeReq)syncPro(cur())});
+var st=setInterval(function(){if(mount())clearInterval(st)},300);
+setInterval(function(){syncPro(cur())},4000);
+})();</script>
+
+<!-- ZW-SOCIAL: 任务栏社交入口（X / YouTube / GitHub），位于主题珠之前 -->
+<script>(function(){
+var NET=[
+ ['X','https://x.com/ShuimoStudio','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.5 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.8H5.3L17.8 20z"/></svg>'],
+ ['YouTube','https://www.youtube.com/@ShuimoStudio','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.6a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2c1.8.6 8.5.6 8.5.6s6.7 0 8.5-.6a2.9 2.9 0 0 0 2-2c.5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>'],
+ ['GitHub','https://github.com/ShuimoStudio','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.6 18.4.5 12 .5z"/></svg>']];
+function mount(){var ml=document.querySelector('header .ml-auto');if(!ml)return false;
+ if(ml.querySelector('.zw-social'))return true;
+ var w=document.createElement('div');w.className='zw-social';w.setAttribute('role','group');w.setAttribute('aria-label','Social media');
+ w.innerHTML=NET.map(function(n){return '<a href="'+n[1]+'" target="_blank" rel="noopener noreferrer" title="'+n[0]+' · ShuimoStudio" aria-label="'+n[0]+' ShuimoStudio">'+n[2]+'</a>'}).join('');
+ var th=ml.querySelector('.zw-themes');if(th)th.parentNode.insertBefore(w,th.nextSibling);else ml.appendChild(w);return true}
+var st=setInterval(function(){if(mount())clearInterval(st)},300);
+})();</script>
+
+<script src="audio/voicemap.js"></script>
+<script>
+/* ZW-RANK: 雅号七级与全站使用同步 —— 功名分 = 习字进度 + 通关奖励 + 字艺（打字最佳） */
+(function(){
+var TIERS=['single','double','triple','quad'];
+/* 七级门槛（功名分）：童生200 秀才600 举人1400 进士2600 翰林4500 文渊阁7500 */
+var LV=[{zh:'初窥门径',en:'Newcomer',need:0},{zh:'童生',en:'Tongsheng',need:200},{zh:'秀才',en:'Xiucai',need:600},{zh:'举人',en:'Juren',need:1400},{zh:'进士',en:'Jinshi',need:2600},{zh:'翰林学士',en:'Hanlin',need:4500},{zh:'文渊阁大学士',en:'Grand Secretary',need:7500}];
+var LIBP=null,seenRank=-1,firstTick=true,meritRank=0,meritScore=0;
+function lib(){if(!LIBP)LIBP=(window.__ZW_LIBRARY?Promise.resolve(window.__ZW_LIBRARY):fetch('pro/api/library.json').then(function(r){return r.json()})).catch(function(){return{entries:[]}});return LIBP}
+function LS(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function SV(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function merit(cb){var done=0,db={};try{db=JSON.parse(localStorage.getItem('zw-progress-local')||'{}')}catch(e){}
+ for(var k in db)if(db[k]&&db[k].done)done++;
+ var w={};try{w=JSON.parse(localStorage.getItem('zw.wallet')||'{}')}catch(e){}
+ var tiers=0;TIERS.forEach(function(t){if(w.tier&&w.tier[t])tiers++});
+ var chapters=0;
+ lib().then(function(d){var lv={};(d.entries||[]).forEach(function(e){if(e.tier&&e.level!=null){var key=e.tier+':'+e.level;lv[key]=lv[key]||{n:0,ok:0};lv[key].n++;if(db[e.id]&&db[e.id].done)lv[key].ok++}});
+  for(var key in lv)if(lv[key].n>0&&lv[key].ok===lv[key].n)chapters++;
+  var best={};try{best=JSON.parse(localStorage.getItem('zw.bests')||'{}')}catch(e){}
+  var chal=0;try{chal=JSON.parse(localStorage.getItem('zw.chalBest')||0)}catch(e){}
+  var score=done*8+chapters*120+tiers*300+(w.all?1500:0)+Math.min(best.cpm||0,80)*2+(best.acc>=90?200:best.acc>=85?100:0)+Math.min(chal,100);
+  cb(score)})}
+function rankOf(score){var r=0;for(var i=0;i<LV.length;i++)if(score>=LV[i].need)r=i;return r}
+window.zwRankByIndex=function(i){return LV[Math.max(0,Math.min(LV.length-1,Number(i)||0))]||LV[0]};
+window.zwRankInfo=function(score){return LV[rankOf(Number(score)||0)]||LV[0]};
+function getEarned(){var s=LS('zhongwen-palace-v1',{});return s.earned||0}
+function setEarned(v){var s=LS('zhongwen-palace-v1',{});s.earned=v;SV('zhongwen-palace-v1',s)}
+/* DOM 同步：雅号 <ol> 七级 li + “Next title” 文案（React 重渲染后由观察器重贴） */
+function patch(){var sec=document.getElementById('titles');if(!sec)return;
+ var lis=sec.querySelectorAll('ol li');if(!lis.length)return;
+ var want=meritRank;
+ var base='relative flex items-center gap-4 border p-3.5 transition-colors lg:flex-col lg:items-center lg:gap-3 lg:px-2 lg:pb-5 lg:pt-4 lg:text-center ';
+ for(var i=0;i<lis.length&&i<7;i++){var li=lis[i],ach=i<=want,nxt=i===want+1;
+  var cn=base+(ach?'border-[#f0d68a] bg-wall-deep/70':nxt?'border-silk/60 border-dashed':'border-silk/25');
+  if(li.className!==cn)li.className=cn;
+  var ac=i===want?'true':'false';if(li.getAttribute('aria-current')!==ac)li.setAttribute('aria-current',ac);
+  var seal=li.querySelector('span');if(seal){var sc='grid h-11 w-11 flex-none place-items-center font-li text-2xl leading-none '+(ach?'bg-[#f0d68a] text-[#5c1914]':'border border-silk/40 text-silk/80');if(seal.className!==sc)seal.className=sc}
+  var h3=li.querySelector('h3');if(h3)h3.classList.toggle('opacity-80',!ach)}
+ var p=sec.querySelector('p[aria-live]');if(p){var nx=LV[want+1],need=nx?nx.need-meritScore:0;
+  var txt=nx?(need>0?('Next title: '+nx.zh+' — '+need+' more merit points.') :'Next title: '+nx.zh+' — almost there.'):'There is no higher title. The library is yours.';
+  if(p.textContent!==txt)p.textContent=txt}}
+function toastRank(r){if(r<=seenRank)return;seenRank=r;
+ var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:9999;padding:10px 20px;border-radius:99px;background:#16130f;color:#ffd98a;font-size:13px;letter-spacing:.08em;box-shadow:0 14px 40px -12px rgba(0,0,0,.6)';
+ d.textContent='晋升 · '+LV[r].zh+' '+LV[r].en;document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
+function tick(){merit(function(score){var r=rankOf(score);meritScore=score;meritRank=r;
+ setEarned(r);patch();
+ if(firstTick){seenRank=r;firstTick=false;return}
+ if(r>seenRank)toastRank(r)})}
+new MutationObserver(function(){clearTimeout(window.__zwRankT);window.__zwRankT=setTimeout(patch,60)}).observe(document.body,{subtree:true,childList:true});
+setInterval(tick,2500);tick();
+})();
+</script>
+<script>
+/* ZW-VOICE: 朗读优先使用预生成女声录音（audio/female），无录音时回落浏览器 TTS */
+(function(){var S=window.speechSynthesis;if(!S||!window.ZW_VOICE)return;
+ var BASE='audio/female/',cur=null,orig=S.speak.bind(S),cancel=S.cancel.bind(S);
+ function stop(){if(cur){try{cur.pause()}catch(e){}cur=null}}
+ S.cancel=function(){stop();cancel()};
+ S.speak=function(u){try{var t=((u&&u.text)||'').trim(),V=window.ZW_VOICE,f=null;
+  if(t)f=(V.m&&V.m[t])||(V.p&&V.p[t])||(V.pt&&V.pt[t]);
+  if(f){stop();cancel();var a=new Audio(BASE+f);cur=a;a.onended=function(){if(cur===a)cur=null};
+   var q=a.play();if(q&&q.catch)q.catch(function(){cur=null;orig(u)});return}}catch(e){}
+ orig(u)};})();
+</script>
+
+<!-- ZW-USER-HOME: 首页用户系统（与习字台同一账号/钱包：zw.user + zw.wallet） -->
+<style>
+/* 弹窗打开时顶栏浮于遮罩之上：中/EN 等任务栏控件保持可点，语言可实时切换 */
+body:has(.zw-um) header{z-index:1!important}
+.zw-ubtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid;border-radius:4px;background:transparent;color:inherit;cursor:pointer;padding:0;flex:none}
+.zw-ubtn:hover{border-color:var(--gold,#a07a3a)}
+.zw-ubtn svg{width:16px;height:16px;stroke-width:1.7}
+.zw-um{position:fixed;inset:0;z-index:600;display:grid;place-items:center;background:rgba(24,14,8,.5);backdrop-filter:blur(3px);padding:16px}
+.zw-um.hidden{display:none}
+.zw-ucard{width:min(680px,94vw);max-height:92vh;overflow:auto;border-radius:8px;background:var(--raised,#f6efe1);color:var(--ink,#2a1d14);border:1px solid var(--line,#d8c9a8);box-shadow:0 40px 90px -30px rgba(20,8,4,.7);display:grid;grid-template-columns:220px 1fr}
+.zw-uart{background:linear-gradient(170deg,#8a231d,#5e150e);color:#f6e7c8;padding:26px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.zw-uart .seal{width:52px;height:52px;display:grid;place-items:center;background:#f6e7c8;color:#8a231d;font-size:26px;border-radius:5px;font-family:"Noto Serif SC",serif}
+.zw-uart .vt{font-size:26px;letter-spacing:.3em;font-family:"LXGW WenKai TC","Noto Serif SC",serif;margin-top:auto}
+.zw-uart q{font-size:11px;line-height:1.7;opacity:.85;display:block;margin-top:14px}
+.zw-uart .x{position:absolute;top:12px;right:12px;border:0;background:none;color:#f6e7c8;font-size:20px;cursor:pointer;opacity:.7}
+.zw-uform{padding:24px 26px;min-width:0}
+.zw-uform h3{margin:0 0 4px;font-size:19px;letter-spacing:.12em}
+.zw-uform .lead{font-size:12px;opacity:.6;margin:0 0 16px;line-height:1.6}
+.zw-utabs{display:flex;gap:6px;margin-bottom:16px}
+.zw-utabs button{flex:1;padding:8px 4px;border:1px solid var(--line,#d8c9a8);background:transparent;color:inherit;font-size:12px;letter-spacing:.1em;cursor:pointer;font-family:inherit;border-radius:4px}
+.zw-utabs button.on{background:var(--seal,#8a231d);border-color:var(--seal,#8a231d);color:#f6efe1}
+.zw-ufield{display:block;margin-bottom:10px}
+.zw-ufield span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.zw-ufield input{width:100%;box-sizing:border-box;border:1px solid var(--line,#d8c9a8);border-radius:5px;padding:9px 11px;font-size:13px;background:var(--paper,#efe6d0);color:inherit;font-family:inherit}
+.zw-ufield input:focus{outline:none;border-color:var(--gold,#a07a3a)}
+.zw-ubtn2{display:block;width:100%;padding:10px;border-radius:5px;border:1px solid var(--seal,#8a231d);background:var(--seal,#8a231d);color:#f6efe1;font-size:13px;letter-spacing:.16em;cursor:pointer;font-family:inherit;margin-top:6px}
+.zw-ubtn2.ghost{background:transparent;color:inherit;border-color:rgba(140,110,60,.5)}
+.zw-ugoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px;border:1px solid var(--line,#d8c9a8);border-radius:5px;background:#fff;color:#3c4043;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;margin-bottom:8px}
+.zw-gbox{display:flex;justify-content:center;margin:2px 0 4px;min-height:44px}
+.zw-udiv{display:flex;align-items:center;gap:10px;margin:10px 0 12px;color:var(--muted,#8a7f66);font-size:11px;letter-spacing:.08em}
+.zw-udiv::before,.zw-udiv::after{content:"";flex:1;height:1px;background:var(--line,#d8c9a8)}
+
+.zw-ugoogle svg{width:18px;height:18px}
+.zw-uqr{text-align:center;padding:14px 0}
+.zw-uqr img{width:168px;height:168px;border:1px solid var(--line,#d8c9a8);border-radius:6px;background:#fff;padding:6px}
+.zw-uqr .qn{font-size:12px;opacity:.7;margin-top:10px;line-height:1.7}
+.zw-uswitch{font-size:11.5px;opacity:.65;margin-top:12px;text-align:center}
+.zw-uswitch a{color:var(--seal,#8a231d);cursor:pointer;text-decoration:underline}
+.zw-uter{font-size:10.5px;opacity:.5;line-height:1.6;margin-top:14px;text-align:center}
+.zw-acct{display:grid;grid-template-columns:190px 1fr;gap:0;min-height:380px}
+.zw-acct .idc{padding:24px 18px;border-right:1px solid var(--line,#d8c9a8);text-align:center;background:var(--paper,#efe6d0)}
+.zw-acct .av{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;background:var(--seal,#8a231d);color:#f6efe1;font-size:30px;border-radius:8px;font-family:"Noto Serif SC",serif}
+.zw-acct .idc h4{margin:0;font-size:17px;letter-spacing:.08em}
+.zw-acct .idc .sub{font-size:11px;opacity:.6;margin:3px 0 12px}
+.zw-acct .coins{font-size:26px;font-weight:700;color:var(--gilt,var(--gold,#8a6428));font-variant-numeric:tabular-nums}
+.zw-acct .coins small{font-size:11px;opacity:.6;font-weight:400}
+.zw-cols{padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.zw-col{border:1px solid var(--line,#d8c9a8);border-radius:6px;padding:12px 14px;background:var(--paper,#efe6d0)}
+.zw-col h5{margin:0 0 8px;font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:8px}
+.zw-col h5 .tag{font-size:9px;letter-spacing:.14em;padding:2px 7px;border-radius:99px;background:rgba(201,164,92,.2);color:var(--gilt,#8a6428)}
+.zw-pack{display:flex;gap:8px;margin-bottom:8px}
+.zw-pack button{flex:1;padding:9px 4px;border:1px solid rgba(140,110,60,.45);background:transparent;color:inherit;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit}
+.zw-pack button:hover{border-color:var(--seal,#8a231d);color:var(--seal,#8a231d)}
+.zw-pack button b{display:block;font-size:15px;color:var(--gilt,var(--gold,#8a6428))}
+.zw-vrow{display:flex;gap:8px}
+.zw-vrow input{flex:1;min-width:0;border:1px solid var(--line,#d8c9a8);border-radius:5px;padding:8px 10px;font-size:12.5px;background:transparent;color:inherit;font-family:inherit}
+.zw-inp{width:100%;border:1px solid var(--line,#d8c9a8);border-radius:5px;padding:8px 10px;font-size:12.5px;background:transparent;color:inherit;font-family:inherit;margin-bottom:4px}
+.zw-lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin:8px 0 3px}
+.zw-avrow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.zw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#d8c9a8)}
+.zw-stats div{text-align:center}
+.zw-stats b{display:block;font-size:15px;color:var(--gilt,var(--gold,#8a6428));font-variant-numeric:tabular-nums}
+.zw-stats span{font-size:9.5px;letter-spacing:.08em;opacity:.6;text-transform:uppercase}
+.zw-note{font-size:10.5px;opacity:.55;line-height:1.6;margin-top:6px}
+.zw-sharegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.zw-sharegrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:1px solid var(--line,#d8c9a8);border-radius:6px;background:transparent;color:inherit;font-size:10.5px;cursor:pointer;font-family:inherit}
+.zw-sharegrid button:hover{border-color:var(--seal,#8a231d)}
+.zw-sharegrid .si{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:14px;color:#fff}
+.zw-out{display:block;width:100%;padding:9px;border-radius:5px;border:1px solid var(--seal,#8a231d);background:transparent;color:var(--seal,#8a231d);font-size:12px;letter-spacing:.14em;cursor:pointer;font-family:inherit;margin-top:10px}
+.zw-coinpop{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:700;padding:9px 18px;border-radius:99px;background:#16130f;color:#ffd98a;font-size:12.5px;letter-spacing:.06em;box-shadow:0 14px 40px -12px rgba(0,0,0,.6);animation:zwCoinUp 2.4s ease forwards;pointer-events:none;white-space:nowrap}
+@keyframes zwCoinUp{0%{opacity:0;transform:translate(-50%,14px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (max-width:760px){.zw-ucard{grid-template-columns:1fr}.zw-ucard .uart{padding:18px;flex-direction:row;align-items:center;gap:14px}.zw-ucard .uart .vt{margin:0;font-size:18px}.zw-ucard .uart q{display:none}.zw-acct{grid-template-columns:1fr}.zw-acct .idc{border-right:0;border-bottom:1px solid var(--line,#d8c9a8)}.zw-sharegrid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.zw-coinpop{animation-duration:.01s}}
+/* ZW-AUTH2: 登录卡重设计 —— 居中单卡、顶部印章横幅、胶囊页签、大圆角主按钮 */
+.zw-ucard{grid-template-columns:1fr;max-width:410px;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(30,10,5,.55)}
+.zw-uart{flex-direction:row;align-items:center;gap:14px;padding:18px 22px;background:linear-gradient(115deg,#8a231d 0%,#a83a26 60%,#c04a2e 100%)}
+.zw-uart .seal{width:46px;height:46px;font-size:23px;flex:none}
+.zw-uart .vt{margin:0;font-size:21px;letter-spacing:.34em}
+.zw-uart q{display:none}
+.zw-uart .x{top:10px;right:12px}
+.zw-uform{padding:22px 26px 26px}
+.zw-uform h3{font-size:18px}
+.zw-utabs{background:rgba(120,90,50,.12);border-radius:99px;padding:3px;gap:0}
+.zw-utabs button{border:0;border-radius:99px;padding:8px 4px;background:transparent}
+.zw-utabs button.on{background:var(--seal,#8a231d);color:#f6efe1;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.zw-ufield input{border-radius:8px;padding:11px 13px}
+.zw-ubtn2{border-radius:10px;padding:12px;font-size:13.5px}
+.zw-ugoogle{border-radius:10px;padding:11px}
+.zw-uqr{border:1px dashed var(--line,#d8c9a8);border-radius:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.zw-uqr:hover{border-color:var(--seal,#8a231d);background:rgba(160,50,30,.05)}
+.zw-uswitch{margin-top:14px}
+/* ZW-AUTH3: 水墨留白风 —— 细线分隔、竖排印章点缀、无横幅大色块 */
+.zw-ucard{border:1px solid var(--line-strong,#c89b40);border-radius:4px;box-shadow:0 24px 60px -24px rgba(30,15,5,.4);background:var(--paper,#f6efe1)}
+.zw-uart{display:none}
+.zw-uform{position:relative;padding:26px 30px 28px}
+.zw-uform::before{content:"";position:absolute;top:14px;bottom:14px;left:12px;width:2px;background:linear-gradient(180deg,transparent,var(--seal,#8a231d) 18%,var(--seal,#8a231d) 82%,transparent);opacity:.5}
+.zw-uform h3{font-size:19px;letter-spacing:.4em;padding-left:16px}
+.zw-uform .zw-uq{font-size:12px;opacity:.6;padding-left:16px;margin:2px 0 16px;letter-spacing:.08em}
+.zw-utabs{background:transparent;border:1px solid var(--line,#d8c9a8);border-radius:0;padding:0;gap:0;margin-left:16px;width:calc(100% - 16px)}
+.zw-utabs button{border:0;border-right:1px solid var(--line,#d8c9a8);border-radius:0;padding:9px 4px;background:transparent;font-size:13px;letter-spacing:.15em}
+.zw-utabs button:last-child{border-right:0}
+.zw-utabs button.on{background:transparent;color:var(--seal,#8a231d);box-shadow:inset 0 -2px 0 var(--seal,#8a231d)}
+.zw-ufield{margin-left:16px}
+.zw-ufield input{border:0;border-bottom:1px solid var(--line,#d8c9a8);border-radius:0;padding:11px 4px;background:transparent;font-size:15px}
+.zw-ufield input:focus{border-bottom-color:var(--seal,#8a231d);outline:none}
+.zw-ubtn2{border-radius:0;margin-left:16px;width:calc(100% - 16px);padding:13px;letter-spacing:.35em;font-size:14px}
+.zw-ugoogle{border-radius:0;margin-left:16px;width:calc(100% - 16px);border:1px solid var(--line-strong,#c89b40)}
+.zw-uqr{border:1px solid var(--line,#d8c9a8);border-radius:0;margin-left:16px;width:calc(100% - 16px)}
+.zw-uqr img{border-radius:2px}
+.zw-uswitch{margin-left:16px}
+.zw-uform .lead{margin-left:16px}
+.zw-note{margin-left:16px;font-size:11px;opacity:.55;text-align:center}
+.zw-umodal .x{position:absolute;top:8px;right:10px;z-index:2}
+/* #zwSetM card size: 440px in zw-sheet.css + inline zw-sheet-v9 */
+/* ZW-TASKBAR v3: 印章排版 —— 散置无容器、竖排小字标签、印章头像、纯文字语言 */
+header .ml-auto{display:flex;align-items:center;gap:12px;height:30px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+header .ml-auto .zw-themes{display:flex;align-items:center;justify-content:center;gap:8px;height:30px;padding:0 8px;border:1px solid var(--line-strong,#c89b4080);border-radius:6px;background:transparent;margin:0;box-shadow:none}
+header .ml-auto .zw-themes button{width:16px;height:16px;border:0;border-radius:50%;padding:0;box-shadow:inset 0 0 0 1px rgba(30,15,5,.3);transition:transform .15s,opacity .15s}
+header .ml-auto .zw-themes button:hover{transform:scale(1.15)}
+header .ml-auto .zw-themes button.on{transform:scale(1.15);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--gold)}
+header .ml-auto .zw-lang{position:relative;display:flex;align-items:center;gap:0;border:0;border-radius:0;overflow:visible;background:transparent;margin:0;padding:0;flex:none;height:30px}
+header .ml-auto .zw-lang button{height:30px;padding:0;font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.05em;border:0;border-radius:0;background:transparent;color:inherit;opacity:.6;cursor:pointer;transition:color .15s,opacity .15s}
+header .ml-auto .zw-lang button+button{margin-left:8px;padding-left:8px;border-left:1px solid var(--line);height:18px;display:flex;align-items:center}
+header .ml-auto .zw-lang button:hover{opacity:1}
+header .ml-auto .zw-lang button.on{color:var(--cinnabar,#8a231d);font-weight:700;opacity:1;box-shadow:none}
+/* Reserve bold width so 中/EN state cannot shift the neighboring user icon */
+header .ml-auto .zw-lang button::after{content:"";font-weight:600;height:0;overflow:hidden;visibility:hidden;pointer-events:none;user-select:none;letter-spacing:inherit;font-family:inherit;font-size:inherit;display:block;line-height:0}
+header .ml-auto .zw-lang button:first-child::after{content:"中"}
+header .ml-auto .zw-lang button+button::after{content:"EN"}
+
+header .ml-auto #zwUserBtnH{position:relative;width:30px;height:30px;border-radius:6px;padding:0;font-size:14px;flex:none;overflow:hidden;border:1px solid var(--line-strong,#c89b4080);background:transparent;box-shadow:none;opacity:.75;transition:opacity .15s,border-color .15s}
+header .ml-auto #zwUserBtnH:hover{opacity:1;border-color:var(--gold,#c9a45c)}
+header .ml-auto #zwUserBtnH svg{width:17px;height:17px}
+header .ml-auto #zwUserBtnH img{width:17px;height:17px}
+/* 乌金/霁蓝：用户图标与相邻社交图标同色（采集 currentColor = 社交 SVG 的 color:inherit） */
+html[data-theme="ink"] header .ml-auto #zwUserBtnH img,
+html[data-theme="indigo"] header .ml-auto #zwUserBtnH img{
+  width:17px!important;
+  height:0!important;
+  padding:17px 0 0!important;
+  box-sizing:content-box!important;
+  overflow:hidden;
+  background-color:currentColor;
+  -webkit-mask:url("pro/user.png") no-repeat center/contain;
+  mask:url("pro/user.png") no-repeat center/contain;
+}
+
+header .ml-auto button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (min-width:1024px){header .ml-auto button[aria-label="Play the music"],header .ml-auto button[aria-label="Pause the music"]{display:none!important}}
+@media (max-width:639px){header .ml-auto{gap:12px}header>div{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header>div::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion:reduce){header .ml-auto .zw-themes button,header .ml-auto .zw-lang button{transition:none}}
+/* 弹窗内层卡片中和 + 图标尺寸修复 */
+.zw-ucard .zw-ucard{border:0!important;box-shadow:none!important;background:transparent!important;max-width:none!important;width:100%!important;border-radius:0;padding:0;max-height:none;overflow:visible}
+#zwShareM>.zw-ucard{max-width:680px}
+.zw-col h5 svg{width:15px;height:15px;flex:none;stroke-width:1.8}
+.zw-out svg{width:14px;height:14px;vertical-align:-2px}
+/* ZW-SET3: 用户设置「宣纸手账」紧凑双栏 —— 一页排下，功能更多 */
+/* size of #zwSetM card is in shared/zw-sheet.css (small centered 帖) */
+.zw-setx{position:absolute;top:8px;right:12px;z-index:2}
+.zw-jr{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:12px 24px 10px}
+.zw-jr-head{grid-column:1/-1;display:flex;gap:12px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line,#d8c9a8)}
+.zw-jr-seal{width:34px;height:34px;flex:none;display:grid;place-items:center;background:var(--seal,#8a231d);color:#f6e7c8;font-size:17px;border-radius:6px;font-family:"Noto Serif SC",serif;box-shadow:0 8px 18px -8px rgba(60,20,10,.55);transform:rotate(-3deg)}
+.zw-jr-id{flex:1;min-width:0;display:flex;gap:12px;align-items:center}
+.zw-jr-av{width:40px;height:40px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--seal,#8a231d);color:#f6e7c8;font-size:18px;font-family:"Noto Serif SC",serif;overflow:hidden;border:2px solid rgba(160,120,50,.45);box-shadow:0 10px 22px -10px rgba(60,30,10,.5)}
+.zw-jr-idtx{flex:1;min-width:0}
+.zw-jr-idtx h3{margin:0;font-size:18px;letter-spacing:.08em;font-family:"Noto Serif SC",serif}
+.zw-jr-idtx .sub{font-size:11.5px;opacity:.6;margin:2px 0 5px}
+.zw-jr-idtx .coins{font-size:19px;font-weight:700;color:var(--gilt,#8a6428);font-variant-numeric:tabular-nums}
+.zw-jr-idtx .coins small{font-size:11px;opacity:.6;font-weight:400}
+.zw-jr-unl{color:var(--gilt,#8a6428);font-weight:700;font-size:12px;margin:0 0 4px}
+.zw-jr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px;padding-top:5px;border-top:1px solid var(--line,#d8c9a8)}
+.zw-jr-stats div{text-align:center}
+.zw-jr-stats b{display:block;font-size:12px;color:var(--gilt,#8a6428);font-variant-numeric:tabular-nums}
+.zw-jr-stats span{font-size:9px;letter-spacing:.1em;opacity:.6}
+.zw-jr-sec{padding:6px 0;border-bottom:1px dashed var(--line,#d8c9a8)}
+.zw-jr-sec:nth-of-type(even){border-left:1px dashed var(--line,#d8c9a8);padding-left:16px}
+.zw-jr-sec:last-child{border-bottom:0}
+.zw-jr-sec.zw-jr-wide{grid-column:1/-1}
+.zw-jr-dt{margin-top:4px}
+.zw-jr-dt summary{font-size:11px;letter-spacing:.1em;opacity:.6;cursor:pointer;list-style:none;padding:3px 0;user-select:none}
+.zw-jr-dt summary::-webkit-details-marker{display:none}
+.zw-jr-dt summary::before{content:'▸ ';opacity:.7}
+.zw-jr-dt[open] summary::before{content:'▾ '}
+.zw-jr-sh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.zw-jr-sh .sg{width:18px;height:18px;flex:none;display:grid;place-items:center;background:var(--seal,#8a231d);color:#f6e7c8;font-size:10px;border-radius:4px;font-family:"Noto Serif SC",serif}
+html.zw-op-en .zw-jr-sh .sg{display:none}
+.zw-jr-sh h5{margin:0;font-size:14px;letter-spacing:.18em;font-family:"Noto Serif SC",serif;font-weight:600}
+.zw-jr-sh .en{font-size:9px;letter-spacing:.22em;text-transform:uppercase;opacity:.5}
+.zw-jr-sh .tag{margin-left:auto}
+.zw-jr .zw-lbl{font-size:10.5px;margin:4px 0 2px}
+.zw-jr .zw-inp,.zw-jr .zw-vrow input{font-size:12px;padding:5px 9px}
+.zw-jr .zw-note{font-size:11px;line-height:1.5}
+.zw-jr .zw-avrow{margin-bottom:3px}
+.zw-jr .zw-pack{gap:5px}
+.zw-jr .zw-pack button{font-size:11px;padding:5px 4px}
+.zw-jr .zw-pack button b{font-size:13px}
+.zw-jr .zw-vrow{gap:5px}
+.zw-jr .zw-ubtn2{font-size:12px;padding:6px 13px}
+.zw-jr .zw-out{font-size:12px;padding:7px}
+.zw-jr .zw-lang button{height:30px;padding:0 13px;font-size:12px}
+.zw-jr #zwCoinLog{font-size:11.5px;line-height:1.6}
+.zw-jr .coins{font-size:18px;margin-bottom:6px}
+.zw-jr-idtx h3{font-size:17px}
+.zw-jr-idtx .sub{font-size:11px}
+@media(max-width:720px){.zw-jr{grid-template-columns:1fr;padding:18px 18px 12px}.zw-jr-sec:nth-of-type(even){border-left:0;padding-left:0}.zw-jr-stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script>(function(){
+"use strict";
+var LS=function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+var SV=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+var curLang=function(){try{return localStorage.getItem('zw.lang')==='en'?'en':'zh'}catch(e){return 'zh'}};
+function syncOpLang(){var L=curLang();document.documentElement.classList.toggle('zw-op-en',L==='en');return L}
+var en=function(){try{var v=localStorage.getItem('zw.lang');if(v==='en')return true;if(v==='zh')return false}catch(e){}return document.documentElement.classList.contains('zw-op-en')};
+var T=function(k,z,e2){return en()?(e2||z):k};
+function hashPw(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+var W=LS('zw.wallet',{bal:0,log:[],tier:{},all:false,shared:[],vouchers:[]});
+function saveW(){SV('zw.wallet',W)}
+window.zwCoin=function(amt,src,note){amt=Math.round(amt||0);if(!amt)return 0;
+ W.bal=Math.max(0,W.bal+amt);W.log.unshift({amt:amt,src:src||'misc',note:note||'',t:Date.now()});W.log=W.log.slice(0,50);saveW();coinPop(amt);
+ try{var C=JSON.parse(localStorage.getItem('zw.credits')||'null');if(C&&typeof C.bal==='number'){C.bal=W.bal;C.by=C.by||{};C.log=Array.isArray(C.log)?C.log:[];C.log.unshift({t:Date.now(),src:'wallet',amt:amt,note:note||''});C.log=C.log.slice(0,50);localStorage.setItem('zw.credits',JSON.stringify(C))}}catch(_){}
+ return W.bal};
+/* ---------- 兑换码 ----------
+ * ZW_VIP：VIP 白名单（大客户体验 ♾️ 铜钱），输入邮箱或名单内任意串即激活，永久有效（本机）。
+ * 加人/删人只改这一个数组，部署即生效。 */
+var ZW_VIP=['zhouleo1979@gmail.com'];
+function zwVip(){try{if(window.__zwServerSession&&window.__zwServerSession.vip)return true;if(localStorage.getItem('zw.vip')==='1')return true}catch(e){}return false}
+function zwRedeemSig(amt){return hashPw('zwrdm.'+amt+'.cyrabits-2026').replace(/^h/,'').slice(0,4).toUpperCase()}
+window.zwRedeem=function(raw){var code=String(raw||'').trim();if(!code)return 'empty';
+ var key=code.toLowerCase().replace(/\s+/g,'');
+ if(ZW_VIP.indexOf(key)>=0){try{localStorage.setItem('zw.vip','1')}catch(e){}return 'vip'}
+ var c=code.toUpperCase().replace(/\s+/g,''),m=/^ZW-(\d{1,6})-([0-9A-Z]{4})$/.exec(c);
+ if(!m)return 'bad';
+ var amt=+m[1];if(amt<1||amt>1000000)return 'bad';
+ if(m[2]!==zwRedeemSig(amt))return 'bad';
+ W.vouchers=W.vouchers||[];
+ if(W.vouchers.indexOf(c)>=0)return 'used';
+ W.vouchers.push(c);saveW();window.zwCoin(amt,'voucher',c);return 'ok'};
+function coinTxt(){return zwVip()?'♾️':W.bal.toLocaleString()}
+function coinPop(amt){if(!amt)return;var d=document.createElement('div');d.className='zw-coinpop';
+ d.textContent=(amt>0?'+':'−')+Math.abs(amt).toLocaleString()+' '+T('铜钱','Coins','Coins');
+ document.body.appendChild(d);setTimeout(function(){d.remove()},2500)}
+/* 打赏：跳转 PayPal 收款页（纯打赏，不发放任何积分/权益） */
+var ZW_PP='7107971@qq.com';
+window.zwDonate=function(usd){window.open('https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent(ZW_PP)+'&item_name='+encodeURIComponent('Support zhongwen.life')+'&currency_code=USD'+(usd?'&amount='+usd:''),'_blank','noopener')};
+function getU(){return LS('zw.user',null)}
+function setU(u){SV('zw.user',u)}
+function isLogin(){var u=getU();return !!(u&&u.nick&&u.via!=='guest'&&u.via!=='demo')}
+var IU={user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ coins:'<circle cx="8" cy="8" r="6"/><path d="M18.1 9.9a6 6 0 1 1-8.2 8.2M7 6h1v4M16.7 14.3l1.4 1.4"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+ ticket:'<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ g:'<path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l-.02.15 3.5 2.7.24.02c2.2-2 3.5-5 3.5-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.8-2.9c-1 .7-2.4 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5l-.14.01-3.6 2.8-.05.13C3.4 21.3 7.4 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-.01-.16-3.6-2.8-.12.06C.5 8.3 0 10.1 0 12s.5 3.7 1.1 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.6c2.3 0 3.8 1 4.7 1.8l3.4-3.3C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.7 1.1 6.6l3.9 3c1-2.9 3.7-5 7-5z"/>'};
+function ix(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IU[k]+'</svg>'}
+
+function zwPracticeResumeEl(){
+  var stage=document.querySelector('input[aria-label="在此键入拼音"],input[aria-label="Type the pinyin here"]');
+  if(stage&&stage.offsetParent!==null)return stage;
+  return document.querySelector('[aria-label="习字 Practice"]')||document.getElementById('root');
+}
+function zwRememberPractice(){
+  var a=document.activeElement;
+  if(a&&a.closest&&a.closest('.zw-um'))return;
+  if(a&&a!==document.body&&a!==document.documentElement&&!(a.closest&&a.closest('.zw-um')))window.__zwResumeEl=a;
+  else window.__zwResumeEl=zwPracticeResumeEl();
+}
+function zwResumePractice(){
+  var el=window.__zwResumeEl;
+  window.__zwResumeEl=null;
+  var target=null;
+  var stage=document.querySelector('input[aria-label="在此键入拼音"],input[aria-label="Type the pinyin here"]');
+  if(stage&&stage.offsetParent!==null)target=stage;
+  else if(el&&el.isConnected&&!(el.closest&&el.closest('.zw-um'))&&el.offsetParent!==null)target=el;
+  else target=zwPracticeResumeEl();
+  if(target&&typeof target.focus==='function'){
+    try{target.focus({preventScroll:true})}catch(e){try{target.focus()}catch(_){}}
+  }
+}
+function zwVisibleModals(){return [].slice.call(document.querySelectorAll('.zw-um')).filter(function(m){return !m.classList.contains('hidden')})}
+function zwTopModal(){var a=zwVisibleModals();return a[a.length-1]||null}
+function zwFocusable(root){return [].slice.call(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')).filter(function(el){if(el.closest&&el.closest('[hidden]'))return false;try{var st=getComputedStyle(el);return st.display!=='none'&&st.visibility!=='hidden'&&el.getClientRects().length>0}catch(e){return true}})}
+function zwFocusModal(m){
+ if(!m)return;
+ var f=zwFocusable(m),card=m.querySelector('.zw-ucard'),el=f[0]||card;
+ if(el){try{el.focus({preventScroll:true})}catch(e){try{el.focus()}catch(_){}}}
+}
+function zwSyncModalState(){var opens=zwVisibleModals(),top=opens[opens.length-1]||null;
+ [].forEach.call(document.body.children,function(el){if(el.classList&&el.classList.contains('zw-um'))return;if(opens.length)el.setAttribute('inert','');else el.removeAttribute('inert')});
+ opens.forEach(function(m){var on=m===top;if(on){m.removeAttribute('inert');m.setAttribute('aria-hidden','false')}else{m.setAttribute('inert','');m.setAttribute('aria-hidden','true')}});
+ document.documentElement.classList.toggle('zw-sheet-lock',!!opens.length)}
+if(!window.__zwSheetKeys){
+ window.__zwSheetKeys=1;
+ window.addEventListener('keydown',function(e){
+  var top=zwTopModal();if(!top)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeM(top.id);return}
+  if(e.key==='Tab'){
+   var f=zwFocusable(top);if(!f.length)return;var first=f[0],last=f[f.length-1],a=document.activeElement;
+   if(e.shiftKey&&(a===first||!top.contains(a))){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&(a===last||!top.contains(a))){e.preventDefault();first.focus()}
+   e.stopImmediatePropagation();return;
+  }
+  var t=e.target;
+  if(t&&top.contains(t)&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  e.stopImmediatePropagation();
+ },true);
+}
+function mkModal(id,inner,label){var old=document.getElementById(id),returnFocus=old&&old.__zwReturnFocus;if(old)old.remove();
+ var m=document.createElement('div');m.id=id;m.className='zw-um';m.setAttribute('aria-hidden','false');
+ m.innerHTML='<div class="zw-ucard" role="dialog" aria-modal="true" tabindex="-1"'+(label?' aria-label="'+String(label).replace(/"/g,'&quot;')+'"':'')+'>'+inner+'</div>';
+ m.__zwReturnFocus=returnFocus||document.activeElement;
+ m.addEventListener('click',function(e){if(e.target===m)closeM(id)});
+ zwRememberPractice();document.body.appendChild(m);zwSyncModalState();
+ var card=m.querySelector('.zw-ucard');if(card){try{card.focus({preventScroll:true})}catch(e){try{card.focus()}catch(_){}}}
+ return m}
+function closeM(id){var m=document.getElementById(id);if(!m)return;var ret=m.__zwReturnFocus;m.classList.add('hidden');m.setAttribute('aria-hidden','true');m.removeAttribute('inert');
+ if(location.hash&&/^#(login|settings|account)$/.test(location.hash)){if(history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
+ zwSyncModalState();var next=zwTopModal();if(!next)zwResumePractice();
+ if(next){if(ret&&next.contains(ret)){try{ret.focus({preventScroll:true})}catch(e){}}else zwFocusModal(next)}
+ else{var target=ret&&ret.isConnected?ret:(ret&&ret.id?document.getElementById(ret.id):null);if(!target||!target.isConnected||(target.closest&&target.closest('.zw-um')))target=zwPracticeResumeEl();if(target&&typeof target.focus==='function'){try{target.focus({preventScroll:true})}catch(e){try{target.focus()}catch(_){}}}}}
+var authStep='id',authId='';
+function avatarOf(u){var a=(u&&u.avatar)||'';if(/^[A-Za-z0-9]$/.test(a))return '<img src="pro/user.png" style="width:100%;height:100%;object-fit:contain">';return escH(a||'学')}
+function openAuth(){authStep='id';authId='';renderAuth();if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#login')}
+function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el)prev[id]=el.value});var lg=curLang();
+ var m=mkModal('zwAuthM',
+ '<div class="zw-uform"><button type="button" class="x" data-x="1" aria-label="'+T('关闭','Close','Close')+'" style="position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;opacity:.6">'+ix('x')+'</button>'+
+ (authStep==='id'?'<h3>'+T('中文生活','Zhong Wen','Zhong Wen')+'</h3>':
+  authStep==='pw'?'<h3>'+T('输入密码','Enter your password','Enter your password')+'</h3><p class="lead">'+escH(authId)+'</p>':
+  '<h3>'+T('创建账号','Create your account','Create your account')+'</h3><p class="lead">'+escH(authId)+'</p>')+
+ '<div id="zwAuthBody"></div>'+
+ '<div class="zw-lang" role="group" aria-label="'+T('语言','Language','Language')+'"><button type="button" class="'+(lg==='zh'?'on':'')+'" aria-pressed="'+(lg==='zh'?'true':'false')+'">中</button><button type="button" class="'+(lg==='en'?'on':'')+'" aria-pressed="'+(lg==='en'?'true':'false')+'">EN</button></div></div>',authStep==='id'?T('登录或创建账号','Sign in or create an account','Sign in or create an account'):authStep==='pw'?T('输入密码','Enter your password','Enter your password'):T('创建账号','Create your account','Create your account'));
+ m.querySelector('.x').onclick=function(){closeM('zwAuthM')};
+ var body=m.querySelector('#zwAuthBody');
+ if(authStep==='id'){
+  body.innerHTML='<div id="zwGBox" class="zw-gbox"></div>'+
+  '<label class="zw-ufield"><span>'+T('邮箱或用户名','Email or username','Email or username')+'</span><input id="zwAId" maxlength="60" autocomplete="username" placeholder="name@example.com"></label>'+
+  '<button class="zw-ubtn2" id="zwASubmit">'+T('继续','Continue','Continue')+'</button>'+
+  '<div class="zw-uter">'+T('继续即表示你同意我们的','By continuing, you agree to our ','By continuing, you agree to our ')+'<a href="learn/terms/index.html" target="_blank" rel="noopener">'+T('服务条款','Terms of Service','Terms of Service')+'</a>'+T('、',' and ',' and ')+'<a href="learn/privacy/index.html" target="_blank" rel="noopener">'+T('隐私政策','Privacy Policy','Privacy Policy')+'</a>'+T('与 Cookie 使用政策。',' and Cookie policy.',' and Cookie policy.')+'</div>';
+  body.querySelector('#zwASubmit').onclick=authIdNext;
+  setTimeout(googleBtn,50);
+ }else if(authStep==='pw'){
+  body.innerHTML='<label class="zw-ufield"><span>'+T('密码','Password','Password')+'</span><input id="zwAPw" type="password" maxlength="60" autocomplete="current-password"></label>'+
+  '<button class="zw-ubtn2" id="zwASubmit">'+T('登录','Log in','Log in')+'</button>'+
+  '<div class="zw-uswitch"><a data-back="1">'+T('换一个邮箱或用户名','Use a different email or username','Use a different email or username')+'</a></div>';
+  body.querySelector('#zwASubmit').onclick=authPwSubmit;
+  body.querySelector('[data-back]').onclick=function(){authStep='id';renderAuth()};
+ }else{
+  var sug=authId.indexOf('@')<0?authId:authId.split('@')[0];
+  body.innerHTML='<label class="zw-ufield"><span>'+T('昵称','Nickname','Nickname')+'</span><input id="zwAName" maxlength="20" value="'+escH(sug)+'" placeholder="'+T('给自己起个名字','Pick a name','Pick a name')+'"></label>'+
+  '<label class="zw-ufield"><span>'+T('密码','Password','Password')+'</span><input id="zwAPw" type="password" maxlength="60" autocomplete="new-password"></label>'+
+  '<button class="zw-ubtn2" id="zwASubmit">'+T('创建账号','Create account','Create account')+'</button>'+
+  '<div class="zw-uswitch"><a data-back="1">'+T('返回','Back','Back')+'</a></div>';
+  body.querySelector('#zwASubmit').onclick=authRegSubmit;
+  body.querySelector('[data-back]').onclick=function(){authStep='id';renderAuth()};
+ }
+ m.querySelectorAll('.zw-lang button').forEach(function(btn){btn.onclick=function(){setLang(/EN/i.test(btn.textContent)?'en':'zh')}});
+ ['zwAId','zwAPw','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el&&prev[id]!=null)el.value=prev[id]});
+ m.classList.remove('hidden')}
+function authIdNext(){authId=((document.getElementById('zwAId')||{}).value||'').trim();
+ if(!authId){alert(T('请输入邮箱或用户名','Enter your email or username','Enter your email or username'));return}
+ var u=getU(),id=authId.toLowerCase();
+ if(u&&u.pw&&(id===(u.nick||'').toLowerCase()||id===(u.email||'').toLowerCase()||id===(u.user||'').toLowerCase()))authStep='pw';
+ else authStep='reg';
+ renderAuth()}
+function authPwSubmit(){var pw=(document.getElementById('zwAPw')||{}).value||'',u=getU();
+ if(!u||!u.pw||!pwMatches(pw,u.pw)){alert(T('密码不正确','Incorrect password','Incorrect password'));return}
+ afterLogin(T('欢迎回来， ','Welcome back, ','Welcome back, ')+u.nick)}
+function authRegSubmit(){var nick=((document.getElementById('zwAName')||{}).value||'').trim(),pw=(document.getElementById('zwAPw')||{}).value||'';
+ if(!nick){alert(T('请填写昵称','Please enter your nickname','Please enter your nickname'));return}
+ if(pw.length<8){alert(T('密码至少 8 位','Password needs at least 8 characters','Password needs at least 8 characters'));return}
+ var email=authId.indexOf('@')>=0?authId:'',user=nick.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||'learner';
+ if(!email&&authId)user=authId.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||user;
+ var u={nick:nick.slice(0,20),user:user,email:email,avatar:'学',pw:hashPw(pw),since:Date.now(),via:'password'};
+ setU(u);welcomeBonus(u);afterLogin(T('欢迎， ','Welcome, ','Welcome, ')+u.nick)}
+function welcomeBonus(u){if(!u||u.welcomed||u.bonus500)return;u.welcomed=1;u.bonus500=1;setU(u);window.zwCoin(500,'welcome',T('新用户礼金 500 铜钱','Welcome gift: 500 coins','Welcome gift: 500 coins'))}
+function afterLogin(msg){closeM('zwAuthM');try{if(window.zwOnLoggedIn)window.zwOnLoggedIn()}catch(e){}if(msg)setTimeout(function(){var d=document.createElement('div');d.className='zw-coinpop';d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)},300)}
+var GID='970037154216-ca9s4h1krcuv5uvkgagfd0mj1um9it3b.apps.googleusercontent.com';
+var gTok=null;
+function loadGIS(){return new Promise(function(ok,no){if(window.google&&google.accounts)return ok();
+ var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function googleSignedIn(p){if(!p||!p.email)return;
+ var old=getU(),u=old&&old.email===p.email?old:{nick:(p.given_name||p.name||'Learner').slice(0,20),user:'g'+(p.sub||'').slice(-8),email:p.email,avatar:'学',since:Date.now(),via:'google'};
+ u.google=p.sub;u.photo=p.picture||u.photo;setU(u);welcomeBonus(u);afterLogin(T('欢迎， ','Welcome, ','Welcome, ')+u.nick)}
+function wxDemo(){var u=getU();
+ if(!(u&&u.via==='wechat')){u={nick:'微信用户'+Math.floor(Math.random()*900+100),user:'wx'+Date.now().toString(36),avatar:'微',since:Date.now(),via:'wechat'};setU(u)}
+ welcomeBonus(u);afterLogin(T('欢迎， ','Welcome, ','Welcome, ')+u.nick)}
+function googleInit(){return loadGIS().then(function(){
+ if(!(window.google&&google.accounts&&google.accounts.id))return null;
+ if(!window.__gInit){window.__gInit=true;google.accounts.id.initialize({client_id:GID,callback:function(resp){
+  var c=resp&&resp.credential,p=null;
+  if(c){try{var b=c.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var s=atob(b);p=JSON.parse(decodeURIComponent([].map.call(s,function(ch){return '%'+('0'+ch.charCodeAt(0).toString(16)).slice(-2)}).join('')))}catch(e){}}
+  if(p&&p.email)googleSignedIn(p);else alert(T('Google 登录失败','Google sign-in failed','Google sign-in failed'));
+ }});}
+ return google.accounts.id})}
+function googleBtn(){var box=document.getElementById('zwGBox');if(!box)return;
+ googleInit().then(function(gid){
+  if(!gid){box.innerHTML='<p class="zw-note">'+T('Google 服务不可用','Google unavailable','Google unavailable')+'</p>';return}
+  try{if(window.zwSheetGoogleBtn){window.zwSheetGoogleBtn(gid,box,T)}else{gid.prompt()}}catch(e){box.innerHTML='<p class="zw-note">'+T('Google 登录不可用','Google sign-in unavailable','Google sign-in unavailable')+': '+String(e&&e.message||e)+'</p>'}
+ }).catch(function(){box.innerHTML='<p class="zw-note">'+T('Google 服务不可用','Google unavailable','Google unavailable')+'</p>'})}
+function openAcct(){openSettings()}
+function hasShared(){var u=getU();return !!(u&&u.shared)||((W.shared||[]).indexOf('device')>=0)}
+function paintCoinLog(m){var box=m&&m.querySelector('#zwCoinLog');if(!box)return;
+ var SRC={welcome:T('新用户礼金','New member bonus','New member bonus'),recharge:T('充值','Recharge','Recharge'),share:T('分享奖励','Share reward','Share reward'),tier:T('通关奖励','Tier reward','Tier reward'),all:T('四卷皆成','All tiers complete','All tiers complete'),mistake:T('订正扣款','Correction fee','Correction fee'),voucher:T('代金券','Voucher','Voucher'),section:T('小节通关','Section clear','Section clear'),comp:T('理解参与','Comprehension','Comprehension'),brush:T('书法练习','Calligraphy','Calligraphy'),speak:T('朗读练习','Read aloud','Read aloud'),wallet:T('玩法积分','Play credits','Play credits'),
+  quest:T('今日签','Daily stick','Daily stick'),chest:T('摇签','Fortune draw','Fortune draw'),tierwin:T('整卷通关','Tier complete','Tier complete'),wager:T('押注','Wager','Wager'),ach:T('功名碑','Honor','Honor'),event:T('机缘','Fortune','Fortune'),gacha:T('开运签','Fortune draw','Fortune draw'),shop:T('雅集','Collection','Collection'),feedback:T('反馈','Feedback','Feedback'),
+  typing:T('打字','Typing','Typing'),snake:T('贪吃蛇','Snake','Snake'),match:T('数字配对','Number match','Number match'),falling:T('落字','Falling','Falling'),syn:T('同义词','Synonyms','Synonyms'),chess:T('象棋','Chess','Chess'),dialect:T('方言','Dialects','Dialects'),dict:T('听写','Dictation','Dictation'),pron:T('发音','Pronunciation','Pronunciation'),listen:T('听力','Listening','Listening'),dialogue:T('对话','Dialogue','Dialogue'),lounge:T('聊天','Chat','Chat'),goal:T('每日目标','Daily goal','Daily goal')};
+ box.innerHTML=W.log.slice(0,18).map(function(l){var when=l.t?new Date(l.t).toLocaleString(en()?'en':'zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';return '<div class="zw-dlog-row"><span>'+(SRC[l.src]||escH(l.src))+(l.note?' · '+String(l.note).replace(/</g,'&lt;'):'')+(when?' · '+when:'')+'</span><b class="'+(l.amt<0?'zw-dlog-neg':'zw-dlog-pos')+'">'+(l.amt>0?'+':'−')+Math.abs(l.amt).toLocaleString()+'</b></div>'}).join('')||'<div class="zw-dlog-empty">'+T('暂无铜钱记录','No coin movements yet','No coin movements yet')+'</div>'}
+
+var SHARE_URL=location.origin+'/';
+var SHARE_TEXT=T('来「中文生活」学中文打字：笔顺、拼音、发音、成语，一站式免费练习。','Learn Chinese typing on Zhong Wen — strokes, pinyin, tones and idioms, free.','Learn Chinese typing on Zhong Wen — strokes, pinyin, tones and idioms, free.');
+var SHARE_CH=[
+ {k:'copy',nm:T('复制链接','Copy link','Copy link'),c:'#3b342c',ic:'链'},
+ {k:'wx',nm:'WeChat',c:'#07c160',ic:'微'},
+ {k:'weibo',nm:T('微博','Weibo','Weibo'),c:'#e6162d',ic:'微'},
+ {k:'x',nm:'X',c:'#111',ic:'𝕏'},
+ {k:'fb',nm:'Facebook',c:'#1877f2',ic:'f'},
+ {k:'tg',nm:'Telegram',c:'#26a5e4',ic:'Tg'},
+ {k:'line',nm:'LINE',c:'#06c755',ic:'L'},
+ {k:'in',nm:'LinkedIn',c:'#0a66c2',ic:'in'}];
+function shareLink(){var u=getU();return SHARE_URL+(u&&u.user?('?ref='+encodeURIComponent(u.user)):'')}
+function markShared(via){var u=getU();if(u&&!u.shared){u.shared=1;setU(u)}if((W.shared||[]).indexOf('device')<0){W.shared.push('device');saveW()}
+ window.zwCoin(200,'share',via)}
+function openShare(){var m=mkModal('zwShareM',
+ '<div class="zw-share-body"><div class="zw-share-head"><h3 id="zwShareTitle">'+T('分享中文生活','Share Zhong Wen','Share Zhong Wen')+'</h3><button type="button" class="x" data-x="1" aria-label="'+T('关闭','Close','Close')+'">'+ix('x')+'</button></div>'+
+ '<p class="lead" style="font-size:13px;opacity:.75;margin:0 0 14px">'+(hasShared()?T('你已领取过邀请奖励','Invite reward already collected','Invite reward already collected'):T('有效分享一次，奖励 200 铜钱（每人限一次）','Share once to earn 200 coins (one per person)','Share once to earn 200 coins (one per person)'))+'</p>'+
+ '<div class="zw-sharegrid">'+SHARE_CH.map(function(c){return '<button type="button" data-k="'+c.k+'"><span class="si" style="background:'+c.c+'">'+c.ic+'</span>'+c.nm+'</button>'}).join('')+'</div>'+
+ (navigator.share?'<button type="button" class="zw-ubtn2 ghost" id="zwMoreShare" style="margin-top:10px">'+T('更多分享方式','More share options','More share options')+'</button>':'')+'</div>',T('分享中文生活','Share Zhong Wen','Share Zhong Wen'));
+ m.querySelector('.x').onclick=function(){closeM('zwShareM')};
+ m.querySelectorAll('.zw-sharegrid button').forEach(function(b){b.onclick=function(){shareVia(b.dataset.k)}});
+ var ms=document.getElementById('zwMoreShare');if(ms)ms.onclick=function(){navigator.share({title:'Zhong Wen',text:SHARE_TEXT,url:shareLink()}).then(function(){if(!hasShared())markShared('more')}).catch(function(){})};}
+function shareVia(k){var link=shareLink(),t=encodeURIComponent(SHARE_TEXT),l=encodeURIComponent(link);
+ if(k==='copy'){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){if(!hasShared())markShared('copy');closeM('zwShareM')}).catch(function(){fallbackCopy(link)})}else fallbackCopy(link);return}
+ if(k==='wx'){fallbackCopy(link);closeM('zwShareM');return}
+ var u={weibo:'https://service.weibo.com/share/share.php?url='+l+'&title='+t,
+  x:'https://twitter.com/intent/tweet?url='+l+'&text='+t,
+  fb:'https://www.facebook.com/sharer/sharer.php?u='+l,
+  tg:'https://t.me/share/url?url='+l+'&text='+t,
+  line:'https://social-plugins.line.me/lineit/share?url='+l,
+  in:'https://www.linkedin.com/sharing/share-offsite/?url='+l}[k];
+ if(u){window.open(u,'_blank','width=640,height=560');if(!hasShared())markShared(k)}
+ closeM('zwShareM')}
+function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy')}catch(e){}ta.remove();if(!hasShared())markShared('copy');closeM('zwShareM')}
+/* ---------- 用户设置页（仅已登录；未登录改走登录帖） ---------- */
+(function(){var u=getU();if(u&&(u.via==='demo'||u.via==='guest'))setU(null)})();
+function escH(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function accountLine(u){
+  if(!u) return '';
+  if(u.email) return String(u.email);
+  if(u.via==='google') return T('已用 Google 登录','Signed in with Google','Signed in with Google');
+  if(u.via==='wechat') return T('已用微信登录','Signed in with WeChat','Signed in with WeChat');
+  var h=String(u.user||'');
+  if(h && h!=='charlie' && h!=='guest' && h!=='learner' && !/^g[0-9]{4,}$/.test(h) && !/^wx[a-z0-9]+$/i.test(h)) return '@'+h;
+  return T('本机账号','Local account','Local account');
+}
+function setLang(L){try{localStorage.setItem('zw.lang',L);localStorage.setItem('zw.oplang',L)}catch(e){}document.documentElement.classList.toggle('zw-op-en',L==='en');
+ [].forEach.call(document.querySelectorAll('.zw-lang button'),function(x){var on=(/EN/i.test(x.textContent))===(L==='en');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});
+ try{dispatchEvent(new CustomEvent('zw-lang',{detail:L}))}catch(e){}}
+function sheetCoinTxt(){try{if(typeof coinTxt==='function')return coinTxt();if(typeof coinTxtF==='function')return coinTxtF()}catch(e){}try{return zwVip&&zwVip()?'♾️':String((W&&W.bal)||0)}catch(e2){return '0'}}
+function formatJoinDate(ts){var d=new Date(ts||Date.now());if(isNaN(d.getTime()))return '—';var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return en()?(mon[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()):(d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日')}
+function sheetStatus(el,msg,kind){if(!el)return;el.textContent=msg||'';el.classList.toggle('is-error',kind==='error');el.classList.toggle('is-success',kind==='success')}
+function sheetSeal(ch){return en()?'':'<span class="sg">'+ch+'</span>'}
+function pwMatches(input,stored){if(!stored)return false;if(stored===input)return true;var h=hashPw(input);return stored===h||stored===h.slice(1)}
+function exportProgressFile(){try{var o={},ks=['zw-progress-local','zw.pos','zw.bests','zw.tier','zhongwen-palace-v1','zw.wallet','zw.credits','zw.joy','zw.lang','zw.chatName'];ks.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null){try{o[k]=JSON.parse(v)}catch(_){o[k]=v}}}catch(_){}});var txt=JSON.stringify(o,null,1);var blob=new Blob([txt],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zhongwen-progress.json';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(_){}a.remove()},400)}catch(_){}}
+function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#settings');var u=getU();if(!u){openAuth();return}
+ var shared=hasShared();
+ var rankIdx=(function(){try{return (JSON.parse(localStorage.getItem("zhongwen-palace-v1")||"{}").earned||0)}catch(e){return 0}})();
+ var rank=window.zwRankByIndex?window.zwRankByIndex(rankIdx):{zh:'初窥门径',en:'Newcomer'};
+ var rankTxt=en()?rank.en:rank.zh;
+ var tiers=Object.keys(W.tier||{}).filter(function(k){return W.tier[k]}).length;
+ var learned=(function(){try{var d=JSON.parse(localStorage.getItem('zw-progress-local')||'{}'),n=0;for(var k in d)if(d[k]&&d[k].done)n++;return n}catch(e){return 0}})();
+ var speed=(function(){try{var b2=JSON.parse(localStorage.getItem('zw.bests')||'{}');return b2.cpm?Math.round(b2.cpm):0}catch(e){return 0}})();
+ var speedTxt=speed?speed+(en()?' CPM':' 字/分'):'—';
+ var themeNow=document.documentElement.dataset.theme||'xuan';
+ var themeOpts=[['xuan',T('素宣','Xuan paper','Xuan paper'),'#f6f1e4','#b3362b'],['palace',T('宫墙','Palace','Palace'),'#8a231d','#e8bd52'],['ink',T('乌金','Gold ink','Gold ink'),'#1a1714','#c9a45c'],['indigo',T('霁蓝','Indigo','Indigo'),'#17224a','#d6b46c']];
+ var themeHtml=themeOpts.map(function(t){var on=t[0]===themeNow;return '<button type="button" class="zw-theme-choice'+(on?' on':'')+'" data-theme-choice="'+t[0]+'" role="radio" aria-checked="'+(on?'true':'false')+'"><span class="zw-theme-swatch" style="--sw1:'+t[2]+';--sw2:'+t[3]+'"></span><span>'+t[1]+'</span></button>'}).join('');
+ var av=(u&&u.photo)?'<img src="'+escH(u.photo)+'" style="width:100%;height:100%;object-fit:cover">':avatarOf(u);
+ var hasPw=!!u.pw;
+ var securityBody='<form id="zwSProfForm" class="zw-form" novalidate>'+
+  (hasPw?'<label class="zw-lbl" for="zwSPw0">'+T('当前密码','Current password','Current password')+'</label><input id="zwSPw0" type="password" class="zw-inp" autocomplete="current-password" aria-describedby="zwSPw0Error"><p class="zw-field-error" id="zwSPw0Error" hidden></p>':'')+
+  '<label class="zw-lbl" for="zwSPw1">'+T('新密码','New password','New password')+'</label><input id="zwSPw1" type="password" class="zw-inp" autocomplete="new-password" aria-describedby="zwSPw1Error"><p class="zw-field-error" id="zwSPw1Error" hidden></p>'+
+  '<button type="submit" class="zw-ubtn2" id="zwSProf">'+T(hasPw?'保存更改':'设置密码',hasPw?'Save changes':'Set password',hasPw?'Save changes':'Set password')+'</button>'+
+  '<div id="zwSStatus" class="zw-form-status" role="status" aria-live="polite"></div></form>';
+ var m=mkModal('zwSetM',
+  '<div class="zw-desk-top">'+
+  '<div class="zw-settings-bar"><h2 id="zwSettingsTitle">'+T('账户与设置','Account & settings','Account & settings')+'</h2><div class="zw-setx"><button type="button" class="x" data-x="1" aria-label="'+T('关闭','Close','Close')+'">'+ix('x')+'</button></div></div>'+
+  '<div class="zw-desk-head">'+
+  '<button type="button" class="zw-jr-av" id="zwSAv" aria-label="'+T('编辑头像','Edit Avatar','Edit Avatar')+'" title="'+T('编辑头像','Edit Avatar','Edit Avatar')+'" aria-expanded="false" aria-controls="zwEditAv">'+av+'</button>'+
+  '<div class="zw-jr-idtx"><div class="zw-id-line"><h3>'+escH(u.nick||'')+'</h3><button type="button" class="zw-textbtn" id="zwSEditProfile">'+T('编辑资料','Edit profile','Edit profile')+'</button></div><div class="sub">'+escH(accountLine(u))+'</div>'+
+  '<div class="coins"><span class="zw-coinnum">'+sheetCoinTxt()+'</span> <small>'+T('铜钱','coins','coins')+'</small></div>'+
+  '<div class="zw-desk-meta">'+T('加入于','Joined','Joined')+' '+formatJoinDate(u.since||Date.now())+'</div></div></div></div>'+
+  '<div class="zw-editav" id="zwEditAv" hidden><form id="zwEditAvForm" class="zw-editav-form" novalidate>'+
+  '<div class="zw-editav-hd"><h5>'+T('编辑个人资料','Edit profile','Edit profile')+'</h5><button type="button" class="zw-editav-x" id="zwEditAvX" aria-label="'+T('关闭','Close','Close')+'">'+ix('x')+'</button></div>'+
+  '<div class="zw-avrow"><label class="zw-ubtn2 ghost" style="cursor:pointer">'+T('上传头像','Upload photo','Upload photo')+'<input type="file" id="zwSFile" accept="image/jpeg,image/png" hidden></label><span class="zw-note" style="margin:0">'+T('JPG/PNG，小于 1MB','JPG/PNG, under 1MB','JPG/PNG, under 1MB')+'</span></div>'+
+  '<label class="zw-lbl" for="zwSNick">'+T('昵称','Name','Name')+'</label><input id="zwSNick" class="zw-inp" maxlength="20" autocomplete="nickname" value="'+escH(u.nick||'')+'" placeholder="'+T('昵称','Name','Name')+'">'+
+  '<div class="zw-editav-actions"><button type="button" class="zw-ubtn2 ghost" id="zwEditAvCancel">'+T('取消','Cancel','Cancel')+'</button><button type="submit" class="zw-ubtn2" id="zwEditAvDone">'+T('保存更改','Save changes','Save changes')+'</button></div>'+
+  '<div id="zwAvatarStatus" class="zw-form-status" role="status" aria-live="polite"></div></form></div>'+
+  '<div class="zw-jr zw-desk">'+
+  '<section class="zw-settings-section" aria-labelledby="zwProgressTitle"><div class="zw-section-head"><h4 id="zwProgressTitle">'+T('学习进度','Your progress','Your progress')+'</h4><span class="zw-section-note">'+T('保存在此设备','Saved on this device','Saved on this device')+'</span></div>'+
+  '<div class="zw-desk-stats">'+
+  '<div class="zw-dstat"><span class="k">'+T('称号','Title','Title')+'</span><span class="v">'+rankTxt+'</span></div>'+
+  '<div class="zw-dstat"><span class="k">'+T('完成卷目','Levels','Levels')+'</span><span class="v">'+tiers+'/4</span></div>'+
+  '<div class="zw-dstat"><span class="k">'+T('完成条目','Items completed','Items completed')+'</span><span class="v">'+learned+'</span></div>'+
+  '<div class="zw-dstat"><span class="k">'+T('打字速度','Typing speed','Typing speed')+'</span><span class="v">'+speedTxt+'</span></div>'+
+  '</div></section>'+
+  '<div class="zw-desk-grid">'+
+  '<details class="zw-dcard zw-fold zw-dcard-sec"><summary class="zw-jr-sh"><span class="zw-fold-copy"><h5>'+T('安全','Security','Security')+'</h5><span class="zw-fold-sub">'+T('密码与登录方式','Password and sign-in','Password and sign-in')+'</span></span></summary><div class="zw-fold-body">'+securityBody+'</div></details>'+
+  '<details class="zw-dcard zw-fold zw-dcard-invite"><summary class="zw-jr-sh"><span class="zw-fold-copy"><h5>'+T('邀请好友','Invite friends','Invite friends')+'</h5><span class="zw-fold-sub">'+T('分享一次，获得 200 铜钱','Share once to earn 200 coins','Share once to earn 200 coins')+'</span></span>'+(shared?'':'<span class="tag zw-invite-tag">+200</span>')+'</summary><div class="zw-fold-body"><div class="zw-note zw-invite-note" style="margin:0 0 8px">'+(shared?T('邀请奖励已领取。你仍可以继续分享。','Invite reward collected. You can still share anytime.','Invite reward collected. You can still share anytime.'):T('有效分享一次即可领取 200 铜钱（每人限一次）。','Share once to claim 200 coins (one per person).','Share once to claim 200 coins (one per person).'))+'</div><button type="button" class="zw-ubtn2 ghost" id="zwSShare">'+T('分享中文生活','Share Zhong Wen','Share Zhong Wen')+'</button></div></details>'+
+  '<details class="zw-dcard zw-fold"><summary class="zw-jr-sh"><span class="zw-fold-copy"><h5>'+T('偏好设置','Preferences','Preferences')+'</h5><span class="zw-fold-sub">'+T('语言与外观','Language and appearance','Language and appearance')+'</span></span></summary><div class="zw-fold-body">'+
+  '<div class="zw-pref-row"><span class="zw-pref-label">'+T('界面语言','Language','Language')+'</span><div class="zw-lang" role="group" aria-label="'+T('语言','Language','Language')+'"><button type="button" class="'+(curLang()==='zh'?'on':'')+'" aria-pressed="'+(curLang()==='zh'?'true':'false')+'">中</button><button type="button" class="'+(curLang()==='en'?'on':'')+'" aria-pressed="'+(curLang()==='en'?'true':'false')+'">EN</button></div></div>'+
+  '<div class="zw-pref-row zw-pref-theme"><span class="zw-pref-label">'+T('主题','Theme','Theme')+'</span><div class="zw-settings-themes" role="radiogroup" aria-label="'+T('主题','Theme','Theme')+'">'+themeHtml+'</div></div></div></details>'+
+  '<details class="zw-dcard zw-fold"><summary class="zw-jr-sh"><span class="zw-fold-copy"><h5>'+T('支持与兑换','Support & redeem','Support & redeem')+'</h5><span class="zw-fold-sub">'+T('打赏作者或兑换奖励','Tip the author or redeem a code','Tip the author or redeem a code')+'</span></span></summary><div class="zw-fold-body">'+
+  '<div class="zw-note" style="margin:0 0 8px">'+T('打赏以美元支付，不会增加铜钱，也不会解锁任何功能。','Tips are paid in USD. They do not add coins or unlock features.','Tips are paid in USD. They do not add coins or unlock features.')+'</div>'+
+  '<div class="zw-tips-row"><div class="zw-pack">'+[[3],[5],[10]].map(function(p){return '<button type="button" data-p="'+p[0]+'"><b>$'+p[0]+' USD</b></button>'}).join('')+'</div></div>'+
+  '<form id="zwSTipForm" class="zw-custom-tip" novalidate><label class="zw-lbl" for="zwSTipAmount">'+T('自定义打赏金额（美元）','Custom tip amount (USD)','Custom tip amount (USD)')+'</label><div class="zw-vrow"><input id="zwSTipAmount" class="zw-inp" type="number" min="1" step="1" inputmode="decimal" placeholder="5"><button type="submit" class="zw-ubtn2 ghost" id="zwDonateAny">'+T('打赏','Tip','Tip')+'</button></div></form>'+
+  '<div id="zwTipStatus" class="zw-form-status" role="status" aria-live="polite"></div>'+
+  '<form id="zwSRedeemForm" class="zw-vrow zw-redeem-row" novalidate><label class="zw-sr-only" for="zwSRedeem">'+T('兑换码或 VIP 邮箱','Redeem code or VIP email','Redeem code or VIP email')+'</label><input id="zwSRedeem" class="zw-inp" maxlength="60" autocomplete="off" placeholder="'+T('兑换码或 VIP 邮箱','Redeem code or VIP email','Redeem code or VIP email')+'" aria-describedby="zwRedeemStatus"><button type="submit" class="zw-ubtn2" id="zwSRedeemBtn">'+T('兑换','Redeem','Redeem')+'</button></form><div id="zwRedeemStatus" class="zw-form-status" role="status" aria-live="polite"></div></div></details>'+
+  '<details class="zw-dcard zw-fold"><summary class="zw-jr-sh"><span class="zw-fold-copy"><h5>'+T('数据与隐私','Data & privacy','Data & privacy')+'</h5><span class="zw-fold-sub">'+T('导出或重置本机学习数据','Export or reset local learning data','Export or reset local learning data')+'</span></span></summary><div class="zw-fold-body"><div class="zw-note" style="margin:0 0 8px">'+T('学习进度与记录保存在当前浏览器。清除浏览器数据前，建议先导出备份。','Progress and records are stored in this browser. Export a backup before clearing browser data.','Progress and records are stored in this browser. Export a backup before clearing browser data.')+'</div><div class="zw-vrow"><button type="button" class="zw-ubtn2 ghost" id="zwSExport">'+T('导出进度','Export progress','Export progress')+'</button><button type="button" class="zw-out" id="zwSReset">'+T('重置进度','Reset progress','Reset progress')+'</button></div><div id="zwDataStatus" class="zw-form-status" role="status" aria-live="polite"></div><div class="zw-data-links"><a href="learn/privacy/index.html" target="_blank" rel="noopener">'+T('隐私政策','Privacy Policy','Privacy Policy')+'</a><a href="learn/terms/index.html" target="_blank" rel="noopener">'+T('服务条款','Terms of Service','Terms of Service')+'</a></div></div></details>'+
+  '<details class="zw-dcard zw-fold zw-dcard-wide"><summary class="zw-jr-sh"><span class="zw-fold-copy"><h5>'+T('铜钱明细','Coin history','Coin history')+'</h5><span class="zw-fold-sub">'+T('最近的火花记录','Recent coin activity','Recent coin activity')+'</span></span></summary><div class="zw-fold-body"><div id="zwCoinLog" class="zw-dlog"></div></div></details>'+
+  '<div class="zw-dcard zw-dcard-wide zw-dcard-foot zw-signout-row"><button type="button" class="zw-out" id="zwSOut">'+ix('out')+' '+T('退出登录','Sign out','Sign out')+'</button></div>'+
+  '</div></div>',T('账户与设置','Account & settings','Account & settings'));
+ var xb=m.querySelector('.x');if(xb)xb.onclick=function(){closeM('zwSetM')};
+ var avatarStatus=m.querySelector('#zwAvatarStatus');
+ function setEditAv(on){var pan=m.querySelector('#zwEditAv'),avBtn=m.querySelector('#zwSAv');if(!pan)return;pan.hidden=!on;m.classList.toggle('zw-editing-av',!!on);if(avBtn)avBtn.setAttribute('aria-expanded',on?'true':'false');if(on){var nick=m.querySelector('#zwSNick');if(nick){nick.value=u.nick||'';try{nick.focus({preventScroll:true})}catch(e){try{nick.focus()}catch(_){}}}}}
+ function saveNickFromEdit(){var nickEl=m.querySelector('#zwSNick'),n=nickEl?(nickEl.value||'').trim():'';if(!n){sheetStatus(avatarStatus,T('请输入昵称','Enter a nickname','Enter a nickname'),'error');if(nickEl)nickEl.focus();return false}u.nick=n.slice(0,20);setU(u);try{if(typeof renderUserBtn==='function')renderUserBtn()}catch(e){}var h=m.querySelector('.zw-jr-idtx h3');if(h)h.textContent=u.nick||'';if(!(u&&u.photo)){var avEl=m.querySelector('#zwSAv');if(avEl)avEl.innerHTML=avatarOf(u)}sheetStatus(avatarStatus,T('个人资料已保存','Profile saved','Profile saved'),'success');return true}
+ var avBtn=m.querySelector('#zwSAv');if(avBtn)avBtn.onclick=function(){setEditAv(true)};
+ var editBtn=m.querySelector('#zwSEditProfile');if(editBtn)editBtn.onclick=function(){setEditAv(true)};
+ var ax=m.querySelector('#zwEditAvX');if(ax)ax.onclick=function(){setEditAv(false)};
+ var ac=m.querySelector('#zwEditAvCancel');if(ac)ac.onclick=function(){setEditAv(false)};
+ var editForm=m.querySelector('#zwEditAvForm');if(editForm)editForm.onsubmit=function(e){e.preventDefault();if(saveNickFromEdit())setEditAv(false)};
+ var so=m.querySelector('#zwSOut');if(so)so.onclick=function(){SV('zw.user',null);SV('zw.session',false);closeM('zwSetM');try{if(typeof renderUserBtn==='function')renderUserBtn()}catch(e){}};
+ m.querySelectorAll('.zw-pack button').forEach(function(b){b.onclick=function(){window.zwDonate(+b.dataset.p)}});
+ var tipForm=m.querySelector('#zwSTipForm'),tipStatus=m.querySelector('#zwTipStatus');if(tipForm)tipForm.onsubmit=function(e){e.preventDefault();var input=m.querySelector('#zwSTipAmount'),v=input?Number(input.value):0;if(!isFinite(v)||v<=0){sheetStatus(tipStatus,T('请输入有效的美元金额','Enter a valid amount in USD','Enter a valid amount in USD'),'error');if(input)input.focus();return}sheetStatus(tipStatus,T('正在打开安全收银…','Opening secure checkout…','Opening secure checkout…'),'success');window.zwDonate(v)};
+ var redeemForm=m.querySelector('#zwSRedeemForm'),rd=m.querySelector('#zwSRedeemBtn'),redeemStatus=m.querySelector('#zwRedeemStatus');if(redeemForm&&rd)redeemForm.onsubmit=function(e){e.preventDefault();var input=m.querySelector('#zwSRedeem'),v=input?(input.value||'').trim():'';if(!v){sheetStatus(redeemStatus,T('请输入兑换码或 VIP 邮箱','Enter a code or VIP email','Enter a code or VIP email'),'error');if(input)input.focus();return}rd.disabled=true;var old=rd.textContent;rd.textContent=T('兑换中…','Redeeming…','Redeeming…');sheetStatus(redeemStatus,'');
+  Promise.resolve().then(function(){return window.zwRedeem(v)}).then(function(r){if(r==='vip'){sheetStatus(redeemStatus,T('VIP 已激活 · 铜钱 ♾️','VIP activated · coins ♾️','VIP activated · coins ♾️'),'success')}else if(r==='ok'){if(input)input.value='';sheetStatus(redeemStatus,T('兑换成功','Code redeemed','Code redeemed'),'success')}else{sheetStatus(redeemStatus,r==='used'?T('该码已兑换','Code already used','Code already used'):r==='empty'?T('请输入兑换码','Enter a code','Enter a code'):T('兑换码无效','Invalid code','Invalid code'),'error')}var cc=m.querySelectorAll('.zw-coinnum');cc.forEach(function(x){x.textContent=sheetCoinTxt()});paintCoinLog(m)}).catch(function(err){sheetStatus(redeemStatus,T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'),'error')}).then(function(){rd.disabled=false;rd.textContent=old})};
+ function setFieldError(id,msg){var el=m.querySelector('#'+id),input=m.querySelector('#'+id.replace(/Error$/,''));if(el){el.textContent=msg||'';el.hidden=!msg}if(input)input.setAttribute('aria-invalid',msg?'true':'false')}
+ var pf=m.querySelector('#zwSProfForm');if(pf)pf.onsubmit=function(e){e.preventDefault();var p0el=m.querySelector('#zwSPw0'),p1el=m.querySelector('#zwSPw1'),p0=p0el?p0el.value:'',p1=p1el?p1el.value:'',status=m.querySelector('#zwSStatus');setFieldError('zwSPw0Error','');setFieldError('zwSPw1Error','');sheetStatus(status,'');
+  if(hasPw){if(!p0||!p1){sheetStatus(status,T('请同时填写当前密码和新密码','Enter both current and new password','Enter both current and new password'),'error');return}if(!pwMatches(p0,u.pw)){setFieldError('zwSPw0Error',T('原密码不正确','Current password incorrect','Current password incorrect'));p0el.focus();return}}
+  else if(!p1){sheetStatus(status,T('请输入新密码','Enter a new password','Enter a new password'),'error');p1el.focus();return}
+  if(p1.length<8){setFieldError('zwSPw1Error',T('新密码至少 8 位','New password needs 8+ characters','New password needs 8+ characters'));p1el.focus();return}
+  u.pw=hashPw(p1);setU(u);if(p0el)p0el.value='';if(p1el)p1el.value='';sheetStatus(status,T(hasPw?'密码已更新':'密码已设置',hasPw?'Password updated':'Password set',hasPw?'Password updated':'Password set'),'success');
+  if(!hasPw){hasPw=true;setTimeout(function(){if(!m.classList.contains('hidden'))openSettings()},700)}};
+ var sf=m.querySelector('#zwSFile');if(sf)sf.onchange=function(){var f=sf.files&&sf.files[0];if(!f)return;if(!/^image\/(jpeg|png)$/.test(f.type)){sheetStatus(avatarStatus,T('请选择 JPG 或 PNG 图片','Choose a JPG or PNG image','Choose a JPG or PNG image'),'error');return}if(f.size>1024*1024){sheetStatus(avatarStatus,T('图片需小于 1MB','Image must be under 1MB','Image must be under 1MB'),'error');return}
+  var rdr=new FileReader();rdr.onerror=function(){sheetStatus(avatarStatus,T('图片读取失败，请重试','Could not read the image. Please try again.','Could not read the image. Please try again.'),'error')};rdr.onload=function(){var img=new Image();img.onerror=function(){sheetStatus(avatarStatus,T('图片格式无效','Invalid image format','Invalid image format'),'error')};img.onload=function(){var c=document.createElement('canvas'),S=160;c.width=c.height=S;var g=c.getContext('2d'),mm=Math.min(img.width,img.height);g.drawImage(img,(img.width-mm)/2,(img.height-mm)/2,mm,mm,0,0,S,S);u.photo=c.toDataURL('image/jpeg',.85);setU(u);var a1=m.querySelector('#zwSAv');if(a1)a1.innerHTML='<img src="'+escH(u.photo)+'" style="width:100%;height:100%;object-fit:cover">';try{if(typeof renderUserBtn==='function')renderUserBtn()}catch(e){}sheetStatus(avatarStatus,T('头像已更新','Photo updated','Photo updated'),'success')};img.src=rdr.result};rdr.readAsDataURL(f)};
+ var sb=m.querySelector('#zwSShare');if(sb)sb.onclick=openShare;
+ m.querySelectorAll('[data-theme-choice]').forEach(function(btn){btn.onclick=function(){window.zwSetTheme(btn.dataset.themeChoice);m.querySelectorAll('[data-theme-choice]').forEach(function(b){var on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})}});
+ m.querySelectorAll('.zw-lang button').forEach(function(btn){btn.onclick=function(){setLang(/EN/i.test(btn.textContent)?'en':'zh')}});
+ var ex=m.querySelector('#zwSExport');if(ex)ex.onclick=exportProgressFile;
+ var rs=m.querySelector('#zwSReset'),dataStatus=m.querySelector('#zwDataStatus'),resetArmed=false,resetTimer=null,resetLabel=rs?rs.textContent:'';
+ if(rs)rs.onclick=function(){if(!resetArmed){resetArmed=true;rs.textContent=T('再次点击确认','Click again to confirm','Click again to confirm');rs.classList.add('zw-danger');sheetStatus(dataStatus,T('再次点击将清除本机练习进度。','Click again to clear local practice progress.','Click again to clear local practice progress.'),'error');resetTimer=setTimeout(function(){resetArmed=false;rs.textContent=resetLabel;rs.classList.remove('zw-danger');sheetStatus(dataStatus,'')},5000);return}clearTimeout(resetTimer);resetArmed=false;rs.textContent=resetLabel;rs.classList.remove('zw-danger');['zw-progress-local','zw.pos','zw.bests','zw.tier'].forEach(function(k){try{localStorage.removeItem(k)}catch(_){}});W.tier={};try{saveW()}catch(_){}var vals=m.querySelectorAll('.zw-dstat .v');if(vals[0])vals[0].textContent=en()?'Newcomer':'初窥门径';if(vals[1])vals[1].textContent='0/4';if(vals[2])vals[2].textContent='0';if(vals[3])vals[3].textContent='—';sheetStatus(dataStatus,T('练习进度已重置','Practice progress reset','Practice progress reset'),'success')};
+ paintCoinLog(m)}
+/* 用户按钮：插在主题珠之后；点击直达用户设置页 */
+/* 用户按钮：小扁平 user icon，不用头像照片 */
+var __ubSig='';
+function renderUserBtn(){var u=getU(),sig=(u&&u.nick)||'';
+ var old=document.getElementById('zwUserBtnH');
+ if(old&&__ubSig===sig)return true;
+ if(old)old.remove();__ubSig=sig;
+ var gear=document.querySelector('header button[aria-label^="Settings"]');
+ var themes=document.querySelector('header .zw-themes');
+ var host=themes?themes.parentElement:(gear?gear.parentElement:document.querySelector('header .ml-auto'));if(!host)return false;
+ var b=document.createElement('button');b.type='button';b.id='zwUserBtnH';b.className='zw-ubtn icon-btn';
+ b.title=isLogin()?(u.nick+' · '+T('账户','Account','Account')):T('登录','Sign in','Sign in');
+ b.setAttribute('aria-label',isLogin()?T('我的账户','My account','My account'):T('登录','Sign in','Sign in'));
+ b.innerHTML='<img src="pro/user.png" alt="" style="width:17px;height:17px;display:block">';
+ b.onclick=function(){openSettings()};
+ var soc=themes&&themes.parentElement.querySelector('.zw-social');
+ if(soc)soc.parentElement.insertBefore(b,soc.nextSibling);else if(themes)themes.parentElement.insertBefore(b,themes.nextSibling);else if(gear)host.insertBefore(b,gear);else host.appendChild(b);return true}
+/* ZH-ALIGN: 「ZHONG WEN」字距微调，让左右两端与上方中文等宽对齐 */
+var __alT=0;
+function zwAlignBrand(){var cn=null,en=null;
+ document.querySelectorAll('header span').forEach(function(s){var t=(s.textContent||'').trim();if(t==='中文生活'&&!cn)cn=s;else if(/^zhong wen$/i.test(t)&&!en)en=s});
+ if(!cn||!en)return;
+ var r1=document.createRange();r1.selectNodeContents(cn);var w1=r1.getBoundingClientRect().width;
+ en.style.letterSpacing='0px';var r2=document.createRange();r2.selectNodeContents(en);var w2=r2.getBoundingClientRect().width;
+ var n=(en.textContent||'').length||1,d=(w1-w2)/n;
+ en.style.letterSpacing=(d>=0?d:Math.max(d,-1.2))+'px';
+ en.style.transform='translateX(1.5px)'}
+var __alI=setInterval(function(){zwAlignBrand();if(++__alT>10)clearInterval(__alI)},1500);zwAlignBrand();
+setInterval(renderUserBtn,1500);renderUserBtn();
+/* 语言切换时只重绘当前可见弹窗：关帖后元素仍留在 DOM，不能仅凭 getElementById 再 open */
+function modalIsOpen(id){var m=document.getElementById(id);if(!m)return false;if(m.classList.contains('hidden')||m.hidden)return false;if(m.getAttribute('aria-hidden')==='true')return false;try{var st=window.getComputedStyle?getComputedStyle(m):null;if(st&&(st.display==='none'||st.visibility==='hidden'))return false}catch(e){}return true}
+function modalScrollEl(id){var m=document.getElementById(id);if(!m)return null;return m.querySelector('.zw-jr')||m.querySelector('.zw-uform')||m.querySelector('.zw-ucard')||m}
+function modalScrollY(id){var s=modalScrollEl(id);return s?s.scrollTop:0}
+function modalRestoreY(id,y){if(!y)return;var apply=function(){var s=modalScrollEl(id);if(s)s.scrollTop=y};apply();requestAnimationFrame(apply)}
+window.__zwRerenderModals=function(){var yAuth=modalScrollY('zwAuthM'),yAcct=modalScrollY('zwAcctM'),yShare=modalScrollY('zwShareM'),ySet=modalScrollY('zwSetM');
+ try{if(modalIsOpen('zwAuthM'))renderAuth()}catch(e){}
+ try{if(modalIsOpen('zwAcctM'))openAcct()}catch(e){}
+ try{if(modalIsOpen('zwShareM'))openShare()}catch(e){}
+ try{if(modalIsOpen('zwSetM'))openSettings()}catch(e){}
+ modalRestoreY('zwAuthM',yAuth);modalRestoreY('zwAcctM',yAcct);modalRestoreY('zwShareM',yShare);modalRestoreY('zwSetM',ySet)};
+window.openAuth=openAuth;window.openAcct=openAcct;window.openSettings=openSettings;window.openShare=openShare;window.closeM=closeM;
+})();
+</script>
+
+<!-- ZW-DESK-ENTER: Here → 返还特效进入习字台。Start 点击无作用。任务栏不动、音乐不断，只切换下方内容区 -->
+<style>
+#zwveil{position:fixed;left:0;right:0;bottom:0;top:var(--zwh,69px);z-index:35;pointer-events:none}
+#zwveil .lyr{position:absolute;inset:0;will-change:transform,opacity,clip-path}
+#zwveil .ink{background:radial-gradient(130% 100% at 50% 108%,#2a1d12 0%,#17100b 52%,#0c0705 100%)}
+#zwveil .paper{background:var(--paper,#ebe3d1)}
+#zwveil .paper::before{content:"";position:absolute;inset:0;opacity:.5;
+ background:radial-gradient(60% 40% at 30% 20%,rgba(120,90,40,.10),transparent 70%),radial-gradient(50% 35% at 75% 70%,rgba(120,90,40,.08),transparent 70%)}
+#zwveil .edge{position:absolute;left:0;right:0;top:0;height:3px;opacity:.75;
+ background:linear-gradient(90deg,transparent 4%,var(--gold,#c9a45c) 32%,var(--gold,#c9a45c) 68%,transparent 96%)}
+/* —— 变体 ink：墨层→纸层，慢速高阻尼 —— */
+#zwveil.v-ink.go .ink{animation:zvInk 2.1s cubic-bezier(.16,1,.3,1) both}
+#zwveil.v-ink.go .paper{animation:zvPaper 2.1s cubic-bezier(.16,1,.3,1) .14s both}
+@keyframes zvInk{0%{transform:translateY(104%)}30%{transform:translateY(0)}100%{transform:translateY(-104%)}}
+@keyframes zvPaper{0%{transform:translateY(104%)}42%{transform:translateY(0)}100%{transform:translateY(-104%)}}
+/* —— 变体 mist：水雾漫开，宣纸淡入淡出 —— */
+#zwveil.v-mist .ink{display:none}
+#zwveil.v-mist.go .paper{animation:zvMist 2.6s cubic-bezier(.4,0,.2,1) both}
+@keyframes zvMist{0%{opacity:0;transform:scale(1.03)}30%{opacity:1;transform:scale(1)}72%{opacity:1}100%{opacity:0;transform:scale(.99)}}
+/* —— 变体 scroll：宣纸卷轴自左向右横扫 —— */
+#zwveil.v-scroll .ink{display:none}
+#zwveil.v-scroll.go .paper{animation:zvScroll 2.4s cubic-bezier(.65,0,.3,1) both}
+@keyframes zvScroll{0%{clip-path:inset(0 100% 0 0)}36%{clip-path:inset(0 0 0 0)}70%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+/* —— 变体 dust：宣纸缓入 + 金粉粒子下落 —— */
+#zwveil .motes{position:absolute;inset:0;display:none;pointer-events:none}
+#zwveil.v-dust .ink{display:none}
+#zwveil.v-dust .motes{display:block;opacity:0;
+ background-image:radial-gradient(rgba(212,175,55,.85) 1.4px,transparent 2px),radial-gradient(rgba(212,175,55,.5) 1px,transparent 1.6px);
+ background-size:190px 190px,130px 130px;background-position:0 0,70px 50px;
+ animation:zvMotes 2.7s linear both}
+#zwveil.v-dust.go .paper{animation:zvDust 2.7s cubic-bezier(.4,0,.2,1) both}
+@keyframes zvDust{0%{opacity:0;transform:scale(1.04)}28%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.995)}}
+@keyframes zvMotes{0%{opacity:0;background-position:0 -60px,70px -20px}22%{opacity:.9}78%{opacity:.65}100%{opacity:0;background-position:0 240px,70px 300px}}
+/* —— 变体 flip：宣纸如书页翻开再翻走 —— */
+#zwveil.v-flip{perspective:1500px}
+#zwveil.v-flip .ink{display:none}
+#zwveil.v-flip .paper{transform-origin:left center;backface-visibility:hidden}
+#zwveil.v-flip.go .paper{animation:zvFlip 2.4s cubic-bezier(.6,0,.25,1) both}
+@keyframes zvFlip{0%{transform:rotateY(88deg)}34%{transform:rotateY(0)}68%{transform:rotateY(0)}100%{transform:rotateY(-88deg)}}
+html.zw-desk main>:not(:has(#zw-pro-demo)){display:none!important}
+html.zw-desk footer{display:none!important}
+html.zw-desk #desk>div:first-child{display:none!important}
+html.zw-desk #desk{max-width:none!important;margin:0!important;padding:0!important}
+html.zw-desk #zw-pro-demo{height:calc(100dvh - var(--zwh,69px))!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:zwDeskIn .7s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes zwDeskIn{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+#zwback{position:fixed;right:16px;bottom:16px;z-index:36;display:none;align-items:center;gap:7px;
+ padding:8px 15px;border-radius:99px;border:1px solid rgba(160,120,50,.5);background:rgba(246,241,228,.94);
+ color:#4a3a20;font-size:12.5px;letter-spacing:.12em;cursor:pointer;font-family:inherit;
+ box-shadow:0 10px 28px -12px rgba(60,38,14,.4);backdrop-filter:blur(6px)}
+#zwback:hover{border-color:rgba(160,120,50,.9)}
+html.zw-desk #zwback{display:inline-flex}
+@media(max-width:640px){#zwback{right:10px;bottom:10px;padding:7px 12px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){#zwveil.go *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script>(function(){
+function hdrH(){var h=document.querySelector('header');var r=h?h.getBoundingClientRect():{height:69};
+ document.documentElement.style.setProperty('--zwh',Math.round(r.height)+'px')}
+hdrH();addEventListener('resize',hdrH);addEventListener('load',hdrH);
+/* Here 拦截：capture 阶段进入习字台。Start 为 btn-ghost，点击无作用（不进台、不跳转、不播视频、不登录）。 */
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!b)return;
+ if(!/btn-primary/.test(b.className||''))return;
+ var t=(b.textContent||'').replace(/\s+/g,' ').trim();
+ if(!/^Here$/i.test(t))return;
+ e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+ enterDesk();
+},true);
+function enterDesk(){
+ var desk=document.getElementById('desk'),fr=document.getElementById('zw-pro-demo');
+ if(!desk||!fr)return;
+ try{fr.loading='eager'}catch(_){}
+ /* 五种慢速专场随机：ink=墨纸印章 / mist=水雾 / scroll=卷轴 / dust=金粉 / flip=翻页 */
+ var V=['ink','mist','scroll','dust','flip'][Math.floor(Math.random()*5)];
+ var veil=document.createElement('div');veil.id='zwveil';veil.className='v-'+V;
+ veil.innerHTML='<div class="lyr ink"></div><div class="lyr paper"><i class="edge"></i></div><i class="motes"></i>';
+ document.body.appendChild(veil);
+ void veil.offsetWidth;veil.classList.add('go');
+ var mid={ink:900,mist:1250,scroll:1000,dust:1150,flip:1000}[V],end={ink:2250,mist:2700,scroll:2500,dust:2800,flip:2500}[V];
+ setTimeout(function(){document.documentElement.classList.add('zw-desk');hdrH();desk.scrollIntoView({block:'start'});
+  try{fr.contentWindow.postMessage({zw:'deskfull',on:true,langR:langRight()},location.origin)}catch(_){}
+  try{fr.contentWindow&&fr.contentWindow.postMessage({zw:'desk-ready'},location.origin)}catch(_){}
+  setTimeout(function(){placeBack(fr,true)},900)},mid);
+ setTimeout(function(){veil.remove()},end);
+}
+/* 首页任务栏「中/EN」右缘坐标 → 习字台铜钱对齐基准 */
+function langRight(){var w=document.querySelector('header .zw-lang');if(w)return w.getBoundingClientRect().right;
+ var bs=[].slice.call(document.querySelectorAll('header button')).filter(function(b){return/^中$|^EN$/i.test((b.textContent||'').trim())});
+ return bs.length?Math.max.apply(null,bs.map(function(b){return b.getBoundingClientRect().right})):0}
+/* 「返回首页」注入习字台卡片底部工具栏，位于静音按钮之前 */
+function bkText(){var l='zh';try{l=localStorage.getItem('zw.lang')||localStorage.getItem('zw.oplang')||'zh'}catch(e){}
+ return /^en/i.test(l)?'← Back to home':'← 返回首页'}
+function placeBack(fr,on){
+ try{var d=fr.contentWindow.document,old=d.getElementById('zwbackIn');if(old)old.remove();
+  var css=d.getElementById('zwbackInCss');
+  if(!on){var fl=document.getElementById('zwback');if(fl)fl.style.display='';return}
+  var bs=[].slice.call(d.querySelectorAll('button')).filter(function(b){
+   return /^(静音|Mute|Unmute|开音)$/.test((b.textContent||'').trim())&&b.getBoundingClientRect().width>0});
+  if(!bs.length){var fl2=document.getElementById('zwback');if(fl2)fl2.style.display='';return}
+  if(!css){css=d.createElement('style');css.id='zwbackInCss';
+   css.textContent='#zwbackIn{display:inline-flex;align-items:center;gap:6px;margin:0 10px 0 0;padding:7px 13px;border:1px solid rgba(140,110,60,.45);border-radius:99px;background:transparent;color:inherit;font-size:12px;letter-spacing:.1em;cursor:pointer;font-family:inherit;white-space:nowrap}\n#zwbackIn:hover{border-color:rgba(160,120,50,.9);color:var(--gold,#8a6428)}';
+   (d.head||d.documentElement).appendChild(css)}
+  var bk=d.createElement('button');bk.type='button';bk.id='zwbackIn';bk.textContent=bkText();
+  bk.onclick=function(){var f=document.getElementById('zw-pro-demo');try{f&&f.contentWindow.postMessage({zw:'deskfull',on:false},location.origin)}catch(_){}
+  document.documentElement.classList.remove('zw-desk');zwResumeMusic();window.scrollTo({top:0,behavior:'smooth'})};
+  bs[bs.length-1].parentNode.insertBefore(bk,bs[bs.length-1]);
+  var fl3=document.getElementById('zwback');if(fl3)fl3.style.display='none';
+ }catch(e){var fl4=document.getElementById('zwback');if(fl4)fl4.style.display=''}}
+/* 返回首页（随中/EN 切换） */
+var bk=document.createElement('button');bk.type='button';bk.id='zwback';
+function bkLang(){bk.textContent=bkText();
+ try{var fr=document.getElementById('zw-pro-demo');var ib=fr&&fr.contentWindow.document.getElementById('zwbackIn');if(ib)ib.textContent=bkText()}catch(e){}}
+bkLang();bk.onclick=function(){var fr=document.getElementById('zw-pro-demo');
+ try{fr&&fr.contentWindow.postMessage({zw:'deskfull',on:false},location.origin)}catch(_){}
+ placeBack(fr,false);
+ document.documentElement.classList.remove('zw-desk');zwResumeMusic();window.scrollTo({top:0,behavior:'smooth'})};
+document.body.appendChild(bk);
+addEventListener('zw-lang',bkLang);addEventListener('storage',bkLang);setInterval(bkLang,2500);
+/* 返回首页时若音乐本应在播而处于暂停态，则无缝续播（不覆盖用户主动暂停） */
+function zwResumeMusic(){try{var xs=JSON.parse(localStorage.getItem('zw.mu.x')||'null'),A=window.__zwHomeAudio;
+ if(navigator.onLine!==false&&xs&&xs.playing&&A&&A.paused){var q=A.play();if(q&&q.catch)q.catch(function(){})}}catch(e){}}
+/* 习字台内 React 重渲染可能清掉注入按钮：desk 模式下每 2.5s 补回 */
+setInterval(function(){if(!document.documentElement.classList.contains('zw-desk'))return;
+ var fr=document.getElementById('zw-pro-demo');if(!fr)return;
+ try{fr.contentWindow.postMessage({zw:'coinR',right:langRight()},location.origin)}catch(_){}
+ try{var d=fr.contentWindow.document;if(d.getElementById('zwbackIn'))return;
+  var bs=[].slice.call(d.querySelectorAll('button')).filter(function(b){return /^(静音|Mute|Unmute|开音)$/.test((b.textContent||'').trim())&&b.getBoundingClientRect().width>0});
+  if(bs.length)placeBack(fr,true)}catch(e){}},2500);
+/* 习字台内点 Logo/「中文生活」→ 等效右下角「返回首页」 */
+window.addEventListener('message',function(e){var f=document.getElementById('zw-pro-demo');if(e.origin!==location.origin||!f||e.source!==f.contentWindow)return;var d=e.data||{};
+ if(d.zw==='deskfull'&&!d.on&&document.documentElement.classList.contains('zw-desk'))bk.click()});
+/* 习字台模式下点任务栏 Logo/「中文生活」→ 退出习字台返回首页（拦截 <a> 跳转） */
+document.addEventListener('click',function(e){
+ if(!document.documentElement.classList.contains('zw-desk'))return;
+ var a=e.target&&e.target.closest?e.target.closest('header a'):null;if(!a)return;
+ if(!/中文生活|Zhong\s*Wen/i.test(a.textContent||''))return;
+ e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();bk.click();
+},true);
+})();
+</script>
+<script src="pro/play/joy.js"></script>
+  <script src="shared/zw-sheet.js" defer></script>
+
+<style id="zw-sheet-v16">
+/* t1255u: settings stays a 440px card + unified sans type, even if old CSS is cached */
+#zwSetM.zw-um,
+#zwAcctM.zw-um {
+  place-items: center !important;
+  align-items: center !important;
+  justify-items: center !important;
+  padding: 24px 16px !important;
+  background: rgba(24, 14, 8, 0.58) !important;
+  box-sizing: border-box !important;
+  overscroll-behavior: none;
+  --set-paper: var(--raised, var(--surface, #F7F3EC));
+  --set-ink: var(--ink, #2C2722);
+  --set-muted: var(--ink-soft, var(--ink-3, #8A7E72));
+  --set-accent: var(--cinnabar, #8A231D);
+  --set-chip: color-mix(in srgb, var(--set-paper) 92%, var(--set-ink) 8%);
+  --set-line: var(--line, rgba(44, 39, 34, 0.12));
+}
+#zwSetM, #zwSetM *, #zwAcctM, #zwAcctM * {
+  font-family: "Source Sans 3", "Noto Sans SC", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#zwSetM.zw-um > .zw-ucard,
+#zwAcctM.zw-um > .zw-ucard {
+  position: relative !important;
+  width: min(440px, 100%) !important;
+  max-width: 440px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 64px) !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--set-line) !important;
+  box-shadow: 0 18px 40px -16px rgba(40, 24, 16, 0.38) !important;
+  background: var(--set-paper) !important;
+  color: var(--set-ink) !important;
+  overflow: hidden !important;
+  overflow: clip !important;
+  clip-path: inset(0 round 18px);
+  isolation: isolate;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+#zwSetM .zw-desk-top, #zwAcctM .zw-desk-top {
+  position: relative !important; top: auto !important; z-index: 8 !important;
+  flex: 0 0 auto !important;
+  display: flex !important; align-items: flex-start !important; gap: 12px !important;
+  background: var(--set-paper) !important; padding: 10px 14px 8px !important; margin: 0 !important;
+  border-bottom: 1px solid var(--set-line) !important;
+}
+#zwSetM .zw-setx, #zwAcctM .zw-setx {
+  position: static !important; top: auto !important; right: auto !important;
+  z-index: 2 !important; width: 44px !important; height: 44px !important;
+  min-width: 44px !important; min-height: 44px !important;
+  display: grid !important; place-items: center !important;
+  background: transparent !important; border: 0 !important;
+}
+#zwSetM .zw-setx .x, #zwAcctM .zw-setx .x {
+  position: static !important; top: auto !important; right: auto !important;
+  width: 44px !important; height: 44px !important;
+  border-radius: 50% !important; border: 0 !important;
+  font-family: "Source Sans 3", "Noto Sans SC", sans-serif !important;
+  color: var(--set-ink) !important;
+}
+#zwSetM .zw-desk, #zwAcctM .zw-desk, #zwSetM .zw-jr, #zwAcctM .zw-jr {
+  padding: 8px 14px 12px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  overscroll-behavior: contain;
+  color: var(--set-ink) !important;
+}
+#zwSetM .zw-jr-idtx h3, #zwAcctM .zw-jr-idtx h3,
+#zwSetM .zw-dstat .v, #zwAcctM .zw-dstat .v {
+  font-family: "Source Sans 3", "Noto Sans SC", sans-serif !important;
+  font-size: 17px !important; font-weight: 600 !important;
+  letter-spacing: 0 !important; color: var(--set-ink) !important;
+}
+#zwSetM .zw-jr-idtx .coins, #zwAcctM .zw-jr-idtx .coins,
+#zwSetM .zw-coinnum, #zwAcctM .zw-coinnum {
+  font-family: "Source Sans 3", "Noto Sans SC", sans-serif !important;
+  font-size: 17px !important; font-weight: 600 !important;
+  letter-spacing: 0 !important; color: var(--set-accent) !important;
+}
+#zwSetM .zw-jr-idtx .sub, #zwAcctM .zw-jr-idtx .sub,
+#zwSetM .zw-desk-meta, #zwAcctM .zw-desk-meta,
+#zwSetM .zw-dstat .k, #zwAcctM .zw-dstat .k,
+#zwSetM .zw-note, #zwAcctM .zw-note,
+#zwSetM .zw-lbl, #zwAcctM .zw-lbl,
+#zwSetM .zw-jr-idtx .coins small, #zwAcctM .zw-jr-idtx .coins small {
+  font-size: 11px !important; font-weight: 400 !important;
+  letter-spacing: 0 !important; text-transform: none !important;
+  text-align: left !important; margin-left: 0 !important;
+  color: var(--set-muted) !important;
+}
+#zwSetM .zw-jr-sh h5, #zwAcctM .zw-jr-sh h5,
+#zwSetM .zw-ubtn2.ghost, #zwAcctM .zw-ubtn2.ghost,
+#zwSetM .zw-out, #zwAcctM .zw-out { font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: var(--set-ink) !important; }
+#zwSetM .zw-ubtn2, #zwAcctM .zw-ubtn2 { font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+#zwSetM .zw-inp, #zwAcctM .zw-inp,
+#zwSetM .zw-dlog, #zwAcctM .zw-dlog,
+#zwSetM input, #zwAcctM input { font-size: 13px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--set-ink) !important; }
+#zwSetM .zw-jr-av, #zwAcctM .zw-jr-av,
+#zwSetM .zw-jr-sh .sg, #zwAcctM .zw-jr-sh .sg {
+  font-family: "Source Sans 3", "Noto Sans SC", sans-serif !important;
+}
+#zwSetM .zw-dcard, #zwAcctM .zw-dcard {
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--set-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#zwSetM .zw-jr-sh .sg, #zwAcctM .zw-jr-sh .sg {
+  display: grid !important; place-items: center !important;
+  width: 18px !important; height: 18px !important;
+  border-radius: 999px !important;
+  background: var(--set-accent) !important; color: #fff !important;
+  font-size: 11px !important; font-weight: 600 !important;
+}
+html.zw-op-en #zwSetM .zw-jr-sh .sg, html.zw-op-en #zwAcctM .zw-jr-sh .sg { display: none !important; }
+#zwSetM .zw-ubtn2, #zwAcctM .zw-ubtn2, #zwSetM .zw-out, #zwAcctM .zw-out {
+  width: auto !important; margin-left: 0 !important; height: 44px !important;
+  border-radius: 999px !important;
+}
+#zwSetM .zw-desk-head .zw-lang button.on, #zwAcctM .zw-desk-head .zw-lang button.on {
+  background: var(--set-accent) !important; color: #fff !important;
+}
+#zwSetM .zw-dcard-foot, #zwAcctM .zw-dcard-foot {
+  position: static; margin: 0 !important; background: transparent !important;
+}
+
+/* t1306u compact settings: larger avatar, no card lang switch, folds, Edit Avatar */
+#zwSetM .zw-desk-head, #zwAcctM .zw-desk-head {
+  grid-template-columns: 72px minmax(0, 1fr) !important;
+  column-gap: 12px !important;
+}
+#zwSetM .zw-jr-av, #zwAcctM .zw-jr-av {
+  width: 72px !important; height: 72px !important;
+  padding: 0 !important; border: 0 !important;
+  cursor: pointer; appearance: none; -webkit-appearance: none;
+}
+#zwSetM .zw-jr-av:hover, #zwAcctM .zw-jr-av:hover,
+#zwSetM.zw-editing-av .zw-jr-av, #zwAcctM.zw-editing-av .zw-jr-av {
+  box-shadow: 0 0 0 2px var(--set-accent) !important;
+}
+#zwSetM .zw-editav, #zwAcctM .zw-editav {
+  padding: 10px 14px 12px !important;
+  border-bottom: 1px solid var(--set-line) !important;
+  background: var(--set-chip) !important;
+}
+#zwSetM .zw-editav[hidden], #zwAcctM .zw-editav[hidden] { display: none !important; }
+#zwSetM .zw-editav-hd, #zwAcctM .zw-editav-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px !important;
+}
+#zwSetM .zw-editav-hd h5, #zwAcctM .zw-editav-hd h5 {
+  margin: 0 !important; font-size: 13px !important; font-weight: 600 !important; color: var(--set-ink) !important;
+}
+#zwSetM .zw-dcard, #zwAcctM .zw-dcard { padding: 0 !important; }
+#zwSetM .zw-fold > summary, #zwAcctM .zw-fold > summary {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  margin: 0 !important; padding: 8px 0 !important; cursor: pointer; list-style: none; user-select: none;
+}
+#zwSetM .zw-fold > summary::-webkit-details-marker, #zwAcctM .zw-fold > summary::-webkit-details-marker,
+#zwSetM .zw-fold > summary::marker, #zwAcctM .zw-fold > summary::marker { display: none; content: none; }
+#zwSetM .zw-fold > summary::before, #zwAcctM .zw-fold > summary::before {
+  content: ""; width: 6px; height: 6px;
+  border-right: 1.5px solid var(--set-muted); border-bottom: 1.5px solid var(--set-muted);
+  transform: rotate(-45deg); margin: 0 4px 0 2px; flex: none;
+}
+#zwSetM .zw-fold[open] > summary::before, #zwAcctM .zw-fold[open] > summary::before {
+  transform: rotate(45deg); margin-top: -2px;
+}
+#zwSetM .zw-fold-body, #zwAcctM .zw-fold-body { padding: 0 0 8px !important; }
+#zwSetM .zw-invite-head .tag, #zwAcctM .zw-invite-head .tag { margin-left: auto; }
+#zwSetM .zw-invite-head #zwSShare, #zwAcctM .zw-invite-head #zwSShare { margin-left: auto !important; }
+#zwSetM .zw-invite-head .tag + #zwSShare, #zwAcctM .zw-invite-head .tag + #zwSShare { margin-left: 8px !important; }
+#zwSetM .zw-dcard-foot .zw-out, #zwAcctM .zw-dcard-foot .zw-out { margin-left: auto !important; }
+#zwSetM .zw-fold > summary .zw-ubtn2, #zwAcctM .zw-fold > summary .zw-ubtn2,
+#zwSetM .zw-fold > summary .zw-out, #zwAcctM .zw-fold > summary .zw-out { height: 44px !important; flex: none; }
+#zwSetM .zw-vrow, #zwAcctM .zw-vrow { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; }
+#zwSetM .zw-vrow input, #zwAcctM .zw-vrow input { flex: 1 1 160px !important; width: auto !important; min-width: 0 !important; }
+#zwSetM .zw-vrow .zw-ubtn2, #zwAcctM .zw-vrow .zw-ubtn2,
+#zwSetM .zw-vrow .zw-out, #zwAcctM .zw-vrow .zw-out { width: auto !important; flex: 0 0 auto !important; }
+#zwSetM .zw-tips-row, #zwAcctM .zw-tips-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#zwSetM .zw-tips-row .zw-pack, #zwAcctM .zw-tips-row .zw-pack { flex: 1 1 auto; margin: 0 !important; }
+#zwSetM .zw-desk-stats, #zwAcctM .zw-desk-stats { gap: 8px !important; margin: 0 !important; }
+
+#zwShareM h3 { letter-spacing: 0 !important; }
+html.zw-sheet-lock, html.zw-sheet-lock body { overflow: hidden !important; }
+</style>
+<style id="zw-visual-polish-2026">
+:root{--zw-ease:cubic-bezier(.2,.7,.2,1);--zw-hairline:color-mix(in srgb,var(--line-strong) 72%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--gold) 45%,transparent) transparent}
+::selection{background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink)}
+a,button{-webkit-tap-highlight-color:transparent}
+button:not(:disabled),a{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{background:color-mix(in srgb,var(--paper) 93%,transparent)!important;box-shadow:0 12px 32px -28px color-mix(in srgb,var(--ink) 70%,transparent)}
+header>div{height:76px!important;min-height:76px!important}
+header .ml-auto{height:44px!important;gap:10px!important}
+header .ml-auto .zw-themes{height:44px!important;gap:0!important;padding:0 2px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+header .ml-auto .zw-themes button{position:relative;width:32px;height:44px;border:0;background:transparent;box-shadow:none;transform:none}
+header .ml-auto .zw-themes button.on{transform:none;box-shadow:none}
+header .ml-auto .zw-themes button::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--t1,#f6f1e4),var(--t2,#b3362b));box-shadow:inset 0 0 0 1px rgba(30,15,5,.28);transform:translate(-50%,-50%);transition:transform .18s var(--zw-ease),box-shadow .18s var(--zw-ease)}
+header .ml-auto .zw-themes button:hover::before{transform:translate(-50%,-50%) scale(1.12)}
+header .ml-auto .zw-themes button.on::before{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--gold)}
+header .ml-auto .zw-social{gap:6px}
+header .ml-auto .zw-social a{width:44px;height:44px;border-radius:10px}
+header .ml-auto #zwUserBtnH{width:44px!important;height:44px!important;border-radius:10px!important}
+header .ml-auto .zw-lang{height:44px!important}
+header .ml-auto .zw-lang button{height:44px!important;min-width:34px}
+header .ml-auto .zw-lang button+button{height:44px!important;margin-left:2px!important;padding-left:10px!important}
+header #zwmu .zb{width:44px!important;height:44px!important}
+header #zwmu .zbar{flex-basis:88px}
+.btn{min-height:46px;padding-left:20px;padding-right:20px;border-radius:7px;font-weight:600;letter-spacing:.01em;transition:transform .18s var(--zw-ease),box-shadow .18s var(--zw-ease),background-color .18s var(--zw-ease),border-color .18s var(--zw-ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-sm{min-height:44px}
+section:has(h1){scroll-margin-top:96px}
+section:has(h1) h1.rise{text-shadow:0 2px 24px color-mix(in srgb,var(--paper) 24%,transparent)}
+section:has(h1) nav{margin-top:48px;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--surface) 74%,transparent);box-shadow:0 24px 50px -38px color-mix(in srgb,var(--ink) 75%,transparent);backdrop-filter:blur(8px)}
+section:has(h1) nav>button{min-height:116px;padding:20px!important;border:0!important;border-right:1px solid var(--line)!important;transition:background .2s var(--zw-ease)}
+section:has(h1) nav>button:last-child{border-right:0!important}
+section:has(h1) nav>button:hover{background:color-mix(in srgb,var(--gold) 11%,transparent)}
+section:has(h1) [class*="max-w-[34rem]"]{border-radius:10px;overflow:hidden;box-shadow:0 22px 48px -34px color-mix(in srgb,var(--ink) 70%,transparent)}
+section:has(#zw-pro-demo){scroll-margin-top:96px}
+#zw-pro-demo{border:1px solid var(--line-strong)!important;border-radius:12px!important;background:var(--surface)!important;box-shadow:var(--case-shadow),0 0 0 6px color-mix(in srgb,var(--gold) 8%,transparent)!important}
+#titles{scroll-margin-top:96px}
+#titles::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(115deg,rgba(255,255,255,.05),transparent 38%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px);mix-blend-mode:soft-light}
+#titles>*{position:relative}
+#titles ol{gap:14px!important}
+#titles ol li{border-radius:10px!important;box-shadow:0 16px 30px -26px rgba(0,0,0,.8);transition:transform .2s var(--zw-ease),border-color .2s var(--zw-ease),background-color .2s var(--zw-ease)}
+#titles ol li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 68%,transparent)!important}
+#advisers{scroll-margin-top:96px}
+#advisers [class*="select-none"]{scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:8px}
+#advisers article{scroll-snap-align:start;background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--paper) 78%,transparent));transition:background .2s var(--zw-ease)}
+#advisers article:hover{background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 100%,transparent),color-mix(in srgb,var(--gold) 7%,var(--paper)))}
+#advisers .btn{max-width:100%;white-space:normal;text-align:left}
+footer{border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}
+footer a{text-underline-offset:3px}
+.zw-um{backdrop-filter:blur(8px)}
+@media(max-width:1279px){header .ml-auto .zw-social a:not(:last-child){display:none}}
+@media(max-width:900px){header>div{height:72px!important;min-height:72px!important}}
+@media(max-width:639px){
+ header>div{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;height:auto!important;min-height:0!important;padding:8px 16px 6px!important;gap:2px 8px!important}
+ header>div>a:first-child{grid-column:1/3;grid-row:1;min-height:44px}
+ header .ml-auto{display:contents!important}
+ header .ml-auto #zwUserBtnH{grid-column:3;grid-row:1;justify-self:end}
+ header .ml-auto>.icon-btn[aria-label="Play the music"],header .ml-auto>.icon-btn[aria-label="Pause the music"]{grid-column:1;grid-row:2;justify-self:start}
+ header .ml-auto .zw-themes{grid-column:2;grid-row:2;justify-self:center}
+ header .ml-auto .zw-lang{grid-column:3;grid-row:2;justify-self:end}
+ header .ml-auto .zw-social{display:none!important}
+ header .ml-auto .zw-themes button{width:30px}
+ section:has(h1) nav{margin-top:36px;border-radius:10px}
+ section:has(h1) nav>button{min-height:96px;padding:16px 4px!important;border-right:0!important;border-bottom:1px solid var(--line)!important}
+ section:has(h1) nav>button:last-child{border-bottom:0!important}
+ .btn{min-height:48px}
+ #zw-pro-demo{border-radius:9px!important;box-shadow:var(--case-shadow),0 0 0 3px color-mix(in srgb,var(--gold) 8%,transparent)!important}
+ #titles ol{gap:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ header .ml-auto .zw-themes button::before,.btn,#titles ol li{transition:none}
+ .btn:hover,#titles ol li:hover{transform:none}
+}
+</style>
+</body>
+</html>

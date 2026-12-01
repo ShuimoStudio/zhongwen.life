@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拼音输入法 · ZwIme 测试 — Zhong Wen</title>
+<link rel="stylesheet" href="../pro/ime/ime.css">
+<style>
+  body{margin:0;background:#14100c;color:#efe6d0;font-family:"Noto Serif SC","Songti SC",serif;min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 14px 60px}
+  h1{font-size:20px;letter-spacing:.2em;font-weight:600;margin:0 0 4px}
+  .sub{color:#9a8b74;font-size:12.5px;letter-spacing:.08em;margin-bottom:22px}
+  .demo{margin-bottom:34px}
+  .demo h2{font-size:14px;letter-spacing:.18em;color:#d8b36a;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .demo h2 small{color:#6b5f4e;font-weight:400;letter-spacing:.05em}
+  .note{font-size:12px;color:#9a8b74;line-height:1.7;margin:8px 2px 0}
+  .sendbox{margin-top:10px;display:flex;gap:8px;align-items:center}
+  .sendbox output{flex:1;padding:10px 14px;border-radius:8px;background:rgba(0,0,0,.3);
+    border:1px solid #3d3226;font-family:"JetBrains Mono",monospace;font-size:13px;color:#7fa8c9;
+    min-height:42px;word-break:break-all}
+  .sendbox button{padding:10px 18px;border-radius:8px;border:1px solid #d8b36a66;
+    background:rgba(216,179,106,.12);color:#f0d49a;cursor:pointer;font-family:inherit;font-size:13px}
+  .sendbox button:active{transform:scale(.97)}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 22px}
+  .feat div{border:1px solid #3d3226;border-radius:8px;padding:8px 10px;font-size:11.5px;color:#9a8b74;line-height:1.5}
+  .feat b{display:block;color:#d8b36a;font-size:12px;margin-bottom:2px;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>拼音输入法 · PINYIN IME</h1>
+  <div class="sub">zhongwen.life · 模块本地测试 · dict: 817 词 / 273 单字键</div>
+
+  <div class="feat">
+    <div><b>① 虚拟小键盘</b>下方全键盘可点按，物理键盘同步高亮</div>
+    <div><b>② 下一拼音预显</b>跟读模式下方实时标出剩余拼音进度</div>
+    <div><b>③ 选字→空格确认</b>打拼音后必须选候选，空格才落字</div>
+    <div><b>④ 输入区细节</b>编号候选、提示栏、错键抖动、Esc/⌫</div>
+  </div>
+
+  <div class="demo">
+    <h2>跟读模式 <small>guided — 提前显示下一个要打的拼音</small></h2>
+    <div id="imeA"></div>
+    <p class="note">目标：<b>你好，世界！</b> —— 打出拼音后选字，空格确认；打错字母会红色抖动。</p>
+  </div>
+
+  <div class="demo">
+    <h2>自由输入 <small>free — 像真输入法一样组句</small></h2>
+    <div id="imeB"></div>
+    <div class="sendbox">
+      <output id="outB">（确认的字会出现在这里）</output>
+      <button id="copyB">复制</button>
+      <button id="clearB">清空</button>
+    </div>
+    <p class="note">试试 nihao → 选「你好」→ 空格；再试 shan → 内/扇/衫/删。</p>
+  </div>
+</div>
+
+<script src="dict.js"></script>
+<script src="../pro/ime/ime.js"></script>
+<script>
+/* ---- demo A: guided practice ---- */
+var TOK = [
+  {ch:"你",syl:"nǐ",   p:"ni",  tone:3},
+  {ch:"好",syl:"hǎo",  p:"hao", tone:3},
+  {ch:"，",syl:"",     p:"",   tone:0,punct:true},
+  {ch:"世",syl:"shì",  p:"shi", tone:4},
+  {ch:"界",syl:"jiè",  p:"jie", tone:4},
+  {ch:"！",syl:"",     p:"",   tone:0,punct:true}
+];
+new ZwIme(document.getElementById("imeA"), {
+  target: TOK,
+  onCommit: function (t) { console.log("A commit:", t); }
+});
+
+/* ---- demo B: free input ---- */
+var imeB = new ZwIme(document.getElementById("imeB"), {
+  onCommit: function (t) { document.getElementById("outB").textContent = t || "（确认的字会出现在这里）"; }
+});
+document.getElementById("copyB").onclick = function () {
+  var t = imeB.getText();
+  if (t && navigator.clipboard) navigator.clipboard.writeText(t);
+};
+document.getElementById("clearB").onclick = function () {
+  imeB.committed = []; imeB.done = 0; imeB.buf = ""; imeB.sel = -1; imeB.render();
+  document.getElementById("outB").textContent = "（确认的字会出现在这里）";
+};
+</script>
+</body>
+</html>
