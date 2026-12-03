@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="xuan">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<title>使用帮助 · 中文生活 Zhong Wen</title>
+<meta name="description" content="中文生活 Zhong Wen 使用指南：习字台打字练习、内置输入法、发音、四套主题、积分排行、小游戏与账户设置。" />
+<link rel="canonical" href="https://www.zhongwen.life/help.html" />
+<meta property="og:title" content="使用帮助 · 中文生活 Zhong Wen" />
+<meta property="og:description" content="Learn Chinese typing in the Forbidden City — typing desk, pinyin, voice, four themes, games and account." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Merriweather:wght@400;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+<script>try{var __ts=['xuan','palace','ink','indigo'],__t=JSON.parse(localStorage.getItem('zw.theme3')||'null')||localStorage.getItem('zw.home.theme')||'xuan';if(__ts.indexOf(__t)<0)__t='xuan';document.documentElement.dataset.theme=__t;localStorage.setItem('zw.home.theme',__t);localStorage.setItem('zw.theme3',JSON.stringify(__t));var __l=localStorage.getItem('zw.lang');if(__l==='en')document.documentElement.classList.add('zw-op-en');else if(__l==='zh')document.documentElement.classList.remove('zw-op-en')}catch(e){document.documentElement.dataset.theme='xuan'}</script>
+<style>
+@font-face{font-family:"ZhaohuaMinB";src:url("fonts/ZhaohuaMinB-title.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--paper:#f4efe6;--surface:#fbf8f2;--sunken:#ebe3d4;--ink:#23201e;--ink-soft:#675d52;--line:#23201e2b;--line-strong:#23201e6b;--cinnabar:#9e2a22;--cinnabar-ink:#9e2a22;--gold:#c89b40;--gold-ink:#7a5912;--azurite:#2a5c6a;--celadon:#7b9e9d;--wall:#9e2a22;--wall-deep:#7f1f19;--case-shadow:0 40px 70px -48px #3c260e8c;color-scheme:light}
+html[data-theme=palace]{--paper:#6e130d;--surface:#7c1a12;--sunken:#571009;--ink:#f7ecd8;--ink-soft:#e8cfa8;--line:#f7ecd82e;--line-strong:#e8bd5266;--cinnabar:#e8bd52;--cinnabar-ink:#f6dfa8;--gold:#e8bd52;--gold-ink:#f6dfa8;--azurite:#c98d4e;--celadon:#a8bfb2;--wall:#8a231d;--wall-deep:#4a0f0a;--case-shadow:0 40px 80px -40px #000000cc;color-scheme:dark}
+html[data-theme=xuan]{--paper:#ebe3d1;--surface:#f6f1e4;--sunken:#e5dcc8;--ink:#211c18;--ink-soft:#746a5c;--line:#211c1826;--line-strong:#211c184d;--cinnabar:#ac3227;--cinnabar-ink:#8a231d;--gold:#8a6428;--gold-ink:#6b4c1c;--azurite:#2e4a62;--celadon:#7b9e9d;--wall:#a8261b;--wall-deep:#7c1f16;--case-shadow:0 40px 70px -48px #3c260e8c;color-scheme:light}
+html[data-theme=ink]{--paper:#100e0c;--surface:#1a1714;--sunken:#0b0a08;--ink:#ece4d3;--ink-soft:#a89e8e;--line:#ece4d324;--line-strong:#c9a45c66;--cinnabar:#c04536;--cinnabar-ink:#e07a6c;--gold:#c9a45c;--gold-ink:#d9b262;--azurite:#3a4a5c;--celadon:#8fb3b1;--wall:#5c1914;--wall-deep:#40100d;--case-shadow:0 40px 80px -40px #000000e6;color-scheme:dark}
+html[data-theme=indigo]{--paper:#0f1838;--surface:#17224a;--sunken:#0b122b;--ink:#ece7da;--ink-soft:#9aa3b8;--line:#e8e5db24;--line-strong:#d6b46c66;--cinnabar:#d0604c;--cinnabar-ink:#ee7a64;--gold:#d6b46c;--gold-ink:#e0c184;--azurite:#2a3a6e;--celadon:#8fb3b1;--wall:#1d2f66;--wall-deep:#101c42;--case-shadow:0 40px 80px -40px #000308d9;color-scheme:dark}
+:root{
+  --font-latin:"Cormorant Garamond","Noto Serif SC",Georgia,serif;
+  --font-pinyin:"Merriweather","Noto Serif",Georgia,serif;
+  --font-li:"LiSu","隶书","STLiti","华文隶书","Baoli SC","Alimama DaoLiTi","Noto Serif SC",serif;
+  --font-sans:ui-sans-serif,system-ui,sans-serif;
+  --zw-ease:cubic-bezier(.22,.8,.28,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-latin);font-size:1.08rem;font-weight:500;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--paper)}
+a{color:var(--cinnabar-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+/* 双语：默认中文，zw-op-en 时切英文（与首页同一开关） */
+.en{display:none}
+html.zw-op-en .zh{display:none}
+html.zw-op-en .en{display:inline}
+.gloss{font-family:var(--font-latin);font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-left:8px;font-weight:600}
+html.zw-op-en .gloss{display:none}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:var(--font-li);font-size:1.3rem;letter-spacing:.06em}
+.brand small{font-family:var(--font-latin);font-size:.72rem;letter-spacing:.22em;color:var(--ink-soft);text-transform:uppercase}
+.topnav{display:flex;align-items:center;gap:14px;font-size:.95rem}
+.topnav a{color:var(--ink-soft)}
+.topnav a:hover{color:var(--ink);text-decoration:none}
+/* 与首页一致的 中/EN 切换 */
+.zw-lang{display:flex;align-items:center;border-left:1px solid var(--line);height:30px}
+.zw-lang button{height:30px;padding:0 4px;font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.05em;border:0;background:transparent;color:inherit;opacity:.6;cursor:pointer;transition:color .15s,opacity .15s}
+.zw-lang button+button{margin-left:8px;padding-left:8px;border-left:1px solid var(--line);height:18px;display:flex;align-items:center}
+.zw-lang button.on{opacity:1;font-weight:600}
+.zw-lang button:hover{opacity:1}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-family:var(--font-latin);font-size:.85rem;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,transform .2s}
+.theme-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.theme-btn .dot{width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--gold),var(--cinnabar),var(--azurite),var(--gold))}
+/* Hero */
+.hero{padding:76px 0 54px;border-bottom:1px solid var(--line);position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--cinnabar) 50%,var(--gold) 82%,transparent)}
+.crumb{font-family:var(--font-latin);font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:18px}
+.hero h1{font-family:"ZhaohuaMinB","Noto Serif SC",serif;font-size:clamp(2.4rem,5.6vw,4.2rem);font-weight:700;line-height:1.12;margin:0 0 14px;letter-spacing:.02em}
+.lede{max-width:58ch;color:var(--ink-soft);font-size:1.12rem;margin:0}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:34px}
+.quick a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);transition:border-color .2s,transform .2s}
+.quick a:hover{border-color:var(--gold);transform:translateY(-2px);text-decoration:none}
+.quick b{display:block;font-family:var(--font-li);font-size:1.15rem;margin-bottom:4px}
+.quick .zh{display:block}
+.quick .en{display:none}
+html.zw-op-en .quick .zh{display:none}
+html.zw-op-en .quick .en{display:block;font-family:var(--font-latin);font-size:.95rem}
+.quick small{font-size:.85rem;color:var(--ink-soft);font-family:var(--font-sans)}
+/* 章节 */
+section.block{padding:54px 0;border-bottom:1px solid var(--line)}
+section.block:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.sec-no{font-family:var(--font-latin);font-size:.85rem;letter-spacing:.2em;color:var(--gold-ink)}
+.sec-head h2{font-family:var(--font-li);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin:0}
+.sec-sub{color:var(--ink-soft);max-width:64ch;margin:6px 0 26px}
+h3{font-family:var(--font-li);font-size:1.22rem;margin:30px 0 8px}
+p{margin:10px 0}
+ul,ol{padding-left:1.4em}
+li{margin:6px 0}
+li::marker{color:var(--gold)}
+code,kbd{font-family:var(--font-pinyin);font-size:.88em;background:var(--sunken);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+.note{border-left:3px solid var(--gold);padding:10px 16px;background:var(--surface);border-radius:0 4px 4px 0;color:var(--ink-soft);margin:18px 0}
+.note b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:18px 20px}
+.card b{display:block;font-family:var(--font-li);font-size:1.12rem;margin-bottom:6px}
+.card p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+.shot{margin:26px 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line-strong);border-radius:6px;box-shadow:var(--case-shadow)}
+.shot figcaption{margin-top:8px;font-size:.85rem;color:var(--ink-soft);font-family:var(--font-sans)}
+/* 主题卡 */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.theme{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:18px 20px}
+.theme .sw{display:flex;gap:6px;margin-bottom:12px}
+.theme .sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong)}
+.theme b{display:block;font-family:var(--font-li);font-size:1.12rem}
+.theme .en-name{font-family:var(--font-latin);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);margin-left:8px}
+html.zw-op-en .en-name{display:none}
+.theme p{margin:8px 0 0;font-size:.92rem;color:var(--ink-soft)}
+.faq details{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:10px 0;padding:0}
+.faq summary{cursor:pointer;padding:14px 18px;font-family:var(--font-li);font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary:after{content:"＋";font-family:var(--font-latin);color:var(--gold);font-size:1.2rem}
+.faq details[open] summary:after{content:"－"}
+.faq details .ans{padding:0 18px 16px;color:var(--ink-soft)}
+.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:2px;font-family:var(--font-latin);font-size:1.02rem;font-weight:600;letter-spacing:.08em;transition:transform .18s var(--zw-ease),box-shadow .18s}
+.btn-primary{background:var(--cinnabar);color:#f7ecd8;border:1px solid var(--cinnabar)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+footer{padding:36px 0 60px;color:var(--ink-soft);font-size:.88rem;font-family:var(--font-sans)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:640px){.topnav .hide-s{display:none}.hero{padding:52px 0 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">中文生活<small>Zhong Wen</small></a>
+  <nav class="topnav">
+    <a class="hide-s" href="/pro/">进习字台</a>
+    <a href="/">返回首页</a>
+    <div class="zw-lang" role="group" aria-label="Language"><button type="button" class="on">中</button><button type="button">EN</button></div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Theme"><span class="dot"></span><span id="themeName">宣纸</span></button>
+  </nav>
+</header>
+
+<div class="wrap">
+<main>
+  <div class="hero">
+    <div class="crumb">Help · 使用帮助</div>
+    <h1><span class="zh">怎么用中文生活</span><span class="en">How to use Zhong Wen</span></h1>
+    <p class="lede"><span class="zh">在紫禁城的回廊里学中文：看拼音、听发音、打出汉字。不需要中文键盘——本站自带输入法。下面按使用顺序讲清每个功能。</span><span class="en">Learn Chinese in the halls of the Forbidden City: read pinyin, hear the voice, type the characters. No Chinese keyboard needed — the site brings its own input method. Below, every feature in order of use.</span></p>
+    <div class="quick">
+      <a href="#desk"><span class="zh"><b>习字台</b>核心练习：打字 · 拼音 · 发音 · 笔顺</span><span class="en"><b>The Desk</b>Core practice: typing · pinyin · voice · strokes</span></a>
+      <a href="#themes"><span class="zh"><b>四套主题</b>宣纸 · 宫墙 · 墨 · 黛蓝</span><span class="en"><b>Four themes</b>Xuan · Palace · Ink · Indigo</span></a>
+      <a href="#games"><span class="zh"><b>小游戏</b>贪吃蛇与练习玩法</span><span class="en"><b>Games</b>Snake and practice games</span></a>
+      <a href="#account"><span class="zh"><b>账户</b>积分 · 排行 · 兑换 · 分享</span><span class="en"><b>Account</b>Coins · ranks · redeem · share</span></a>
+    </div>
+  </div>
+
+  <section class="block" id="start">
+    <div class="sec-head"><span class="sec-no">01</span><h2><span class="zh">从首页到习字台</span><span class="en">Getting started</span></h2></div>
+    <p class="sec-sub"><span class="zh">打开 zhongwen.life，首页是宫廷织锦风的封面。点「进习字台」进入练习厅；也可以直接访问 <code>/pro/</code>。</span><span class="en">Open zhongwen.life — the homepage is a palace-brocade cover. Press “Enter the desk” to reach the practice hall, or go straight to <code>/pro/</code>.</span></p>
+    <figure class="shot"><img src="images/help/home.jpg" alt="中文生活首页 / Zhong Wen homepage" loading="lazy"><figcaption><span class="zh">首页 · 中文觉醒</span><span class="en">Homepage · The Awakening</span></figcaption></figure>
+    <h3><span class="zh">界面语言与背景音乐</span><span class="en">Language & music</span><span class="gloss">Language & music</span></h3>
+    <ul>
+      <li><span class="zh">右上角「中 / EN」切换界面语言，习字台跟随同步——和本站其他页面共用同一个开关。</span><span class="en">The “中 / EN” switch at the top right changes the interface language and is shared with the rest of the site.</span></li>
+      <li><span class="zh">背景音乐在首页与习字台共用，首次点任意处后自动播放；设置里可以静音。</span><span class="en">Background music is shared between the homepage and the desk; it starts after your first click, and can be muted in settings.</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="desk">
+    <div class="sec-head"><span class="sec-no">02</span><h2><span class="zh">习字台：核心练习</span><span class="en">The Writing Desk</span></h2></div>
+    <p class="sec-sub"><span class="zh">习字台是主功能：看着拼音和释义，用键盘打出对应的汉字。全程不需要中文输入法——它自带拼音输入。</span><span class="en">The desk is the core: read pinyin and meaning, type the matching characters. No Chinese IME required — pinyin input is built in.</span></p>
+    <figure class="shot"><img src="images/help/desk.jpg" alt="习字台：拼音、释义、发音与输入区 / The writing desk" loading="lazy"><figcaption><span class="zh">习字台 · 拼音与释义对照练习</span><span class="en">The desk · pinyin and meaning side by side</span></figcaption></figure>
+
+    <h3><span class="zh">一轮练习怎么走</span><span class="en">How a round works</span><span class="gloss">How a round works</span></h3>
+    <ol>
+      <li><span class="zh">屏幕给出一个词：<b>拼音（带声调）+ 释义 + 例句</b>，卡片还标注声调调值、字形结构、笔画数、部首、字源与诗文出处。</span><span class="en">Each card shows a word with <b>tone-marked pinyin, meaning and an example sentence</b>, plus pitch, structure, stroke count, radical, character origin and literary source.</span></li>
+      <li><span class="zh">在键盘上敲拼音字母，候选字实时出现。<kbd>空格</kbd> 选第一个候选，<kbd>1</kbd>–<kbd>9</kbd> 选第 N 个，<kbd>⌫</kbd> 删字母，<kbd>Esc</kbd> 收起。不会写也能靠候选找到字。</span><span class="en">Type the pinyin letters — candidates appear live. <kbd>Space</kbd> takes the first, <kbd>1</kbd>–<kbd>9</kbd> pick by number, <kbd>⌫</kbd> deletes, <kbd>Esc</kbd> closes. You can find any character even if you cannot write it.</span></li>
+      <li><span class="zh">答对进入下一题；答错提示正确写法并计入本次错题。</span><span class="en">Correct answers move on; mistakes show the right writing and count toward your error tally.</span></li>
+      <li><span class="zh">点喇叭听 Azure 发音跟读；「朗读」工具可整段听读。</span><span class="en">Tap the speaker for Azure pronunciation; the “Read aloud” tool reads passages in full.</span></li>
+    </ol>
+    <p class="note"><span class="zh"><b>小贴士：</b>习字台使用自带拼音，请把系统输入法切到英文 / ABC 状态，否则系统会抢键盘。</span><span class="en"><b>Tip:</b> the desk has its own pinyin — switch your system input method to English / ABC so it does not steal the keys.</span></p>
+
+    <h3><span class="zh">题库四卷</span><span class="en">The four tiers</span><span class="gloss">The four tiers</span></h3>
+    <ul>
+      <li><span class="zh"><b>单字 Characters</b>——单个汉字，认字形、字源与组词。</span><span class="en"><b>Characters</b> — single glyphs with origin stories and word families.</span></li>
+      <li><span class="zh"><b>词语 Words</b>——双字词，按词义记忆。</span><span class="en"><b>Words</b> — two-character compounds learned by meaning.</span></li>
+      <li><span class="zh"><b>三字 Classic</b>——三字经典词句。</span><span class="en"><b>Classic</b> — three-character set phrases from the classics.</span></li>
+      <li><span class="zh"><b>成语 Idioms</b>——四字成语，附典故与出处。</span><span class="en"><b>Idioms</b> — four-character idioms with their allusions.</span></li>
+    </ul>
+
+    <h3><span class="zh">笔顺与工具</span><span class="en">Strokes & tools</span><span class="gloss">Strokes & tools</span></h3>
+    <ul>
+      <li><span class="zh"><b>笔顺 Stroke Order</b>：逐笔分解动画（横、竖、撇、捺、点、折），照着一笔一画写。</span><span class="en"><b>Stroke order</b>: step-by-step animation — horizontal, vertical, left-falling, right-falling, dot, turn — write along stroke by stroke.</span></li>
+      <li><span class="zh"><b>书法 Brush</b>：描红 / 临摹练习（copybook 模式）。</span><span class="en"><b>Brush</b>: tracing and copybook practice.</span></li>
+      <li><span class="zh"><b>听写 Dictation</b>：听发音写汉字；<b>发音 Tones</b>：四声辨音；<b>听力 Listening</b>：听力理解。</span><span class="en"><b>Dictation</b>: hear it, write it; <b>Tones</b>: distinguish the four tones; <b>Listening</b>: comprehension drills.</span></li>
+      <li><span class="zh">进度、积分与错题本存在本机浏览器；「导出进度」可备份。</span><span class="en">Progress, coins and your mistake notebook live in this browser; “Export progress” backs them up.</span></li>
+    </ul>
+  </section>
+
+  <section class="block" id="themes">
+    <div class="sec-head"><span class="sec-no">03</span><h2><span class="zh">四套主题</span><span class="en">Four Themes</span></h2></div>
+    <p class="sec-sub"><span class="zh">全站（首页 + 习字台）共用同一套配色，一次切换处处生效。右上角「中/EN」旁的按钮可轮换，账户与设置里也能精确选择。</span><span class="en">One palette across the whole site — homepage and desk together. Cycle with the button beside “中/EN”, or pick precisely in Account &amp; settings.</span></p>
+    <div class="theme-grid">
+      <div class="theme"><div class="sw"><i style="background:#ebe3d1"></i><i style="background:#8a6428"></i><i style="background:#ac3227"></i></div><b><span class="zh">宣纸</span><span class="en">Xuan Paper</span><span class="en-name">Light</span></b><p><span class="zh">米色宣纸底、墨色文字、朱砂点缀——默认主题，白天最清爽，最像摊开的字帖。</span><span class="en">Rice-paper ground, ink text, cinnabar accents — the default. Cleanest by day, like an unrolled copybook.</span></p></div>
+      <div class="theme"><div class="sw"><i style="background:#6e130d"></i><i style="background:#e8bd52"></i><i style="background:#f7ecd8"></i></div><b><span class="zh">宫墙</span><span class="en">Palace Wall</span><span class="en-name">Cinnabar</span></b><p><span class="zh">深朱红宫墙、金字描边——紫禁城正殿的颜色，庄重而热烈，适合夜里用。</span><span class="en">Deep cinnabar walls with gilt lettering — the colour of the palace halls. Ceremonial and warm, lovely at night.</span></p></div>
+      <div class="theme"><div class="sw"><i style="background:#100e0c"></i><i style="background:#c9a45c"></i><i style="background:#ece4d3"></i></div><b><span class="zh">墨</span><span class="en">Ink</span><span class="en-name">Dark</span></b><p><span class="zh">近黑的墨色底、暖金文字——像一砚松烟墨，低对比不刺眼，长时间练习最护眼。</span><span class="en">Near-black ink-wash ground with warm gold — like a stick of pine-soot ink. Low contrast, easy on the eyes for long sessions.</span></p></div>
+      <div class="theme"><div class="sw"><i style="background:#0f1838"></i><i style="background:#d6b46c"></i><i style="background:#ece7da"></i></div><b><span class="zh">黛蓝</span><span class="en">Indigo</span><span class="en-name">Night</span></b><p><span class="zh">藏蓝夜色底、月白与金线——故宫夜景的颜色，安静专注。</span><span class="en">Deep indigo night with moon-white and gold thread — the Forbidden City after dark. Quiet and focused.</span></p></div>
+    </div>
+    <p class="note"><span class="zh">主题选择保存在本机浏览器，换设备需重新选一次。暗色三套自动启用深色滚动条与状态栏。</span><span class="en">Theme choice is stored in this browser — pick again on another device. The three dark themes enable dark scrollbars and status bar automatically.</span></p>
+  </section>
+
+  <section class="block" id="games">
+    <div class="sec-head"><span class="sec-no">04</span><h2><span class="zh">小游戏与积分</span><span class="en">Games & Coins</span></h2></div>
+    <p class="sec-sub"><span class="zh">打字、测试与小游戏都能赚积分（铜钱），也有每日目标等玩法产出；攒够了可在设置里兑换权益。</span><span class="en">Typing, drills and mini-games all earn coins; daily goals and other activities add more. Save them up and redeem perks in settings.</span></p>
+    <div class="cards">
+      <div class="card"><b><span class="zh">贪吃蛇</span><span class="en">Snake</span></b><p><span class="zh">吃字得分、避开边界的街机小游戏，成绩计入积分。</span><span class="en">An arcade snake that eats characters for points — scores feed your coins.</span></p></div>
+      <div class="card"><b><span class="zh">落字 Falling</span><span class="en">Falling</span></b><p><span class="zh">汉字从天而降，按拼音在落地前接住。</span><span class="en">Characters fall from the sky — catch them by pinyin before they land.</span></p></div>
+      <div class="card"><b><span class="zh">象棋 Chess</span><span class="en">Chess</span></b><p><span class="zh">象棋对弈玩法，休闲对局。</span><span class="en">A Chinese-chess diversion for a quiet game.</span></p></div>
+      <div class="card"><b><span class="zh">方言 Dialects</span><span class="en">Dialects</span></b><p><span class="zh">普通话之外的方言词汇练习。</span><span class="en">Vocabulary practice beyond Mandarin.</span></p></div>
+      <div class="card"><b><span class="zh">同义词 Synonyms</span><span class="en">Synonyms</span></b><p><span class="zh">近义词配对游戏。</span><span class="en">Match-the-synonym pairs.</span></p></div>
+      <div class="card"><b><span class="zh">竞技场 Arena</span><span class="en">Arena</span></b><p><span class="zh">限时打字对抗拼速度；成绩可上全球排行榜（需登录）。</span><span class="en">Timed typing duels — submit scores to the global leaderboard (login required).</span></p></div>
+    </div>
+    <figure class="shot"><img src="images/help/snake.jpg" alt="贪吃蛇小游戏 / Snake game" loading="lazy"><figcaption><span class="zh">贪吃蛇 · 吃字得分</span><span class="en">Snake · eat characters, score points</span></figcaption></figure>
+    <div class="note"><span class="zh"><b>铜钱说明：</b>普通用户练习赚取积分；白名单 VIP 账户显示 ♾️ 不设上限。积分仅存本机，可在设置中导出。</span><span class="en"><b>Coins:</b> regular users earn credits by practising; whitelisted VIP accounts show ♾️ with no cap. Coins stay on this device — export them in settings.</span></div>
+  </section>
+
+  <section class="block" id="account">
+    <div class="sec-head"><span class="sec-no">05</span><h2><span class="zh">账户与设置</span><span class="en">Account & Settings</span></h2></div>
+    <p class="sec-sub"><span class="zh">点右上角头像进入「账户与设置」。</span><span class="en">Open “Account &amp; settings” from the avatar at the top right.</span></p>
+    <div class="cards">
+      <div class="card"><b><span class="zh">登录 / 注册</span><span class="en">Sign in / up</span></b><p><span class="zh">账号密码与 Google 登录。登录后解锁排行榜提交等功能。</span><span class="en">Password or Google sign-in. Unlocks leaderboard submission and more.</span></p></div>
+      <div class="card"><b><span class="zh">编辑资料</span><span class="en">Profile</span></b><p><span class="zh">昵称、头像（上传或默认图）、密码修改。</span><span class="en">Nickname, avatar (upload or default), password.</span></p></div>
+      <div class="card"><b><span class="zh">兑换码 Redeem</span><span class="en">Redeem</span></b><p><span class="zh">输入兑换码激活权益（如 VIP ♾️ 铜钱）。</span><span class="en">Enter a redeem code to unlock perks (e.g. VIP ♾️ coins).</span></p></div>
+      <div class="card"><b><span class="zh">分享</span><span class="en">Share</span></b><p><span class="zh">一键复制本站链接或生成分享卡片。</span><span class="en">Copy the link or generate a share card.</span></p></div>
+      <div class="card"><b><span class="zh">打赏</span><span class="en">Tip</span></b><p><span class="zh">支持作者的捐赠入口。</span><span class="en">A way to support the maker.</span></p></div>
+      <div class="card"><b><span class="zh">导出进度</span><span class="en">Export</span></b><p><span class="zh">把学习数据导出为文件，换设备或清缓存前先备份。</span><span class="en">Export your learning data — back up before switching devices or clearing cache.</span></p></div>
+    </div>
+    <h3><span class="zh">常用路径</span><span class="en">Paths</span><span class="gloss">Paths</span></h3>
+    <ul>
+      <li><span class="zh"><code>/</code> 首页 · <code>/pro/</code> 习字台 · <code>/pro/play/</code> 小游戏 · <code>/learn/</code> 学习文章</span><span class="en"><code>/</code> home · <code>/pro/</code> desk · <code>/pro/play/</code> games · <code>/learn/</code> articles</span></li>
+      <li><span class="zh">发音走 <code>/api/tts</code>（Azure 语音，每日有全站生成上限）；榜单走 <code>/api/lb</code>。</span><span class="en">Voice runs through <code>/api/tts</code> (Azure speech, with a daily site-wide cap); the leaderboard uses <code>/api/lb</code>.</span></li>
+    </ul>
+  </section>
+
+  <section class="block faq" id="faq">
+    <div class="sec-head"><span class="sec-no">06</span><h2><span class="zh">常见问题</span><span class="en">FAQ</span></h2></div>
+    <details><summary><span class="zh">不需要装中文输入法吗？</span><span class="en">Do I need a Chinese IME?</span></summary><div class="ans"><span class="zh">不需要。习字台内置输入法：打拼音出候选汉字，或看着汉字卡片直接敲拼音对应的字。只要把系统输入法切到英文 / ABC 就行。</span><span class="en">No. The desk has its own pinyin input — type pinyin, pick from candidates. Just keep your system IME on English / ABC.</span></div></details>
+    <details><summary><span class="zh">发音是谁的声音？</span><span class="en">Whose voice is it?</span></summary><div class="ans"><span class="zh">使用 Azure 语音服务（默认中文女声）。每日有全站生成上限；相同文本走缓存不重复计费。</span><span class="en">Azure speech (a Chinese voice by default). There is a daily site-wide generation cap; repeated text is cached and not re-billed.</span></div></details>
+    <details><summary><span class="zh">换浏览器/设备进度会丢吗？</span><span class="en">Will I lose progress on a new device?</span></summary><div class="ans"><span class="zh">进度默认存在本机浏览器。登录账户后可同步；任何时候都建议在「账户与设置 → 导出进度」备份。</span><span class="en">Progress lives in this browser by default. Sign in to sync; and always keep an “Export progress” backup.</span></div></details>
+    <details><summary><span class="zh">排行榜为什么上不了？</span><span class="en">Why can't I reach the leaderboard?</span></summary><div class="ans"><span class="zh">需要先登录账户（头像菜单 → 登录），匿名状态下成绩不会提交到全球榜。</span><span class="en">Sign in first (avatar menu → Sign in). Anonymous scores are not submitted to the global board.</span></div></details>
+    <details><summary><span class="zh">兑换码在哪里输入？</span><span class="en">Where do I enter a redeem code?</span></summary><div class="ans"><span class="zh">账户与设置 → Redeem（兑换）。输入有效兑换码即可激活对应权益。</span><span class="en">Account &amp; settings → Redeem. Enter a valid code to unlock its perk.</span></div></details>
+    <details><summary><span class="zh">深色主题下页面闪白怎么办？</span><span class="en">White flash with dark themes?</span></summary><div class="ans"><span class="zh">主题在页面加载前由内联脚本读取 localStorage 设置，正常不会闪白；若遇到请强刷（Cmd+Shift+R）一次。</span><span class="en">The theme is applied by an inline script before first paint, so there should be no flash. If you see one, hard-refresh once (Cmd+Shift+R).</span></div></details>
+  </section>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="/pro/">进习字台开始练习</a>
+    <a class="btn btn-ghost" href="/">回到首页</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>中文生活 Zhong Wen · Help</span>
+  <span><a href="/">首页</a> · <a href="/pro/">习字台</a> · <a href="/learn/">学习文章</a></span>
+</div></footer>
+</div>
+
+<script>
+(function(){
+  /* 语言切换：与首页同一 localStorage 键、同一 zw-op-en 开关 */
+  var TITLES={zh:'使用帮助 · 中文生活 Zhong Wen',en:'Help · Zhong Wen'};
+  var DESCS={zh:'中文生活 Zhong Wen 使用指南：习字台打字练习、内置输入法、发音、四套主题、积分排行、小游戏与账户设置。',en:'Zhong Wen guide — typing desk, pinyin input, voice, four themes, games and account.'};
+  var btns=document.querySelectorAll('.zw-lang button');
+  function cur(){try{var v=localStorage.getItem('zw.lang');return v==='en'?'en':'zh'}catch(e){return document.documentElement.classList.contains('zw-op-en')?'en':'zh'}}
+  function paint(){var en=cur()==='en';document.documentElement.classList.toggle('zw-op-en',en);document.documentElement.lang=en?'en':'zh-CN';document.title=en?TITLES.en:TITLES.zh;var m=document.querySelector('meta[name="description"]');if(m)m.content=en?DESCS.en:DESCS.zh;[].forEach.call(btns,function(b){b.classList.toggle('on',(/EN/i.test(b.textContent))===en)})}
+  [].forEach.call(btns,function(btn){btn.onclick=function(){var L=/EN/i.test(btn.textContent)?'en':'zh';try{localStorage.setItem('zw.lang',L);localStorage.setItem('zw.oplang',L)}catch(e){}paint()}});
+  window.addEventListener('storage',function(e){if(e.key==='zw.lang')paint()});
+  paint();
+  /* 主题轮换：与首页同一组主题与存储键 */
+  var NAMES={xuan:'宣纸',palace:'宫墙',ink:'墨',indigo:'黛蓝'},ORDER=['xuan','palace','ink','indigo'];
+  var tbtn=document.getElementById('themeBtn'),tnm=document.getElementById('themeName');
+  function tcur(){return document.documentElement.dataset.theme||'xuan'}
+  function tpaint(){tnm.textContent=(cur()==='en'?{xuan:'Xuan',palace:'Palace',ink:'Ink',indigo:'Indigo'}:NAMES)[tcur()]||tcur()}
+  tpaint();
+  tbtn.onclick=function(){
+    var i=ORDER.indexOf(tcur()),n=ORDER[(i+1)%ORDER.length];
+    document.documentElement.dataset.theme=n;
+    try{localStorage.setItem('zw.home.theme',n);localStorage.setItem('zw.theme3',JSON.stringify(n));var o=JSON.parse(localStorage.getItem('zhongwen-palace-v1')||'{}');o.theme=n;localStorage.setItem('zhongwen-palace-v1',JSON.stringify(o))}catch(e){}
+    tpaint();
+  };
+})();
+</script>
+</body>
+</html>
