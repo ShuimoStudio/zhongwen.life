@@ -8,6 +8,12 @@ Zhong Wen is a free, open-source website for learning Chinese — pinyin, meanin
 pronunciation, stroke order, and a built-in input method that needs no Chinese
 keyboard. One character, one story. One a day, nice and slow.
 
+## Watch the trailer
+
+[![Learn Chinese with Zhong Wen — watch the trailer on YouTube](https://i.ytimg.com/vi/YbLFuHebu50/maxresdefault.jpg)](https://youtu.be/YbLFuHebu50)
+
+[Watch on YouTube](https://youtu.be/YbLFuHebu50)
+
 ## The story
 
 This summer, my youngest aunt and her husband came home to China from Florida.
