@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
 <script>(function(){var EMB=/[?&]embed=1/.test(location.search);
 if(EMB)document.documentElement.classList.add('zw-embed');
-/* 嵌入首页时保留续学位置；仅在没有断点时从「单字·第一字 天」开始 */
-if(EMB){try{var __p=JSON.parse(localStorage.getItem('zw.pos')||'{}');if(__p.single==null)__p.single=0;localStorage.setItem('zw.pos',JSON.stringify(__p))}catch(e){}}
+/* 嵌入首页时每次都从「单字·第一字 天」开始；点各卷都从第一项开始（不续学） */
+if(EMB){try{localStorage.setItem('zw.tier','"single"');localStorage.setItem('zw.pos',JSON.stringify({single:0,double:0,triple:0,quad:0}))}catch(e){}}
 /* 嵌入模式：向父页汇报内容高度，实现无内滚动条的整体嵌入 */
 if(EMB){var __lh=0;function __rh(){try{var m=document.querySelector('main');var h=m?m.scrollHeight:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);if(Math.abs(h-__lh)>4){__lh=h;top.postMessage({zwh:h},location.origin)}}catch(e){}}
  window.addEventListener('load',function(){setTimeout(__rh,400);setTimeout(__rh,1500)});
@@ -38,7 +38,12 @@ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1
 ear:'<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
 chat:'<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
 brush:'<path d="m11 10 3 3"/><path d="M6.5 21A3.5 3.5 0 1 0 3 17.5a2.6 2.6 0 0 1-3 2.5 5 5 0 0 0 6.5 1z"/><path d="M9.97 15.1 22 3l-1-1L8.9 14.03"/>',
-speak:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>'};
+speak:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+puzzle:'<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
+key:'<path d="m2 21 9.6-9.6"/><path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"/><circle cx="15.5" cy="7.5" r="5.5"/>',
+grad:'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+rocket:'<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>'};
 function sv(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>'}
 /* 分类 → 工具（完全拆解原「游玩」） */
 var GRP={
@@ -66,7 +71,7 @@ function buildNav(){var tn=document.querySelector('nav[aria-label="卷目 Levels
  var w=document.createElement('div');w.className='zw-lnav';
  var h='';
  ['games','tests','tools'].forEach(function(k){var g=GRP[k];
-  h+='<button type="button" class="zw-lbtn" data-grp="'+k+'" aria-expanded="false">'+sv('grid')+'<span class="v1 font-li">'+g.t+'</span><span class="v2">'+g.en+'</span></button>'+
+  h+='<button type="button" class="zw-lbtn" data-grp="'+k+'" aria-expanded="false">'+sv({games:'game',tests:'puzzle',tools:'wrench'}[k]||'grid')+'<span class="v1 font-li">'+g.t+'</span><span class="v2">'+g.en+'</span></button>'+
      '<div class="zw-lpan" data-pan="'+k+'"><h4 class="font-li">'+g.t+'<small>'+g.en+'</small></h4>'+g.items.map(function(t){return '<button type="button" class="zw-ltool" data-id="'+t[3]+'">'+sv(t[0])+'<b>'+t[1]+'</b><small>'+t[2]+'</small></button>'}).join('')+'</div>'});
  h+='<button type="button" class="zw-lbtn" id="zwChatBtn" aria-expanded="false">'+sv('chat')+'<span class="v1 font-li">聊天室</span><span class="v2">Chat</span></button>';
  w.innerHTML=h;
@@ -182,13 +187,13 @@ return f(u,o)}})();</script>
     <meta name="theme-color" content="#7a1f1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Marcellus&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Marcellus&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <title>中文生活 Zhongwen · Learn Chinese by Typing</title>
-  <script defer src="./assets/index-HUqWWe6Q.js"></script>
-  <link rel="stylesheet" href="./assets/index-D9Dqypxu.css">
+  <script defer src="./assets/index-8f9a1170.js"></script>
+  <link rel="stylesheet" href="./assets/index-e6112534.css">
   <link rel="stylesheet" href="../shared/zw-sheet.css?v=20">
 </head>
   <body>
@@ -211,6 +216,9 @@ return f(u,o)}})();</script>
 .zw-ltool svg{width:17px;height:17px;stroke-width:1.6;flex:none}
 .zw-ltool b{font-size:14px;font-weight:600;letter-spacing:.06em}
 .zw-ltool small{margin-left:auto;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.55;white-space:nowrap}
+/* EN 2026-12-03: 英文版菜单标签与中文版同等分量。中文 <b> 是 14px/600/不透明，英文 <small> 原 9.5px/55% 且 margin-left:auto 推到最右，看着单薄稀疏。英文模式下 <b> 已隐藏，<small> 是唯一标签，故只在 html.zw-op-en 下放大加粗并贴回图标旁；中文版完全不动。面板标题 h4 small 同理对齐中文 h4 的 16px。 */
+html.zw-op-en .zw-ltool small{margin-left:0;font-size:14px;font-weight:600;letter-spacing:.06em;opacity:1}
+html.zw-op-en .zw-lpan h4 small{font-size:16px;font-weight:600;opacity:1}
 /* 聊天室：左侧整高抽屉，折纸式展开 */
 .zw-cdraw{position:fixed;top:0;bottom:0;left:0;width:min(400px,94vw);z-index:160;display:flex;flex-direction:column;
  border-right:1px solid var(--line,#d8c9a8);background:var(--paper,#f6efe1);color:var(--ink,#2a1d14);
@@ -244,7 +252,7 @@ return f(u,o)}})();</script>
 .zw-cavrow{display:flex;gap:6px;padding:8px 14px;border-top:1px dashed rgba(140,110,60,.3)}
 .zw-cavrow button{width:30px;height:30px;border-radius:7px;border:1px solid transparent;background:none;font-size:15px;cursor:pointer}
 .zw-cavrow button.on{border-color:var(--gold,#a07a3a);background:rgba(201,164,92,.15)}
-@media (max-width:1279px){.zw-lnav{flex-direction:row;flex-wrap:wrap;margin-top:0}.zw-lbtn{width:auto;flex-direction:row;padding:9px 14px;border-radius:5px;border-right:1px solid}.zw-lbtn .v1,.zw-lbtn .v2{writing-mode:horizontal-tb}.zw-lbtn .v1{font-size:15px}.zw-lbtn .v2{font-size:9px}.zw-lpan{position:fixed;left:12px;top:auto;bottom:12px;width:min(300px,92vw)}}
+@media (max-width:1279px){.zw-lnav{flex-direction:row;flex-wrap:wrap;margin-top:0}.zw-lbtn{width:auto;flex-direction:row;padding:9px 14px;border-radius:5px;border-right:1px solid}.zw-lbtn .v1,.zw-lbtn .v2{writing-mode:horizontal-tb}.zw-lbtn .v1{font-size:15px}.zw-lbtn .v2{font-size:9px}.zw-lpan{position:fixed;left:12px;top:auto;bottom:12px;width:min(300px,92vw)}}/* ZW-FIX2 手机一排：四个页签平均分宽，聊天室不再掉到第二行 */@media (max-width:520px){.zw-lnav{flex-wrap:nowrap;gap:6px;width:100%}.zw-lbtn{flex:1 1 0;min-width:0;padding:8px 2px;gap:5px;border-radius:5px}.zw-lbtn svg{width:15px;height:15px;flex:none}.zw-lbtn .v1{font-size:13.5px;letter-spacing:.1em;white-space:nowrap}.zw-lbtn .v2{font-size:8px;letter-spacing:.08em}}
 </style>
 
 <!-- ZW-TASKBAR-EXTRA: Chat Room / 打赏 / 排行 / 积分 / 首次母语选择 / 音乐播放器（测试期注入，上线前可整段删除） -->
@@ -372,7 +380,7 @@ function extra(){
     var btn=e.target.closest('.zw-xbtn'),inside=e.target.closest('.zw-drop');
     var id=btn&&btn.dataset.drop,d=id&&document.getElementById(id),wasOpen=d&&!d.classList.contains('hidden');
     document.querySelectorAll('.zw-drop').forEach(function(x){if(!inside||x!==inside)x.classList.add('hidden')});
-    if(d){if(wasOpen)d.classList.add('hidden');else{d.classList.remove('hidden');if(id==='zwDrRk')rankRender(document.getElementById('zwRankList'));else creditsRender(document.getElementById('zwCrBody'));}}
+    if(d){if(wasOpen)d.classList.add('hidden');else{d.classList.remove('hidden');if(window.innerWidth<=520){d.style.cssText='position:fixed;left:8px;right:auto;width:min(310px,calc(100vw - 16px));top:'+(btn.getBoundingClientRect().bottom+8)+'px'}else d.style.cssText='';if(id==='zwDrRk')rankRender(document.getElementById('zwRankList'));else creditsRender(document.getElementById('zwCrBody'));}}
     var cb=e.target.closest('.zw-xbtn[data-cmd]');if(cb){if(cb.dataset.cmd==='tip-modal'){if(window.openTip)window.openTip()}else if(window.playOpen)window.playOpen(cb.dataset.cmd)}
   });
   return true}
@@ -398,6 +406,7 @@ function zwPaintExtraChrome(){
     var rkl=rk.querySelector('.zw-xl');if(rkl)rkl.textContent=en?'Ranks':'排行'}
   var rh=document.querySelector('#zwDrRk h5 span');
   if(rh)rh.textContent=en?'Chinese typing leaderboard':'中文打字速度全球排名';
+  var lt=document.getElementById('zwLbTest');if(lt)lt.textContent=en?'Challenge':'测试';
   var ch=document.querySelector('#zwDrCr h5 span');
   if(ch)ch.textContent=en?'Credits & personal bests':'积分与个人最佳';
   var tl=document.querySelector('.zw-tip-lb');
@@ -426,7 +435,7 @@ function zwApplyLang(L){if(!L)return;try{localStorage.setItem('zw.lang',L)}catch
  try{var rk2=document.getElementById('zwRankList');if(rk2&&rk2.offsetParent!==null)rankRender(rk2)}catch(e){}
  try{var cr2=document.getElementById('zwCrBody');if(cr2&&cr2.offsetParent!==null)creditsRender(cr2)}catch(e){}
  try{if(window.__zwRerenderModals)window.__zwRerenderModals()}catch(e){}
- try{if(document.getElementById('zwTipM')&&window.openTip){var tv=document.getElementById('zwTipMsg');window.openTip(tv?tv.value:'')}}catch(e){}}
+ try{if(document.getElementById('zwTipM')&&window.openTip){window.openTip('')}}catch(e){}}
 var zlT=null;function zwSweep(){if((zwLang()||zlT)!=='en')return;
  var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(tw.nextNode()){var n=tw.currentNode,t=(n.nodeValue||'').trim();if(ZW_LABELS.indexOf(t)>=0&&n.parentElement&&!n.parentElement.classList.contains('zw-zhhide')&&!n.parentElement.closest('nav[aria-label="卷目 Levels"]'))n.parentElement.classList.add('zw-zhhide')}
  var cat=document.querySelector('aside[aria-label="目录 Catalogue"]');
@@ -442,7 +451,29 @@ setTimeout(zwWatchLang,600);setInterval(zwSweep,2500);
 .zw-op-en .zw-tzh{display:none}
 /* EN 只留英文分类名，中文只留中文分类名（与章节名 .nm/.en 同一规则） */
 html.zw-op-en .zw-lbtn .v1{display:none!important}
-html:not(.zw-op-en) .zw-lbtn .v2{display:none!important}
+html:not(.zw-op-en) .zw-lbtn .v2{display:none!important} html.zw-op-en nav[aria-label="卷目 Levels"] button span:first-child{display:none!important}
+/* LEVELS-TAB DUP FIX 2026-12-03: one label per tab per mode.
+   Root cause: the Dec 2 rule above (span:first-child) is dead — the Dec 2
+   Lucide icon script prepends an <svg> as the button's first child, so no
+   span is :first-child; and no rule ever hid the small label in ZH mode.
+   The EN dict (line ~2269) also translates the big label (单字->Characters,
+   三字->Triple), which is why EN shows English TWICE. Selectors use
+   data-source-loc (immune to child order / icon injection / re-renders).
+   EN: hide big label 534, keep small caps 536. ZH: hide small 536+538. */
+html.zw-op-en nav[aria-label="卷目 Levels"] button span[data-source-loc="src/App.tsx:534:16"]{display:none!important}
+html:not(.zw-op-en) nav[aria-label="卷目 Levels"] button span[data-source-loc="src/App.tsx:536:18"],html:not(.zw-op-en) nav[aria-label="卷目 Levels"] button span[data-source-loc="src/App.tsx:538:18"]{display:none!important}
+/* DUP-REMOVE 2026-12-02: hide redundant small tags in desk cards/panels */
+/* 2a. EN mode: hide all Xf small tags (Word family / Origin / Verse) */
+html.zw-op-en dl.mt-6.space-y-5 dt > span:last-child{display:none!important}
+/* 2b. ZH mode: hide Origin + Verse small tags only (keep 組詞/詞語) */
+html:not(.zw-op-en) dl.mt-6.space-y-5 > div:has(> dd > p) dt > span:last-child{display:none!important}
+html:not(.zw-op-en) dl.mt-6.space-y-5 > div:has(> dd > blockquote) dt > span:last-child{display:none!important}
+/* 3. Stroke order "Step by step" small tag — both modes */
+[data-source-loc="src/components/StrokePanel.tsx:82:18"]{display:none!important}
+/* 4. Pronunciation Initial/Final small tags — both modes */
+[data-source-loc="src/components/PhoneticsPanel.tsx:102:14"]{display:none!important}
+/* 5. Read-aloud button "Listen" small tag — both modes */
+[data-source-loc="src/components/PhoneticsPanel.tsx:129:10"]{display:none!important}
 .zw-op-en .zw-zhhide{font-size:0!important;letter-spacing:0!important}
 .zw-op-en .zw-zhhide *{font-size:11px!important;letter-spacing:normal!important}
 .zw-op-en .zw-enzh{display:none!important}
@@ -571,11 +602,11 @@ function showCard(i){var d=CARDS[i],en=document.documentElement.classList.contai
 function doneCard(){var old=document.querySelector('.zw-done');if(old)old.remove();
  var en=document.documentElement.classList.contains('zw-op-en');
  var d=document.createElement('div');d.className='zw-done';
- d.innerHTML='<b>'+(en?'Scroll complete':'本卷已毕')+'</b><button type="button" data-a="re">'+(en?'Practice again':'再练一遍')+'</button><button type="button" class="ghost" data-a="cat">'+(en?'Catalogue':'目录')+'</button>';
+ d.innerHTML='<b>'+(en?'Scroll complete':'本卷已毕')+'</b><button type="button" data-a="re">'+(en?'Practice again':'再练一遍')+'</button><button type="button" class="ghost" data-a="bank">'+(en?'Bank':'钱庄')+'</button>';
  document.body.appendChild(d);
  d.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;
   if(b.dataset.a==='re'){window.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}
-  else{var c=document.querySelector('button[aria-label="目录 Catalogue"],button[aria-label="合上目录 Close"]');if(c)c.click()}
+  else if(b.dataset.a==='bank'){if(typeof window.openBank==='function')window.openBank();else{var c=document.querySelector('button[aria-label="目录 Catalogue"],button[aria-label="合上目录 Close"]');if(c)c.click()}}
   d.remove()});
  setTimeout(function(){if(d.parentElement)d.remove()},14000)}
 var seen=null,tT=null;
@@ -703,11 +734,11 @@ function idxBtn(){return document.querySelector('button[aria-label="打开目录
 function appBtn(label){var bs=document.querySelectorAll('button[aria-label]');for(var i=0;i<bs.length;i++){var l=bs[i].getAttribute('aria-label')||'';if(l===label||l.indexOf(label)===0)return bs[i]}return null}
 function ensureBar(){var ib=idxBtn();if(!ib)return false;
  if(!bar2){bar2=document.createElement('span');bar2.className='zw-bar2';
-  bar2.innerHTML='<button type="button" data-a="prev" data-zh="上一题" data-en="Prev">上一题</button><button type="button" data-a="next" data-zh="下一题" data-en="Next">下一题</button><button type="button" data-a="bank" data-zh="题库" data-en="Bank">题库</button>';
+  bar2.innerHTML='<button type="button" data-a="prev" data-zh="上一题" data-en="Prev">上一题</button><button type="button" data-a="next" data-zh="下一题" data-en="Next">下一题</button><button type="button" data-a="bank" data-zh="钱庄" data-en="Bank">钱庄</button>';
   bar2.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var a=b.dataset.a;
    if(a==='prev'){var p=appBtn('上一则 Previous');if(p){p.click();return}window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}))}
    else if(a==='next'){var n=appBtn('下一则 Next');if(n){n.click();return}window.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}
-   else if(a==='bank'){var ib2=idxBtn();if(ib2)ib2.click()}})}
+   else if(a==='bank'){if(typeof window.openBank==='function'){window.openBank()}else{var ib2=idxBtn();if(ib2)ib2.click()}}})}
  var wantPrev=bar3||ib;
  if(bar2.parentNode!==ib.parentNode||bar2.previousSibling!==wantPrev){ib.parentNode.insertBefore(bar2,wantPrev.nextSibling)}
  /* 隐藏工具栏原有按钮（Tones/Mute/Delete/Restart/Index），仅保留 Prev/Next/Bank */
@@ -771,14 +802,21 @@ function chaptersOf(t){var key=TIERS[t],out=[],seen={};
 function tierNavClick(t){var nav=document.querySelector('nav[aria-label="卷目 Levels"]');
  var bs=nav?nav.querySelectorAll('button'):[];if(bs[t])bs[t].click()}
 function jumpTo(t,no){var tries=0;
+ /* 目录抽屉平时是卸载的（React 条件挂载）：先打开抽屉，等章节 section 挂载后再跳，否则查不到 section 会静默失败 */
+ function openDrawer(cb){var n=0;
+  if(document.querySelector('aside[aria-label="目录 Catalogue"] .scroll-ink>section')){cb();return}
+  var ib=idxBtn();if(!ib){cb();return}
+  ib.click();
+  (function wait(){if(document.querySelector('aside[aria-label="目录 Catalogue"] .scroll-ink>section')){cb();return}
+   if(++n>20){cb();return}setTimeout(wait,100)})()}
  function go(){var secs=document.querySelectorAll('aside .scroll-ink>section');
   var sec=secs[no-1];
-  if(!sec||++tries>16)return;
+  if(!sec){if(++tries>16)return;setTimeout(go,250);return}
   var b=sec.querySelector('.grid button');if(b){b.click();
    /* 跳题成功后合上目录抽屉，避免与卷目切换特效叠加造成卡顿观感 */
    setTimeout(function(){var cl=document.querySelector('aside[aria-label="目录 Catalogue"] button[aria-label="合上目录 Close"]');if(cl)cl.click()},120);return}
-  setTimeout(go,250)}
- if(t===curTier())go();else{tierNavClick(t);setTimeout(go,600)}}
+  if(++tries>16)return;setTimeout(go,250)}
+ if(t===curTier())openDrawer(go);else{tierNavClick(t);setTimeout(function(){openDrawer(go)},600)}}
 function renderBank(box){var en=document.documentElement.classList.contains('zw-op-en');
  if(bankTier<0)bankTier=curTier();
  var old=box.querySelector('.zw-bank');if(old)old.remove();
@@ -805,6 +843,8 @@ function watchSheet(){var sh=sheet();
  else bankTier=-1}
 catObs=new MutationObserver(watchSheet);catObs.observe(document.body,{subtree:true,childList:true});
 setInterval(watchSheet,450);watchSheet();
+/* Bank 弹窗复用目录列表：把 renderBank 挂到 window 上供 openBank 调用 */
+window.zwRenderCat=renderBank;
 })();
 </script>
 <script>(function(){
@@ -1210,18 +1250,32 @@ html[data-theme="indigo"] #zwUserBtn img{
 .zw-col h5 svg{width:15px;height:15px;flex:none;stroke-width:1.8}
 .zw-out svg{width:14px;height:14px;vertical-align:-2px}
 @media (prefers-reduced-motion:reduce){.zw-coinpop,.zw-gongcard{animation-duration:.01s}}
+/* Bank 弹窗：手机 / Pad 适配（只动 #zwBankM，桌面不动） */
+@media (max-width:768px){
+ #zwBankM>.zw-ucard{width:calc(100vw - 32px)!important;max-width:calc(100vw - 32px)!important;max-height:calc(100dvh - 32px)!important;box-sizing:border-box}
+ #zwBankM .zw-settings-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 0}
+ #zwBankM .zw-settings-bar h2{margin:0;font-size:18px}
+ #zwBankM .zw-setx .x{min-width:44px;min-height:44px;display:grid;place-items:center}
+ #zwBankM .zw-btabs button{min-height:44px;padding:10px 2px;font-size:12px}
+ #zwBankM .zw-blist .zw-bchap{min-height:44px;padding-top:12px;padding-bottom:12px}
+ #zwBankM .zw-bchap .nm{min-width:0}
+ #zwBankM .zw-bank{padding:4px 8px 12px}
+}
+@media (min-width:769px) and (max-width:1024px){
+ #zwBankM>.zw-ucard{width:min(80vw,640px)!important;max-width:640px!important;box-sizing:border-box}
+ #zwBankM .zw-btabs button{min-height:44px}
+ #zwBankM .zw-blist .zw-bchap{min-height:44px}
+}
 </style>
 <script>(function(){
 "use strict";
 var LS=function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 var SV=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-var curLang=function(){try{return localStorage.getItem('zw.lang')==='en'?'en':'zh'}catch(e){return 'zh'}};
+var curLang=function(){try{return localStorage.getItem('zw.lang')==='zh'?'zh':'en'}catch(e){return 'en'}};
 function syncOpLang(){var L=curLang();document.documentElement.classList.toggle('zw-op-en',L==='en');return L}
 var en=function(){try{var v=localStorage.getItem('zw.lang');if(v==='en')return true;if(v==='zh')return false}catch(e){}return document.documentElement.classList.contains('zw-op-en')};
 var T=function(k,z,e2){return en()?(e2||z):k};
-function sha256(ascii){function rightRotate(value,amount){return(value>>>amount)|(value<<(32-amount))}var mathPow=Math.pow;var result='';var words=[],asciiBitLength=ascii.length*8;var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];var primeCounter=k.length,isComposite={};for(var candidate=2;primeCounter<64;candidate++){if(!isComposite[candidate]){for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;hash[primeCounter]=(mathPow(candidate,0.5)*4294967296)|0;k[primeCounter++]=(mathPow(candidate,1/3)*4294967296)|0;}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(var i=0;i<ascii.length;i++){var j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8;}words[words.length]=(asciiBitLength/4294967296)|0;words[words.length]=asciiBitLength;for(var j=0;j<words.length;){var w=words.slice(j,j+=16),oldHash=hash;hash=hash.slice(0,8);for(var i=0;i<64;i++){var w15=w[i-15],w2=w[i-2];var a=hash[0],e=hash[4];var temp1=hash[7]+(rightRotate(e,6)^rightRotate(e,11)^rightRotate(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rightRotate(w15,7)^rightRotate(w15,18)^(w15>>>3))+w[i-7]+(rightRotate(w2,17)^rightRotate(w2,19)^(w2>>>10)))|0);var temp2=(rightRotate(a,2)^rightRotate(a,13)^rightRotate(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(temp1+temp2)|0].concat(hash);hash[4]=(hash[4]+temp1)|0;}for(var i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;}for(var i=0;i<8;i++){for(var j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16);}}return result;}
-function hashPw(s){return 's256:'+sha256(unescape(encodeURIComponent(String(s))))}
-function hashPwDjb2(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+function hashPw(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
 /* ---------- 钱包 ---------- */
 var W=LS('zw.wallet',{bal:0,log:[],tier:{},all:false,shared:[],vouchers:[]});
 function saveW(){SV('zw.wallet',W)}
@@ -1233,17 +1287,17 @@ window.zwCoin=function(amt,src,note){amt=Math.round(amt||0);if(!amt)return 0;
 /* ZW_VIP：VIP 白名单（大客户体验 ♾️ 铜钱），输入邮箱或名单内任意串即激活，永久有效（本机）。
  * 加人/删人只改这一个数组，部署即生效。 */
 var ZW_VIP=['zhouleo1979@gmail.com'];
+function zwRedeemSig(amt){return hashPw('zwrdm.'+amt+'.cyrabits-2026').replace(/^h/,'').slice(0,4).toUpperCase()}
 window.zwRedeem=function(raw){var code=String(raw||'').trim();if(!code)return 'empty';
  var key=code.toLowerCase().replace(/\s+/g,'');
  if(ZW_VIP.indexOf(key)>=0){try{localStorage.setItem('zw.vip','1')}catch(e){}return 'vip'}
- var c=code.toUpperCase().replace(/\s+/g,'');
- if(!/^ZW-\d{1,6}-[0-9A-F]{8}$/.test(c))return 'bad';
+ var c=code.toUpperCase().replace(/\s+/g,''),m=/^ZW-(\d{1,6})-([0-9A-Z]{4})$/.exec(c);
+ if(!m)return 'bad';
+ var amt=+m[1];if(amt<1||amt>1000000)return 'bad';
+ if(m[2]!==zwRedeemSig(amt))return 'bad';
  W.vouchers=W.vouchers||[];
  if(W.vouchers.indexOf(c)>=0)return 'used';
- return fetch('/api/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c}),credentials:'same-origin'})
-  .then(function(r){return r.json().catch(function(){return{}})})
-  .then(function(j){if(j&&j.ok){W.vouchers.push(c);saveW();window.zwCoin(j.amt||0,'voucher',c);return 'ok'}return j&&j.err==='used'?'used':'err'})
-  .catch(function(){return'err'})};
+ W.vouchers.push(c);saveW();window.zwCoin(amt,'voucher',c);return 'ok'};
 var ZW_PP='7107971@qq.com';
 window.zwDonate=function(usd){window.open('https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent(ZW_PP)+'&item_name='+encodeURIComponent('Support zhongwen.life')+'&currency_code=USD'+(usd?'&amount='+usd:''),'_blank','noopener')};
 function coinPop(amt){var d=document.createElement('div');d.className='zw-coinpop';
@@ -1341,7 +1395,7 @@ function setLang(L){try{localStorage.setItem('zw.lang',L);localStorage.setItem('
  try{dispatchEvent(new CustomEvent('zw-lang',{detail:L}))}catch(e){}
  try{if(window.__zwRerenderModals)window.__zwRerenderModals()}catch(e){}}
 function openAuth(){authStep='id';authId='';renderAuth();if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#login')}
-function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el)prev[id]=el.value});var lg=curLang();
+function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAPw2','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el)prev[id]=el.value});var lg=curLang();
  var m=mkModal('zwAuthM',
  '<div class="zw-uform"><button type="button" class="x" data-x="1" aria-label="'+T('关闭','Close','Close')+'" style="position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;opacity:.6">'+ix('x')+'</button>'+
  (authStep==='id'?'<h3>'+T('中文生活','Zhong Wen','Zhong Wen')+'</h3>':
@@ -1361,20 +1415,25 @@ function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAName'].forEa
  }else if(authStep==='pw'){
   body.innerHTML='<label class="zw-ufield"><span>'+T('密码','Password','Password')+'</span><input id="zwAPw" type="password" maxlength="60" autocomplete="current-password"></label>'+
   '<button class="zw-ubtn2" id="zwASubmit">'+T('登录','Log in','Log in')+'</button>'+
-  '<div class="zw-uswitch"><a data-back="1">'+T('换一个邮箱或用户名','Use a different email or username','Use a different email or username')+'</a></div>';
+  '<div class="zw-uswitch"><a data-back="1">'+T('换一个邮箱或用户名','Use a different email or username','Use a different email or username')+'</a></div>'+
+  '<div class="zw-uswitch"><a data-forgot="1">'+T('忘记密码？','Forgot password?','Forgot password?')+'</a></div>'+
+  '<p class="zw-note" id="zwForgotNote" hidden>'+T('密码重置需要邮件验证，后端正在建设中；如需帮助请写信给 zhouleo1979@gmail.com。','Password reset needs email verification, which is still being built; for help, write to zhouleo1979@gmail.com.','Password reset needs email verification, which is still being built; for help, write to zhouleo1979@gmail.com.')+'</p>';
   body.querySelector('#zwASubmit').onclick=authPwSubmit;
   body.querySelector('[data-back]').onclick=function(){authStep='id';renderAuth()};
+  body.querySelector('[data-forgot]').onclick=function(){var n=document.getElementById('zwForgotNote');if(n)n.hidden=false};
  }else{
-  var sug=authId.indexOf('@')<0?authId:authId.split('@')[0];
-  body.innerHTML='<label class="zw-ufield"><span>'+T('昵称','Nickname','Nickname')+'</span><input id="zwAName" maxlength="20" value="'+escH(sug)+'" placeholder="'+T('给自己起个名字','Pick a name','Pick a name')+'"></label>'+
+  body.innerHTML='<label class="zw-ufield"><span>'+T('昵称','Nickname','Nickname')+'</span><input id="zwAName" maxlength="20" placeholder="'+T('给自己起个名字','Pick a name','Pick a name')+'"></label>'+
+  '<p class="zw-note">'+T('昵称会公开显示，请自己起一个。','Your nickname is shown publicly. Pick your own.','Your nickname is shown publicly. Pick your own.')+'</p>'+
   '<label class="zw-ufield"><span>'+T('密码','Password','Password')+'</span><input id="zwAPw" type="password" maxlength="60" autocomplete="new-password"></label>'+
+  '<label class="zw-ufield"><span>'+T('确认密码','Confirm password','Confirm password')+'</span><input id="zwAPw2" type="password" maxlength="60" autocomplete="new-password"></label>'+
+  '<p class="zw-note">'+T('密码至少 8 位。','Password needs at least 8 characters.','Password needs at least 8 characters.')+'</p>'+
   '<button class="zw-ubtn2" id="zwASubmit">'+T('创建账号','Create account','Create account')+'</button>'+
   '<div class="zw-uswitch"><a data-back="1">'+T('返回','Back','Back')+'</a></div>';
   body.querySelector('#zwASubmit').onclick=authRegSubmit;
   body.querySelector('[data-back]').onclick=function(){authStep='id';renderAuth()};
  }
  m.querySelectorAll('.zw-lang button').forEach(function(btn){btn.onclick=function(){setLang(/EN/i.test(btn.textContent)?'en':'zh')}});
- ['zwAId','zwAPw','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el&&prev[id]!=null)el.value=prev[id]});
+ ['zwAId','zwAPw','zwAPw2','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el&&prev[id]!=null)el.value=prev[id]});
  m.classList.remove('hidden')}
 function LS2(k,v){SV(k,v)}
 function authIdNext(){authId=((document.getElementById('zwAId')||{}).value||'').trim();
@@ -1385,11 +1444,12 @@ function authIdNext(){authId=((document.getElementById('zwAId')||{}).value||'').
  renderAuth()}
 function authPwSubmit(){var pw=(document.getElementById('zwAPw')||{}).value||'',u=getU();
  if(!u||!u.pw||!pwMatches(pw,u.pw)){alert(T('密码不正确','Incorrect password','Incorrect password'));return}
- if(String(u.pw).slice(0,5)!=='s256:'){u.pw=hashPw(pw);setU(u)}
  afterLogin(T('欢迎回来， ','Welcome back, ','Welcome back, ')+u.nick)}
 function authRegSubmit(){var nick=((document.getElementById('zwAName')||{}).value||'').trim(),pw=(document.getElementById('zwAPw')||{}).value||'';
  if(!nick){alert(T('请填写昵称','Please enter your nickname','Please enter your nickname'));return}
  if(pw.length<8){alert(T('密码至少 8 位','Password needs at least 8 characters','Password needs at least 8 characters'));return}
+ var pw2=(document.getElementById('zwAPw2')||{}).value||'';
+ if(pw!==pw2){alert(T('两次输入的密码不一致','The two passwords do not match','The two passwords do not match'));return}
  var email=authId.indexOf('@')>=0?authId:'',user=nick.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||'learner';
  if(!email&&authId)user=authId.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||user;
  var u={nick:nick.slice(0,20),user:user,email:email,avatar:'学',pw:hashPw(pw),since:Date.now(),via:'password'};
@@ -1435,7 +1495,7 @@ function sheetCoinTxt(){try{if(typeof coinTxt==='function')return coinTxt();if(t
 function formatJoinDate(ts){var d=new Date(ts||Date.now());if(isNaN(d.getTime()))return '—';var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return en()?(mon[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()):(d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日')}
 function sheetStatus(el,msg,kind){if(!el)return;el.textContent=msg||'';el.classList.toggle('is-error',kind==='error');el.classList.toggle('is-success',kind==='success')}
 function sheetSeal(ch){return en()?'':'<span class="sg">'+ch+'</span>'}
-function pwMatches(input,stored){if(!stored)return false;if(stored===input)return true;if(String(stored).slice(0,5)==='s256:')return stored===hashPw(input);var h=hashPwDjb2(input);return stored===h||stored===h.slice(1)}
+function pwMatches(input,stored){if(!stored)return false;if(stored===input)return true;var h=hashPw(input);return stored===h||stored===h.slice(1)}
 function exportProgressFile(){try{var o={},ks=['zw-progress-local','zw.pos','zw.bests','zw.tier','zhongwen-palace-v1','zw.wallet','zw.credits','zw.joy','zw.lang','zw.chatName'];ks.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null){try{o[k]=JSON.parse(v)}catch(_){o[k]=v}}}catch(_){}});var txt=JSON.stringify(o,null,1);var blob=new Blob([txt],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zhongwen-progress.json';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(_){}a.remove()},400)}catch(_){}}
 window.zwRankByIndex=function(i){var LV=[
  {zh:'初窥门径',en:'Newcomer',need:0},
@@ -1456,13 +1516,15 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
  var speed=(function(){try{var b2=JSON.parse(localStorage.getItem('zw.bests')||'{}');return b2.cpm?Math.round(b2.cpm):0}catch(e){return 0}})();
  var speedTxt=speed?speed+(en()?' CPM':' 字/分'):'—';
  var themeNow=document.documentElement.dataset.theme||'xuan';
- var themeOpts=[['xuan',T('素宣','Xuan paper','Xuan paper'),'#f6f1e4','#b3362b'],['palace',T('宫墙','Palace','Palace'),'#8a231d','#e8bd52'],['ink',T('乌金','Gold ink','Gold ink'),'#1a1714','#c9a45c'],['indigo',T('霁蓝','Indigo','Indigo'),'#17224a','#d6b46c']];
+ var themeOpts=[['xuan',T('素宣','Xuan paper','Xuan paper'),'#f6f1e4','#b3362b'],['palace',T('宫墙','Palace','Palace'),'#8a231d','#e8bd52'],['ink',T('乌金','Gold ink','Gold ink'),'#1a1714','#c9a45c'],['indigo',T('霁蓝','Indigo','Indigo'),'#2b5ea7','#8fb3e8']];
  var themeHtml=themeOpts.map(function(t){var on=t[0]===themeNow;return '<button type="button" class="zw-theme-choice'+(on?' on':'')+'" data-theme-choice="'+t[0]+'" role="radio" aria-checked="'+(on?'true':'false')+'"><span class="zw-theme-swatch" style="--sw1:'+t[2]+';--sw2:'+t[3]+'"></span><span>'+t[1]+'</span></button>'}).join('');
  var av=(u&&u.photo)?'<img src="'+escH(u.photo)+'" style="width:100%;height:100%;object-fit:cover">':avatarOf(u);
  var hasPw=!!u.pw;
  var securityBody='<form id="zwSProfForm" class="zw-form" novalidate>'+
   (hasPw?'<label class="zw-lbl" for="zwSPw0">'+T('当前密码','Current password','Current password')+'</label><input id="zwSPw0" type="password" class="zw-inp" autocomplete="current-password" aria-describedby="zwSPw0Error"><p class="zw-field-error" id="zwSPw0Error" hidden></p>':'')+
   '<label class="zw-lbl" for="zwSPw1">'+T('新密码','New password','New password')+'</label><input id="zwSPw1" type="password" class="zw-inp" autocomplete="new-password" aria-describedby="zwSPw1Error"><p class="zw-field-error" id="zwSPw1Error" hidden></p>'+
+  '<label class="zw-lbl" for="zwSPw2">'+T('确认新密码','Confirm new password','Confirm new password')+'</label><input id="zwSPw2" type="password" class="zw-inp" autocomplete="new-password" aria-describedby="zwSPw2Error"><p class="zw-field-error" id="zwSPw2Error" hidden></p>'+
+  '<p class="zw-note">'+T('新密码至少 8 位。','New password needs at least 8 characters.','New password needs at least 8 characters.')+'</p>'+
   '<button type="submit" class="zw-ubtn2" id="zwSProf">'+T(hasPw?'保存更改':'设置密码',hasPw?'Save changes':'Set password',hasPw?'Save changes':'Set password')+'</button>'+
   '<div id="zwSStatus" class="zw-form-status" role="status" aria-live="polite"></div></form>';
  var m=mkModal('zwSetM',
@@ -1480,7 +1542,7 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
   '<div class="zw-editav-actions"><button type="button" class="zw-ubtn2 ghost" id="zwEditAvCancel">'+T('取消','Cancel','Cancel')+'</button><button type="submit" class="zw-ubtn2" id="zwEditAvDone">'+T('保存更改','Save changes','Save changes')+'</button></div>'+
   '<div id="zwAvatarStatus" class="zw-form-status" role="status" aria-live="polite"></div></form></div>'+
   '<div class="zw-jr zw-desk">'+
-  '<section class="zw-settings-section" aria-labelledby="zwProgressTitle"><div class="zw-section-head"><h4 id="zwProgressTitle">'+T('学习进度','Your progress','Your progress')+'</h4><span class="zw-section-note">'+T('保存在此设备','Saved on this device','Saved on this device')+'</span></div>'+
+  '<section class="zw-settings-section" aria-labelledby="zwProgressTitle"><div class="zw-section-head"><h4 id="zwProgressTitle">'+T('学习进度','Your progress','Your progress')+'</h4><span class="zw-section-note">'+T('仅保存在此浏览器','Saved in this browser only','Saved in this browser only')+'</span></div>'+
   '<div class="zw-desk-stats">'+
   '<div class="zw-dstat"><span class="k">'+T('称号','Title','Title')+'</span><span class="v">'+rankTxt+'</span></div>'+
   '<div class="zw-dstat"><span class="k">'+T('完成卷目','Levels','Levels')+'</span><span class="v">'+tiers+'/4</span></div>'+
@@ -1516,13 +1578,14 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
  m.querySelectorAll('.zw-pack button').forEach(function(b){b.onclick=function(){window.zwDonate(+b.dataset.p)}});
  var tipForm=m.querySelector('#zwSTipForm'),tipStatus=m.querySelector('#zwTipStatus');if(tipForm)tipForm.onsubmit=function(e){e.preventDefault();var input=m.querySelector('#zwSTipAmount'),v=input?Number(input.value):0;if(!isFinite(v)||v<=0){sheetStatus(tipStatus,T('请输入有效的美元金额','Enter a valid amount in USD','Enter a valid amount in USD'),'error');if(input)input.focus();return}sheetStatus(tipStatus,T('正在打开安全收银…','Opening secure checkout…','Opening secure checkout…'),'success');window.zwDonate(v)};
  var redeemForm=m.querySelector('#zwSRedeemForm'),rd=m.querySelector('#zwSRedeemBtn'),redeemStatus=m.querySelector('#zwRedeemStatus');if(redeemForm&&rd)redeemForm.onsubmit=function(e){e.preventDefault();var input=m.querySelector('#zwSRedeem'),v=input?(input.value||'').trim():'';if(!v){sheetStatus(redeemStatus,T('请输入兑换码或 VIP 邮箱','Enter a code or VIP email','Enter a code or VIP email'),'error');if(input)input.focus();return}rd.disabled=true;var old=rd.textContent;rd.textContent=T('兑换中…','Redeeming…','Redeeming…');sheetStatus(redeemStatus,'');
-  Promise.resolve().then(function(){return window.zwRedeem(v)}).then(function(r){if(r==='vip'){sheetStatus(redeemStatus,T('VIP 已激活 · 铜钱 ♾️','VIP activated · coins ♾️','VIP activated · coins ♾️'),'success')}else if(r==='ok'){if(input)input.value='';sheetStatus(redeemStatus,T('兑换成功','Code redeemed','Code redeemed'),'success')}else{sheetStatus(redeemStatus,r==='used'?T('该码已兑换','Code already used','Code already used'):r==='empty'?T('请输入兑换码','Enter a code','Enter a code'):r==='err'?T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'):T('兑换码无效','Invalid code','Invalid code'),'error')}var cc=m.querySelectorAll('.zw-coinnum');cc.forEach(function(x){x.textContent=sheetCoinTxt()});paintCoinLog(m)}).catch(function(err){sheetStatus(redeemStatus,T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'),'error')}).then(function(){rd.disabled=false;rd.textContent=old})};
+  Promise.resolve().then(function(){return window.zwRedeem(v)}).then(function(r){if(r==='vip'){sheetStatus(redeemStatus,T('VIP 已激活 · 铜钱 ♾️','VIP activated · coins ♾️','VIP activated · coins ♾️'),'success')}else if(r==='ok'){if(input)input.value='';sheetStatus(redeemStatus,T('兑换成功','Code redeemed','Code redeemed'),'success')}else{sheetStatus(redeemStatus,r==='used'?T('该码已兑换','Code already used','Code already used'):r==='empty'?T('请输入兑换码','Enter a code','Enter a code'):T('兑换码无效','Invalid code','Invalid code'),'error')}var cc=m.querySelectorAll('.zw-coinnum');cc.forEach(function(x){x.textContent=sheetCoinTxt()});paintCoinLog(m)}).catch(function(err){sheetStatus(redeemStatus,T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'),'error')}).then(function(){rd.disabled=false;rd.textContent=old})};
  function setFieldError(id,msg){var el=m.querySelector('#'+id),input=m.querySelector('#'+id.replace(/Error$/,''));if(el){el.textContent=msg||'';el.hidden=!msg}if(input)input.setAttribute('aria-invalid',msg?'true':'false')}
- var pf=m.querySelector('#zwSProfForm');if(pf)pf.onsubmit=function(e){e.preventDefault();var p0el=m.querySelector('#zwSPw0'),p1el=m.querySelector('#zwSPw1'),p0=p0el?p0el.value:'',p1=p1el?p1el.value:'',status=m.querySelector('#zwSStatus');setFieldError('zwSPw0Error','');setFieldError('zwSPw1Error','');sheetStatus(status,'');
+ var pf=m.querySelector('#zwSProfForm');if(pf)pf.onsubmit=function(e){e.preventDefault();var p0el=m.querySelector('#zwSPw0'),p1el=m.querySelector('#zwSPw1'),p2el=m.querySelector('#zwSPw2'),p0=p0el?p0el.value:'',p1=p1el?p1el.value:'',p2=p2el?p2el.value:'',status=m.querySelector('#zwSStatus');setFieldError('zwSPw0Error','');setFieldError('zwSPw1Error','');setFieldError('zwSPw2Error','');sheetStatus(status,'');
   if(hasPw){if(!p0||!p1){sheetStatus(status,T('请同时填写当前密码和新密码','Enter both current and new password','Enter both current and new password'),'error');return}if(!pwMatches(p0,u.pw)){setFieldError('zwSPw0Error',T('原密码不正确','Current password incorrect','Current password incorrect'));p0el.focus();return}}
   else if(!p1){sheetStatus(status,T('请输入新密码','Enter a new password','Enter a new password'),'error');p1el.focus();return}
   if(p1.length<8){setFieldError('zwSPw1Error',T('新密码至少 8 位','New password needs 8+ characters','New password needs 8+ characters'));p1el.focus();return}
-  u.pw=hashPw(p1);setU(u);if(p0el)p0el.value='';if(p1el)p1el.value='';sheetStatus(status,T(hasPw?'密码已更新':'密码已设置',hasPw?'Password updated':'Password set',hasPw?'Password updated':'Password set'),'success');
+  if(p1!==p2){setFieldError('zwSPw2Error',T('两次输入的新密码不一致','The new passwords do not match','The new passwords do not match'));p2el.focus();return}
+  u.pw=hashPw(p1);setU(u);if(p0el)p0el.value='';if(p1el)p1el.value='';if(p2el)p2el.value='';sheetStatus(status,T(hasPw?'密码已更新':'密码已设置',hasPw?'Password updated':'Password set',hasPw?'Password updated':'Password set'),'success');
   if(!hasPw){hasPw=true;setTimeout(function(){if(!m.classList.contains('hidden'))openSettings()},700)}};
  var sf=m.querySelector('#zwSFile');if(sf)sf.onchange=function(){var f=sf.files&&sf.files[0];if(!f)return;if(!/^image\/(jpeg|png)$/.test(f.type)){sheetStatus(avatarStatus,T('请选择 JPG 或 PNG 图片','Choose a JPG or PNG image','Choose a JPG or PNG image'),'error');return}if(f.size>1024*1024){sheetStatus(avatarStatus,T('图片需小于 1MB','Image must be under 1MB','Image must be under 1MB'),'error');return}
   var rdr=new FileReader();rdr.onerror=function(){sheetStatus(avatarStatus,T('图片读取失败，请重试','Could not read the image. Please try again.','Could not read the image. Please try again.'),'error')};rdr.onload=function(){var img=new Image();img.onerror=function(){sheetStatus(avatarStatus,T('图片格式无效','Invalid image format','Invalid image format'),'error')};img.onload=function(){var c=document.createElement('canvas'),S=160;c.width=c.height=S;var g=c.getContext('2d'),mm=Math.min(img.width,img.height);g.drawImage(img,(img.width-mm)/2,(img.height-mm)/2,mm,mm,0,0,S,S);u.photo=c.toDataURL('image/jpeg',.85);setU(u);var a1=m.querySelector('#zwSAv');if(a1)a1.innerHTML='<img src="'+escH(u.photo)+'" style="width:100%;height:100%;object-fit:cover">';try{if(typeof renderUserBtn==='function')renderUserBtn()}catch(e){}sheetStatus(avatarStatus,T('头像已更新','Photo updated','Photo updated'),'success')};img.src=rdr.result};rdr.readAsDataURL(f)};
@@ -1531,7 +1594,7 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
  m.querySelectorAll('.zw-lang button').forEach(function(btn){btn.onclick=function(){setLang(/EN/i.test(btn.textContent)?'en':'zh')}});
  var ex=m.querySelector('#zwSExport');if(ex)ex.onclick=exportProgressFile;
  var rs=m.querySelector('#zwSReset'),dataStatus=m.querySelector('#zwDataStatus'),resetArmed=false,resetTimer=null,resetLabel=rs?rs.textContent:'';
- if(rs)rs.onclick=function(){if(!resetArmed){resetArmed=true;rs.textContent=T('再次点击确认','Click again to confirm','Click again to confirm');rs.classList.add('zw-danger');sheetStatus(dataStatus,T('再次点击将清除本机练习进度。','Click again to clear local practice progress.','Click again to clear local practice progress.'),'error');resetTimer=setTimeout(function(){resetArmed=false;rs.textContent=resetLabel;rs.classList.remove('zw-danger');sheetStatus(dataStatus,'')},5000);return}clearTimeout(resetTimer);resetArmed=false;rs.textContent=resetLabel;rs.classList.remove('zw-danger');['zw-progress-local','zw.pos','zw.bests','zw.tier'].forEach(function(k){try{localStorage.removeItem(k)}catch(_){}});W.tier={};try{saveW()}catch(_){}var vals=m.querySelectorAll('.zw-dstat .v');if(vals[0])vals[0].textContent=en()?'Newcomer':'初窥门径';if(vals[1])vals[1].textContent='0/4';if(vals[2])vals[2].textContent='0';if(vals[3])vals[3].textContent='—';sheetStatus(dataStatus,T('练习进度已重置','Practice progress reset','Practice progress reset'),'success')};
+ if(rs)rs.onclick=function(){if(!resetArmed){resetArmed=true;rs.textContent=T('再次点击确认','Click again to confirm','Click again to confirm');rs.classList.add('zw-danger');sheetStatus(dataStatus,T('再次点击将清除本机练习进度。','Click again to clear local practice progress.','Click again to clear local practice progress.'),'error');resetTimer=setTimeout(function(){resetArmed=false;rs.textContent=resetLabel;rs.classList.remove('zw-danger');sheetStatus(dataStatus,'')},5000);return}clearTimeout(resetTimer);resetArmed=false;rs.textContent=resetLabel;rs.classList.remove('zw-danger');['zw-progress-local','zw.pos','zw.bests','zw.tier'].forEach(function(k){try{localStorage.removeItem(k)}catch(_){}});W.tier={};try{if(typeof secDone==='function'){W.secPaid=secDone()}else{W.secPaid={single:0,double:0,triple:0,quad:0}}}catch(_){}try{saveW()}catch(_){}var vals=m.querySelectorAll('.zw-dstat .v');if(vals[0])vals[0].textContent=en()?'Newcomer':'初窥门径';if(vals[1])vals[1].textContent='0/4';if(vals[2])vals[2].textContent='0';if(vals[3])vals[3].textContent='—';sheetStatus(dataStatus,T('练习进度已重置','Practice progress reset','Practice progress reset'),'success')};
  paintCoinLog(m)}
 function openAcct(){openSettings()}
 function hasShared(){var u=getU();return !!(u&&u.shared)||((W.shared||[]).indexOf('device')>=0)}
@@ -1540,6 +1603,24 @@ function paintCoinLog(m){var box=m&&m.querySelector('#zwCoinLog');if(!box)return
   quest:T('今日签','Daily stick','Daily stick'),chest:T('摇签','Fortune draw','Fortune draw'),tierwin:T('整卷通关','Tier complete','Tier complete'),wager:T('押注','Wager','Wager'),ach:T('功名碑','Honor','Honor'),event:T('机缘','Fortune','Fortune'),gacha:T('开运签','Fortune draw','Fortune draw'),shop:T('雅集','Collection','Collection'),feedback:T('反馈','Feedback','Feedback'),
   typing:T('打字','Typing','Typing'),snake:T('贪吃蛇','Snake','Snake'),match:T('数字配对','Number match','Number match'),falling:T('落字','Falling','Falling'),syn:T('同义词','Synonyms','Synonyms'),chess:T('象棋','Chess','Chess'),dialect:T('方言','Dialects','Dialects'),dict:T('听写','Dictation','Dictation'),pron:T('发音','Pronunciation','Pronunciation'),listen:T('听力','Listening','Listening'),dialogue:T('对话','Dialogue','Dialogue'),lounge:T('聊天','Chat','Chat'),goal:T('每日目标','Daily goal','Daily goal')};
  box.innerHTML=W.log.slice(0,18).map(function(l){var when=l.t?new Date(l.t).toLocaleString(en()?'en':'zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';return '<div class="zw-dlog-row"><span>'+(SRC[l.src]||escH(l.src))+(l.note?' · '+String(l.note).replace(/</g,'&lt;'):'')+(when?' · '+when:'')+'</span><b class="'+(l.amt<0?'zw-dlog-neg':'zw-dlog-pos')+'">'+(l.amt>0?'+':'−')+Math.abs(l.amt).toLocaleString()+'</b></div>'}).join('')||'<div class="zw-dlog-empty">'+T('暂无铜钱记录','No coin movements yet','No coin movements yet')+'</div>'}
+/* ---------- 钱庄：点 Bank 看铜钱余额（匿名可用，只读本地钱包，不碰登录） ---------- */
+window.openBank=function(){
+  var m=mkModal('zwBankM',
+    '<div class="zw-settings-bar"><h2>'+T('钱庄','Coin Bank','Coin Bank')+'</h2><div class="zw-setx"><button type="button" class="x" data-x="1" aria-label="'+T('关闭','Close','Close')+'">'+ix('x')+'</button></div></div>'+
+    '<div style="text-align:center;padding:8px 0 2px"><div style="font-size:13px;letter-spacing:.2em;opacity:.7">'+T('铜钱余额','Coin balance','Coin balance')+'</div>'+
+    '<div style="font-size:44px;font-weight:800;color:#8f2f1f;margin:6px 0 2px"><span class="zw-coinnum">'+sheetCoinTxt()+'</span> <small style="font-size:15px;font-weight:400">'+T('铜钱','coins','coins')+'</small></div>'+
+    '<div style="font-size:12px;opacity:.65;margin-bottom:12px">'+T('仅保存在此浏览器','Saved in this browser only','Saved in this browser only')+'</div></div>'+
+    '<div id="zwCoinLog" class="zw-dlog"></div>'+
+    '<div style="border-top:1px solid rgba(140,110,60,.35);margin:14px 0 4px;padding-top:10px"><div style="font-size:13px;letter-spacing:.2em;opacity:.7;text-align:center">'+T('目录','Catalogue')+'</div><div id="zwBankCat"></div></div>',
+    T('钱庄','Coin Bank','Coin Bank'));
+  var xb=m.querySelector('.x');if(xb)xb.onclick=function(){closeM('zwBankM')};
+  paintCoinLog(m);
+  /* Bank 弹窗内并入 Catalogue：四卷 × 27 章题库，点章节跳题后合上弹窗 */
+  var cb=m.querySelector('#zwBankCat');
+  if(cb&&typeof window.zwRenderCat==='function'){window.zwRenderCat(cb);
+    cb.addEventListener('click',function(e){if(e.target.closest('.zw-bchap'))closeM('zwBankM')})}
+  return m;
+};
 /* ---------- 分享 ---------- */
 var SHARE_URL=location.origin+'/';
 var SHARE_TEXT=T('来「中文生活」学中文打字：笔顺、拼音、发音、成语，一站式免费练习。','Learn Chinese typing on Zhong Wen — strokes, pinyin, tones and idioms, free.','Learn Chinese typing on Zhong Wen — strokes, pinyin, tones and idioms, free.');
@@ -1583,7 +1664,7 @@ function renderUserBtn(){var old=document.getElementById('zwUserBtn');if(old)old
  var b=document.createElement('button');b.type='button';b.id='zwUserBtn';b.className='zw-ubtn';
  b.title=isLogin()?(getU().nick+' · '+T('账户','Account','Account')):T('登录','Sign in','Sign in');
  b.setAttribute('aria-label',isLogin()?T('我的账户','My account','My account'):T('登录','Sign in','Sign in'));
- b.innerHTML='<img src="user.png" alt="" style="width:19px;height:19px;display:block">';
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;display:block;stroke-width:2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>'; /* ZW-USER-ICON 2026-12-03: Lucide user outline, currentColor */
  b.onclick=function(){openAcct()};
  tip.parentElement.insertBefore(b,tip);return true}
 var ubT=setInterval(function(){if(renderUserBtn())clearInterval(ubT)},600);renderUserBtn();
@@ -1596,29 +1677,16 @@ window.openTip=function(pv){pv=pv||'';var m=mkModal('zwTipM',
  '<div style="width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#8f2f1f;color:#f7ecd2;display:flex;align-items:center;justify-content:center;font:800 26px/1 \'Noto Serif SC\',serif;box-shadow:0 4px 14px rgba(120,40,20,.3)">茶</div>'+
  '<h3 style="margin:0 0 6px;font-family:\'Noto Serif SC\',serif;letter-spacing:.14em;font-size:19px;color:#4a2c14">'+T('请作者喝杯茶','Treat the author to tea','Treat the author to tea')+'</h3>'+
  '<p class="zw-note" style="margin:0 auto 12px;max-width:280px">'+T('本站永久免费。若它陪你走过一些日子，欢迎以一盏清茶作谢。','zhongwen.life is free for everyone. If it has walked with you for a while, a cup of tea is plenty.','zhongwen.life is free for everyone. If it has walked with you for a while, a cup of tea is plenty.')+'</p>'+
- '<textarea id="zwTipMsg" rows="3" maxlength="300" placeholder="'+T('想对作者说句话…（可留空）','Leave a note for the author… (optional)','Leave a note for the author… (optional)')+'" style="width:100%;box-sizing:border-box;resize:vertical;border:1px solid rgba(160,110,50,.4);border-radius:8px;background:#fffaf0;color:#3a2d1c;font:13px/1.6 inherit;padding:8px 10px;margin-bottom:10px;font-family:inherit"></textarea>'+
  '<div style="display:flex;gap:8px">'+[3,5,10].map(function(a){return '<button type="button" class="zw-ubtn2" data-tip="'+a+'" style="flex:1;margin:0">$'+a+'</button>'}).join('')+'</div>'+
  '<button type="button" class="zw-ubtn2 ghost" id="zwTipAny" style="margin-top:8px">'+T('自定义金额','Custom amount','Custom amount')+'</button>'+
- '<button type="button" class="zw-ubtn2 ghost" id="zwTipSend" style="margin-top:8px;border-color:rgba(160,110,50,.55)">'+T('✉ 发送留言','✉ Send note','✉ Send note')+'</button>'+
- '<div class="zw-note" id="zwTipNote" style="margin-top:12px;font-size:10.5px">'+T('经 PayPal 安全收银 · 随心 · 留言会一并保存','Secure checkout via PayPal · pay what feels right · your note is saved too','Secure checkout via PayPal · pay what feels right · your note is saved too')+'</div>'+
+ '<div class="zw-note" id="zwTipNote" style="margin-top:12px;font-size:10.5px">'+T('经 PayPal 安全收银 · 随心','Secure checkout via PayPal · pay what feels right','Secure checkout via PayPal · pay what feels right')+'</div>'+
  '</div></div>');
  m.querySelector('.x').onclick=function(){closeM('zwTipM')};
- var ta0=m.querySelector('#zwTipMsg');if(ta0&&pv)ta0.value=pv;
- function go(a){var msg='';try{msg=((m.querySelector('#zwTipMsg')||{}).value||'').trim()}catch(e){}
-  if(msg){try{var box=JSON.parse(localStorage.getItem('zw.tipbox')||'[]');box.unshift({msg:msg,amt:a||0,ts:Date.now()});localStorage.setItem('zw.tipbox',JSON.stringify(box.slice(0,20)))}catch(e){}}
-  var iname='Support zhongwen.life'+(msg?(' · '+msg.slice(0,60)):'');
+ function go(a){var iname='Support zhongwen.life';
   var u='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('7107971@qq.com')+'&item_name='+encodeURIComponent(iname)+'&currency_code=USD'+(a?'&amount='+a:'');window.open(u,'_blank','noopener')}
  m.querySelectorAll('[data-tip]').forEach(function(b){b.onclick=function(){go(+b.dataset.tip)}});
  m.querySelector('#zwTipAny').onclick=function(){go(0)};
- var sb=m.querySelector('#zwTipSend');
- if(sb)sb.onclick=function(){var msg='';try{msg=((m.querySelector('#zwTipMsg')||{}).value||'').trim()}catch(e){}
-  if(!msg){var ta=m.querySelector('#zwTipMsg');if(ta){ta.style.borderColor='#b0604a';ta.focus();setTimeout(function(){ta.style.borderColor=''},1600)}return}
-  try{var box=JSON.parse(localStorage.getItem('zw.tipbox')||'[]');box.unshift({msg:msg,amt:0,ts:Date.now()});localStorage.setItem('zw.tipbox',JSON.stringify(box.slice(0,20)))}catch(e){}
-  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).catch(function(){})}catch(e){}
-  sb.disabled=true;sb.textContent=T('✓ 留言已保存','✓ Note saved','✓ Note saved');
-  sb.style.opacity='.7';sb.style.cursor='default';
-  var nt=m.querySelector('#zwTipNote');if(nt)nt.textContent=T('留言已存入本机留言箱，并会随打赏订单一并送达作者','Note saved locally and will be delivered with your tip','Note saved locally and will be delivered with your tip');
-  try{if(window.zwToast)window.zwToast(T('留言已保存','Note saved','Note saved'))}catch(e){}}};
+};
 /* ---------- 通关奖励 ---------- */
 var TIERS4=['single','double','triple','quad'];
 function curTierKey(){var nav=document.querySelector('nav[aria-label="卷目 Levels"]');if(!nav)return 'single';
@@ -1656,19 +1724,23 @@ function gongCard(){var en2=en();
   window.zwCoin(1500,'all',T('四卷皆成奖励','All-volumes reward','All-volumes reward'))};
  setTimeout(function(){alive=false;if(raf)cancelAnimationFrame(raf);if(d.parentElement)d.remove()},60000)}
 var rwT=setInterval(function(){try{tierAwarded();if(allTiersDone())finale()}catch(e){}},1500);
-/* ---------- 小节通关消耗：每关（10词）-10 铜钱（体力制，多邻国式） ---------- */
+/* ---------- 小节通关奖励：每关触发 ZW_JOY.onSection（+10 铜钱 + 摇签 + 小鼓励卡）。
+   2026-12-04 修：删掉每关 -10 的体力扣费——它与 +10 奖励相抵，净得 0 铜钱，
+   流水账里成对出现 +10/−10，且打完一节金币不见涨。另：进度被重置后若
+   W.secPaid 高于实际完成数，向下同步水位，否则重练的关永远不再触发奖励。 ---------- */
 var SEC_BASE={single:1,double:271,triple:541,quad:811};
 function secDone(){var db={};try{db=JSON.parse(localStorage.getItem('zw-progress-local')||'{}')}catch(e){}
  var out={};['single','double','triple','quad'].forEach(function(t){var base=SEC_BASE[t],n=0;
   for(var ch=1;ch<=27;ch++){var ok=true;for(var i=0;i<10;i++){var e=db[base+(ch-1)*10+i];if(!e||!e.done){ok=false;break}}
    if(ok)n++}out[t]=n});return out}
-/* 首次运行：把已完成的小节记为已结算，不追溯扣费 */
+/* 首次运行：把已完成的小节记为已结算，不追溯发奖励 */
 if(!W.secPaid){W.secPaid=secDone();saveW()}
 setInterval(function(){try{if(!W.secPaid)return;var d=secDone(),chg=false;
- TIERS4.forEach(function(t){var have=W.secPaid[t]||0;if(d[t]>have){var diff=d[t]-have;W.secPaid[t]=d[t];chg=true;
+ TIERS4.forEach(function(t){var have=W.secPaid[t]||0;
+  if(d[t]<have){W.secPaid[t]=d[t];chg=true;return}
+  if(d[t]>have){var diff=d[t]-have;W.secPaid[t]=d[t];chg=true;
   for(var i=0;i<diff;i++){var chIdx=have+1+i,mm=0,db2={};try{db2=JSON.parse(localStorage.getItem('zw-progress-local')||'{}')}catch(_){}
    for(var j=0;j<10;j++){var e2=db2[SEC_BASE[t]+(chIdx-1)*10+j];if(e2&&e2.mistakes)mm+=e2.mistakes}
-   try{window.zwCoin(-10,'section',T('通关第'+d[t]+'关','Section '+d[t]+' clear','Section '+d[t]+' clear'))}catch(_){}
    try{if(window.ZW_JOY)ZW_JOY.onSection({allDone:d[t]>=27,clean:mm===0})}catch(_){}}}});
  if(chg)saveW()}catch(e){}},2500);
 
@@ -1689,11 +1761,13 @@ setInterval(function(){try{if(!W.secPaid)return;var d=secDone(),chg=false;
     d.querySelector('#zwGateX').onclick=function(){if(d.dataset.hard==='1')return;d.classList.add('hidden')};
     return d;
   }
+  function doneChars(){try{var d=JSON.parse(localStorage.getItem('zw-progress-local')||'{}'),n=0;for(var k in d)if(d[k]&&d[k].done)n++;return n}catch(e){return 0}}
   window.zwShowLoginGate=function(hard){
     var en2=document.documentElement.classList.contains('zw-op-en');
     var d=gateEl();d.dataset.hard=hard?'1':'0';
+    var _n=doneChars();
     d.querySelector('#zwGateH').textContent=en2?(hard?'Please log in to continue':'A note before you go on'):(hard?'请登录后继续':'先登录，可稍后再说');
-    d.querySelector('#zwGateP').textContent=en2?(hard?'Log in to keep using games, tools and the next section.':'You can dismiss this and keep practising. The next section, or any game or tool, will need a log-in.'):(hard?'继续练习下一小节，或使用游戏、工具，需要先登录。':'过完这一小节后，建议登录以保存进度。此次可取消。');
+    d.querySelector('#zwGateP').textContent=en2?(hard?('You have finished '+_n+' characters. Log in to keep using games, tools and the next section.'):( 'You have finished '+_n+' characters. You can dismiss this and keep practising. The next section, or any game or tool, will need a log-in.')):(hard?('已写完 '+_n+' 个字。继续练习下一小节，或使用游戏、工具，需要先登录。'):('已写完 '+_n+' 个字。过完这一小节后，建议登录以保存进度。此次可取消。'));
     d.querySelector('#zwGateGo').textContent=en2?'Log in':'登录';
     var x=d.querySelector('#zwGateX');
     x.style.display=hard?'none':'';
@@ -1903,7 +1977,8 @@ apply(read(),true);
   function paint(){
     if(!modal)return;
     modal.querySelector('h3').textContent=T('试用已满一组','A free set is done');
-    modal.querySelector('p').textContent=T('十个字已经写完。登录或注册后继续，并获赠 500 铜钱。','You have finished ten characters. Sign in or register to continue, and receive 500 coins.');
+    var _n=newCount();
+    modal.querySelector('p').textContent=T(_n+'个字已经写完。登录或注册后继续，并获赠 500 铜钱。','You have finished '+_n+' characters. Sign in or register to continue, and receive 500 coins.');
     modal.querySelector('#zwTrialGo').textContent=T('登录 / 注册','Sign in / Register');
     modal.querySelector('#zwTrialLater').textContent=T('稍后再说','Maybe later');
   }
@@ -1934,17 +2009,172 @@ apply(read(),true);
   var last=0;
   function tick(){
     if(loggedIn()){hide();return}
+    var t=ensure();
+    /* reminded: shown once already -- never re-show. Do NOT hide here: if the
+       modal is still up, the user hasn't dismissed it yet. */
+    if(t.reminded){return}
     var n=newCount();
-    if(n>=LIMIT && n!==last) show();
+    if(n>=LIMIT && last<LIMIT) show();
     last=n;
   }
   ensure();
+  /* Seed last from current progress: completions made before this load must
+     never trigger a load-time fire. The prompt fires only when the count
+     crosses LIMIT during active typing in this session, and only once. */
+  last=newCount();
   setInterval(tick,700);
   tick();
 
 })();
 </script>
 <script src="play/joy.js"></script>
+
+<!-- ZW-CHEER: 小鼓励卡（每 10 个 = 一个小节完成）—— 米纸底 + 朱砂印 好 + 小礼花，5 秒自散，不挡打字/弹窗 -->
+<style>
+.zw-cheer{position:fixed;left:50%;top:12%;transform:translate(-50%,-50%);z-index:2200;width:min(240px,86vw);
+ padding:16px 18px 14px;text-align:center;border-radius:8px;pointer-events:none;
+ background:var(--raised,#f6efe1);color:var(--ink,#2a1d14);border:1px solid var(--line,#d8c9a8);
+ box-shadow:0 18px 44px -18px rgba(30,10,4,.55);
+ font-family:"LXGW WenKai TC","Noto Serif SC",serif}
+.zw-cheer.out{opacity:0;transition:opacity .3s}
+.zw-cheer .ch-seal{width:36px;height:36px;margin:0 auto 8px;display:grid;place-items:center;font-size:20px;
+ background:#8a231d;color:#f6e7c8;border-radius:4px;font-family:"Noto Serif SC",serif}
+.zw-cheer .ch-line{margin:0;font-size:15px;letter-spacing:.12em;color:#2a1d14}
+.zw-cheer .ch-fx{position:relative;height:54px;margin:10px -4px 0;border-radius:6px;overflow:hidden;background:rgba(138,35,29,.06)}
+.zw-cheer .ch-fx canvas{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<script>(function(){
+/* ZW-CHEER 2026-12-03: 每小节（10 个）完成时的小鼓励卡；中等/最大卡不动 */
+var COLS=['#ffd98a','#ff8a5a','#e8c46a','#fff3d0','#ff6a4a','#ff4a5a'];
+var lastCheerAt=0,lastCheerKey='';
+/* 小节 key：已完成的小节总数（与 secDone 同算法，读 zw-progress-local）；同一小节只弹一次 */
+function cheerKey(){try{var db=JSON.parse(localStorage.getItem('zw-progress-local')||'{}');
+ var BASE={single:1,double:271,triple:541,quad:811},n=0;
+ for(var t in BASE){var base=BASE[t];
+  for(var ch=1;ch<=27;ch++){var ok=true;
+   for(var i=0;i<10;i++){var e=db[base+(ch-1)*10+i];if(!e||!e.done){ok=false;break}}
+   if(ok)n++}}
+ return 'sec'+n}catch(e){return 'sec?'}}
+function isEn(){try{return document.documentElement.classList.contains('zw-op-en')}catch(e){return false}}
+function mediumShowing(){
+ try{
+  if(document.querySelector('.zw-fxcard,.zw-gongcard'))return true;
+  var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(tw.nextNode()){var n=tw.currentNode;if(!n.parentElement||n.parentElement.closest('script,style,noscript,.zw-done,.zw-fxcard,.zw-cheer'))continue;
+   var t=n.nodeValue||'';
+   if((t.indexOf('本卷已毕')>=0||t.indexOf('End of this scroll')>=0)&&n.parentElement.getClientRects().length)return true}
+ }catch(e){}
+ return false}
+function burstFx(box){
+ try{
+  var reduced=false;try{reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  if(reduced)return;
+  var c=document.createElement('canvas');box.appendChild(c);
+  var dpr=window.devicePixelRatio||1,W=box.clientWidth,H=box.clientHeight;
+  c.width=W*dpr;c.height=H*dpr;var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  var parts=[],raf=null,alive=true;
+  function burst(cx,cy,n,pow){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=(Math.random()*.75+.25)*pow;
+   parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*1.8+1,l:1,d:.008+Math.random()*.012,g:.05,c:COLS[(Math.random()*COLS.length)|0]})}
+   if(!raf)loop()}
+  function loop(){x.clearRect(0,0,W,H);
+   parts=parts.filter(function(p){return p.l>0});
+   parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.l-=p.d;
+    x.globalAlpha=Math.max(0,Math.min(1,p.l*1.5));x.fillStyle=p.c;
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+   x.globalAlpha=1;
+   if(alive&&parts.length)raf=requestAnimationFrame(loop);
+   else{raf=null;x.clearRect(0,0,W,H)}}
+  burst(W*.5,H*.55,45,3.2);
+  setTimeout(function(){burst(W*(.2+Math.random()*.6),H*.4,25,2.4)},350);
+  setTimeout(function(){alive=false;if(raf)cancelAnimationFrame(raf)},1800);
+ }catch(e){}}
+function showCheer(force){
+ try{
+  var _k=cheerKey();
+  if(!force&&_k===lastCheerKey)return false;
+  if(mediumShowing())return false;
+  var old=document.querySelector('.zw-cheer');if(old)old.remove();
+  var en=isEn();
+  var d=document.createElement('div');d.className='zw-cheer';
+  d.innerHTML='<div class="ch-seal">好</div><p class="ch-line">'+(en?'Wonderful — keep going!':'太棒了，继续！')+'</p><div class="ch-fx"></div>';
+  document.body.appendChild(d);
+  burstFx(d.querySelector('.ch-fx'));
+  lastCheerAt=Date.now();lastCheerKey=_k;
+  setTimeout(function(){d.classList.add('out');setTimeout(function(){if(d.parentElement)d.remove()},350)},5000);
+  return true;
+ }catch(e){return false}}
+/* 信号 A：小节新完成（包一层 ZW_JOY.onSection；allDone=整卷完成时让给中等卡） */
+try{
+ if(window.ZW_JOY&&typeof window.ZW_JOY.onSection==='function'){
+  var _orig=window.ZW_JOY.onSection;
+  window.ZW_JOY.onSection=function(o){try{_orig.call(window.ZW_JOY,o)}catch(e){}try{if(!(o&&o.allDone))showCheer(false)}catch(e){}};
+ }else{
+  window.ZW_JOY=window.ZW_JOY||{};
+  window.ZW_JOY.onSection=function(o){try{if(!(o&&o.allDone))showCheer(false)}catch(e){}};
+ }
+}catch(e){}
+/* 信号 C：翻页反馈 + 本节第 10 个（No. 末尾逢 10） */
+function pageTurnTenth(){
+ try{
+  var stage=document.querySelector('[aria-label="习字 Practice"]')||document.body;
+  var turn=false,no10=false,tw=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT);
+  while(tw.nextNode()){var n=tw.currentNode;if(!n.parentElement||n.parentElement.closest('script,style,noscript,.zw-done,.zw-fxcard,.zw-cheer'))continue;
+   var t=n.nodeValue||'';
+   if(!turn&&(t.indexOf('Turning the page')>=0||t.indexOf('翻页中')>=0)&&n.parentElement.getClientRects().length)turn=true;
+   var m=t.match(/No\.\s*(\d+)/);
+   if(m&&(+m[1]%10===0)&&n.parentElement.getClientRects().length)no10=true;
+   if(turn&&no10)return true}
+ }catch(e){}
+ return false}
+function tick(){try{
+ if(pageTurnTenth())showCheer(false);
+}catch(e){}}
+setInterval(tick,500);
+var _moT=null;
+var _mo=new MutationObserver(function(){clearTimeout(_moT);_moT=setTimeout(function(){try{if(pageTurnTenth())showCheer(false)}catch(e){}},120)});
+try{_mo.observe(document.body,{subtree:true,childList:true,characterData:true})}catch(e){}
+/* 信号 D：直接盯已完成小节总数（与 cheerKey 同算法）；总数一涨就弹小鼓励卡。
+   不依赖 W.secPaid 水位与 ZW_JOY.onSection——重置进度后重练、或翻页信号
+   错过时，这里仍能补上。2026-12-04 修。 */
+var _cheerBase=null;
+function _cheerCount(){try{var k=cheerKey();var n=parseInt(String(k).replace(/^sec/,''),10);return isNaN(n)?0:n}catch(e){return 0}}
+setInterval(function(){try{
+  var n=_cheerCount();
+  if(_cheerBase===null){_cheerBase=n;return}
+  if(n<_cheerBase){_cheerBase=n;return}
+  if(n>_cheerBase){_cheerBase=n;showCheer(false)}
+}catch(e){}},500);
+window.zwCheer=function(){showCheer(true)};
+})();
+</script>
+<!-- ZW-REWARD37: 每卷第 3 关出随机小游戏，第 7 关出随机测试；每卷各一次；小卡/中卡/大卡不动 -->
+<script>(function(){
+/* ZW-REWARD37 2026-12-03: 奖励规则第 2、3 项（老师亲定，每卷都算）。
+   关数与小卡同源：secDone() 读 zw-progress-local 的已完成关数。
+   去重存在 W.rw37（与 W.secPaid / W.tier 同一个 zw.wallet），每卷的游戏/测试各出一次。
+   打开方式与左侧菜单点按完全一致：window.playOpen(随机 modal id)。 */
+var GAMES=['snake-modal','arcade-modal','chess-modal','dialect-modal'];
+var TESTS=['match-modal','pron-modal','listening-modal','synonym-modal'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function flags(){try{if(!window.W)window.W={};if(!W.rw37)W.rw37={};return W.rw37}catch(e){return{}}}
+function save(){try{if(typeof saveW==='function')saveW()}catch(e){}}
+function tick(){
+ try{
+  if(typeof secDone!=='function'||typeof window.playOpen!=='function')return;
+  var d=secDone(),f=flags(),chg=false;
+  ['single','double','triple','quad'].forEach(function(t){
+   var n=d[t]||0,ft=f[t]||{};
+   if(n>=3&&!ft.g){ft.g=1;f[t]=ft;chg=true;try{window.playOpen(pick(GAMES))}catch(e){}}
+   else if(n>=7&&!ft.t){ft.t=1;f[t]=ft;chg=true;try{window.playOpen(pick(TESTS))}catch(e){}}
+  });
+  if(chg)save();
+ }catch(e){}
+}
+setInterval(tick,2500);
+setTimeout(tick,3000);
+window.zwReward37=function(){tick()};
+})();
+</script>
   <script src="../shared/zw-sheet.js" defer></script>
 
 <style id="zw-sheet-v16">
@@ -2174,7 +2404,7 @@ header [role="radiogroup"][aria-label="纸色 Theme"] button::before{
 header [role="radiogroup"][aria-label="纸色 Theme"] button:nth-child(1){--t1:#f6f1e4;--t2:#b3362b}
 header [role="radiogroup"][aria-label="纸色 Theme"] button:nth-child(2){--t1:#8a231d;--t2:#e8bd52}
 header [role="radiogroup"][aria-label="纸色 Theme"] button:nth-child(3){--t1:#1a1714;--t2:#c9a45c}
-header [role="radiogroup"][aria-label="纸色 Theme"] button:nth-child(4){--t1:#17224a;--t2:#d6b46c}
+header [role="radiogroup"][aria-label="纸色 Theme"] button:nth-child(4){--t1:#2b5ea7;--t2:#8fb3e8}
 header [role="radiogroup"][aria-label="纸色 Theme"] button:hover::before{transform:translate(-50%,-50%) scale(1.12)}
 header [role="radiogroup"][aria-label="纸色 Theme"] button[aria-checked="true"]::before{
   transform:translate(-50%,-50%) scale(1.08);
@@ -2260,8 +2490,36 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 }
 </script>
 <script src="./ime/dict.js"></script>
-<script src="./ime/ime.js"></script>
-<script src="./ime/zw-bridge.js"></script>
+<script src="./ime/ime.js?v=20261220c"></script>
+<script src="./ime/zw-bridge.js?v=20261220c"></script>
+<script>
+/* KB-GUARD 2026-12-03: ZwIme mount rescue (pro/index.html only).
+   Why: zw-bridge.js starts with `if (!window.__ZW_LIBRARY || !window.ZwIme)
+   return;` — if any one of library.js / ime.js / zw-bridge.js fails to parse
+   (the known poisoned HTML-as-JS cache on the teacher's Mac, max-age=14400),
+   the bridge dies silently for the whole page load: no polling, no observer,
+   no keyboard, no error. A render-timing race is NOT the cause — the bridge
+   polls every 400ms and observes mutations, so slow React self-heals.
+   Rescue: 2.5s after parse, if the bridge never ran (no window.__ZWIME) and
+   no keyboard exists, re-fetch the chain with a cache-busting query — new
+   URLs bypass the poisoned cache entries and come fresh from the origin.
+   Safety: never fires when the bridge ran (healthy path, incl. slow React,
+   tones mode, or an already-mounted keyboard); no reload loop; no double
+   mount (guarded by both __ZWIME and .zi-kb checks). */
+(function(){setTimeout(function(){
+ try{
+  if(window.__ZWIME)return;
+  if(document.querySelector('#zwImeHost .zi-kb'))return;
+  var v='?v=20261220c';
+  function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=function(){res()};s.onerror=function(){rej(new Error(src))};document.head.appendChild(s)})}
+  var p=Promise.resolve();
+  if(!window.ZW_IME_DICT)p=p.then(function(){return load('./ime/dict.js'+v)});
+  if(!window.ZwIme)p=p.then(function(){return load('./ime/ime.js'+v)});
+  if(!window.__ZW_LIBRARY)p=p.then(function(){return load('./api/library.js'+v)});
+  p.then(function(){return load('./ime/zw-bridge.js'+v)}).catch(function(e){console.warn('[zw-kb-guard] rescue failed',e)});
+ }catch(e){console.warn('[zw-kb-guard]',e)}
+},2500)})();
+</script>
 <script>
 /* ZW-I18N: bilingual text patch layer — replaces text nodes/attrs only, reversible */
 (function(){
@@ -2311,6 +2569,136 @@ if(document.body)new MutationObserver(sched).observe(document.body,{childList:tr
 window.addEventListener('load',function(){apply(document.body)});
 setTimeout(function(){apply(document.body)},800);
 setTimeout(function(){apply(document.body)},2500);
+})();
+</script>
+
+<style>
+/* ZW-FIX 2026-12-03: keyboard up ~86px + panel titles to homepage serif.
+   ZW-FIX2 same day: +~40px. Root causes of the shortfall — the host
+   margin rule lost on specificity (ime.css #zwImeHost.zw-ime.zw-ime-in-stage
+   is (1,2,0) vs old (1,1,0)) and .zi-cands min-height:44px bound the row
+   at landing. Panel-hd / notice / guide-bottom / big-char margin are new
+   slack. .zi-cand buttons keep 44px min-height (touch target).
+   Overrides only; keyboard itself, React and big-char size untouched. */
+/* Fix 1 — tighten whitespace above / inside the ZwIme keyboard */
+section[aria-label="习字 Practice"]{padding-top:4px}
+div[data-source-loc="src/components/Stage.tsx:106:6"]{margin-top:4px}
+button[data-source-loc="src/components/Stage.tsx:93:10"]{height:28px;width:28px}
+#zwImeHost.zw-ime.zw-ime-in-stage{margin-top:0}
+#zwImeHost .zi-buf{min-height:2.5rem;padding:.1rem .75rem .15rem}
+#zwImeHost .zi-cands{min-height:38px;padding:.12rem .35rem .18rem}
+#zwImeHost .zi-guide{margin:.2rem 0 0}
+#zwImeHost.zw-ime-in-stage .zi-kb{margin-top:.35rem}
+#zwImeHost .zi-panel-hd{padding-top:.25rem}
+#zwImeHost .zi-ime-notice{padding:.3rem .75rem}
+/* Fix 2 — Ornaments panel titles (83:8 Chinese / 84:8 English) to homepage serif */
+span[data-source-loc="src/components/Ornaments.tsx:83:8"],span[data-source-loc="src/components/Ornaments.tsx:84:8"]{font-family:"Cormorant Garamond","Noto Serif SC",Georgia,serif}
+</style>
+<style>
+nav[aria-label="卷目 Levels"] button .zw-tier-ic{width:16px;height:16px;stroke-width:1.6;flex:none}
+@media(min-width:1280px){nav[aria-label="卷目 Levels"] button .zw-tier-ic{width:18px;height:18px}}
+</style>
+<script>
+(function(){
+  // Levels tabs (right rail): single=key, double=book, triple=grad, quad=rocket.
+  // The tabs are React-rendered, so re-inject whenever React re-renders them.
+  var ICON_PATHS={key:'<path d="m2 21 9.6-9.6"/><path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"/><circle cx="15.5" cy="7.5" r="5.5"/>',book:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',grad:'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',rocket:'<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>'};
+  var ICONS=['key','book','grad','rocket'];
+  function inject(){
+    var nav=document.querySelector('nav[aria-label="卷目 Levels"]');
+    if(!nav)return;
+    var btns=nav.querySelectorAll('button');
+    btns.forEach(function(b,i){
+      if(i>=ICONS.length)return;
+      if(b.querySelector('.zw-tier-ic'))return;
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 24 24');
+      svg.setAttribute('fill','none');
+      svg.setAttribute('stroke','currentColor');
+      svg.setAttribute('stroke-linecap','round');
+      svg.setAttribute('stroke-linejoin','round');
+      svg.setAttribute('class','zw-tier-ic');
+      svg.setAttribute('aria-hidden','true');
+      svg.innerHTML=ICON_PATHS[ICONS[i]]||'';
+      b.insertBefore(svg,b.firstChild);
+    });
+  }
+  setInterval(inject,500);
+  var mo=new MutationObserver(function(){inject();});
+  (function watch(){
+    var nav=document.querySelector('nav[aria-label="卷目 Levels"]');
+    if(nav){mo.observe(nav,{childList:true,subtree:true});}
+    else{setTimeout(watch,500);}
+  })();
+  inject();
+})();
+</script>
+<script>
+/* Move the word-explanation <dl> (Stage.tsx:246) into the left Stroke Order
+   panel, on top -- so the left column leads with the explanation and the
+   centre keeps only the big characters + keyboard. Re-applied because
+   React re-renders the desk when the character/word changes. */
+(function(){
+  var DL_LOC='src/components/Stage.tsx:246:6';
+  var ASIDE_LABEL='\u7b14\u987a Stroke order';
+  function moveOnce(){
+    var dl=document.querySelector('dl[data-source-loc="'+DL_LOC+'"]');
+    var aside=document.querySelector('aside[aria-label="'+ASIDE_LABEL+'"]');
+    if(!dl||!aside)return false;
+    if(dl.parentNode===aside&&aside.firstChild===dl)return true;
+    dl.style.marginTop='0';
+    aside.insertBefore(dl,aside.firstChild);
+    return true;
+  }
+  setInterval(moveOnce,500);
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){moveOnce();});
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+  moveOnce();
+})();
+</script>
+<script>
+/* ZW-FIX2-KB: 系统键盘打开时（visualViewport 收缩）把习字练习区上移，确保大字框完整可见 */
+(function(){
+  var baseH=0, wasKb=false, last=0;
+  function stage(){
+    var s=document.querySelector('.zi-sink'), n=s;
+    while(n && n.tagName!=='SECTION'){ n=n.parentElement; }
+    if(n) return n;
+    return document.querySelector('section[aria-label]');
+  }
+  function headerH(){
+    var hd=document.querySelector('header'); if(!hd) return 0;
+    var cs=getComputedStyle(hd);
+    if(cs.position==='fixed'||cs.position==='sticky'){
+      var r=hd.getBoundingClientRect(); return r.height||0;
+    }
+    return 0;
+  }
+  function bringUp(){
+    var t=stage(); if(!t) return;
+    t.style.scrollMarginTop=(headerH()+8)+'px';
+    t.scrollIntoView({block:'start',behavior:'auto'});
+  }
+  function maybe(force){
+    var vv=window.visualViewport;
+    var h=vv?vv.height:window.innerHeight;
+    if(h>baseH) baseH=h;
+    var kb=(baseH-h>140)||h<520;
+    if(!kb){ wasKb=false; return; }
+    if(wasKb&&!force) return;
+    var now=Date.now();
+    if(now-last<350) return;
+    last=now; wasKb=true; bringUp();
+  }
+  if(window.visualViewport){ window.visualViewport.addEventListener('resize', function(){ maybe(false); }); }
+  document.addEventListener('focusin', function(e){
+    var t=e.target;
+    if(t && (t.classList && (t.classList.contains('zi-sink')||t.classList.contains('touch-only')))){
+      setTimeout(function(){ maybe(true); }, 120);
+    }
+  });
 })();
 </script>
 </body>

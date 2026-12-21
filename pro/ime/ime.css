@@ -172,14 +172,15 @@
 @keyframes zi-blink{50%{opacity:0}}
 
 .zi-cands{
-  display:flex;flex-wrap:nowrap;align-items:center;gap:0;
+  display:flex;flex-wrap:wrap;align-items:center;gap:0;
   min-height:44px;margin:0;
   padding:.3rem .35rem .35rem;
   border-top:1px solid var(--zi-line);
   overflow-x:auto;
 }
 .zi-cand-list{display:contents}
-.zi-cand-hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.zi-cand-hint{position:static;width:auto;height:auto;overflow:visible;clip:auto;flex:1 1 100%;padding:.15rem .35rem 0;font-family:var(--zi-latin);font-size:.72rem;line-height:1.35;color:var(--zi-soft);white-space:normal}
+.zi-cand-hint.zi-nudge{color:var(--zi-cin);font-weight:600}
 .zi-cand{
   display:inline-flex;align-items:center;gap:.2em;
   min-height:44px;padding:.35rem .6rem;border:0;border-radius:6px;flex:0 0 auto;white-space:nowrap;

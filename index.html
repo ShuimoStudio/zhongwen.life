@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="favicon.png" />
-    <meta name="description" content="Learn to type Chinese in the halls of the Forbidden City: pinyin, meaning, voice and a built-in input method that needs no Chinese keyboard." />
+    <meta name="description" content="Learn to type Chinese to the sound of the keyboard: pinyin, meaning, voice and a built-in input method that needs no Chinese keyboard." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Merriweather:wght@400;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <title>中文生活 Zhong Wen — Type Chinese in the Forbidden City</title>
     <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.ready.then(function(reg){var seen={},urls=[];((window.__ZW_LIBRARY&&window.__ZW_LIBRARY.entries)||[]).forEach(function(e){var h=e&&e.hanzi;if(!h||seen[h])return;seen[h]=1;Array.from(h).forEach(function(ch){urls.push(new URL('pro/strokes/'+ch.codePointAt(0).toString(16)+'.json',location.href).href)})});if(urls.length&&reg.active)reg.active.postMessage({type:'ZW_CACHE_STROKES',urls:urls})}).catch(function(){})})}</script>
-  <script defer src="assets/index-d8a06cb9.js"></script>
+  <script defer src="assets/index-91ff8d07.js"></script>
   <link rel="stylesheet" href="assets/index-Be3NyGV3.css">
   <script src="pro/api/library.js"></script>
   <link rel="stylesheet" href="shared/zw-sheet.css?v=20">
@@ -140,7 +140,11 @@
   <body>
     <div id="root"></div>
 <style>#desk-case{display:none!important}#zw-pro-demo{display:block;width:100%;height:960px;border:1px solid rgba(120,90,40,.35);border-radius:4px;background:transparent;box-shadow:0 18px 50px -20px rgba(60,30,10,.35)}section:has(#zw-pro-demo){padding-bottom:36px!important}
-#titles .py-16{padding-top:2.5rem!important}@media(max-width:900px){#zw-pro-demo{height:1500px}}</style>
+#titles .py-16{padding-top:2.5rem!important}@media(max-width:900px){#zw-pro-demo{height:1500px}}
+/* DUP-REMOVE 2026-12-02: hide section eyebrow in English mode only — it repeats the heading (THE WRITING DESK / The Writing Desk, etc.); Chinese mode keeps the bilingual eyebrow */
+html.zw-op-en p.label:has(+ h2, + h3){display:none!important}
+/* DUP-REMOVE 2026-12-02 item 7: advisers' handscroll — hide the second (italic grey) quote block in Chinese mode only; in English mode it is the English translation, keep it */
+html:not(.zw-op-en) [data-source-loc="src/components/AdvisorScroll.tsx:157:18"]{display:none!important}</style>
 <script>(function(){function put(){var c=document.getElementById('desk-case');if(!c)return false;if(document.getElementById('zw-pro-demo'))return true;var f=document.createElement('iframe');f.id='zw-pro-demo';f.title='Zhong Wen Pro writing desk';f.loading='lazy';f.src='pro/index.html?embed=1';c.parentNode.insertBefore(f,c.nextSibling);return true}
 var t=setInterval(function(){if(put())clearInterval(t)},150);new MutationObserver(put).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <style>
@@ -349,9 +353,11 @@ function setOn(v){on=v;R.classList.toggle('zw-on',on);if(on&&!run){run=true;step
 .zw-lang{display:flex;align-items:center;margin-left:4px;border:1px solid;border-radius:4px;overflow:hidden;flex:none}
 .zw-lang button{height:30px;padding:0 9px;border:0;background:transparent;color:inherit;font-size:11px;letter-spacing:.1em;cursor:pointer;opacity:.6}
 .zw-lang button.on{opacity:1;background:rgba(201,164,92,.16);color:var(--gilt,#c9a45c);font-weight:600}
+/* DUP-REMOVE 2026-12-02 whitespace fix: English-mode adviser vertical titles go horizontal so the handscroll track shrinks toward Chinese-mode height; Chinese mode untouched */
+html.zw-op-en #advisers .\[writing-mode\:vertical-rl\]{writing-mode:horizontal-tb!important;font-size:2rem!important;letter-spacing:.04em!important;line-height:1.25!important}
 </style>
 <script>(function(){
-function cur(){try{var v=localStorage.getItem('zw.lang');return v==='en'?'en':'zh'}catch(e){return 'zh'}}
+function cur(){try{var v=localStorage.getItem('zw.lang');return v==='zh'?'zh':'en'}catch(e){return 'en'}}
 function paint(){var en=cur()==='en';[].forEach.call(document.querySelectorAll('.zw-lang button'),function(x){x.classList.toggle('on',(/EN/i.test(x.textContent))===en)})}
 window.addEventListener('storage',function(e){if(e.key==='zw.lang')paint()});
 function mount(){var ml=document.querySelector('header .ml-auto');if(!ml)return false;
@@ -425,7 +431,7 @@ document.addEventListener('click',function(e){
 
 <!-- ZW-THEME4: 四主题切换（宫墙/素宣/乌金/霁蓝，与习字台一致） -->
 <script>(function(){
-var TH=[['xuan','素宣','Xuan paper','#f6f1e4','#b3362b'],['palace','宫墙','Palace','#8a231d','#e8bd52'],['ink','乌金','Gold ink','#1a1714','#c9a45c'],['indigo','霁蓝','Indigo','#17224a','#d6b46c']];
+var TH=[['xuan','素宣','Xuan paper','#f6f1e4','#b3362b'],['palace','宫墙','Palace','#8a231d','#e8bd52'],['ink','乌金','Gold ink','#1a1714','#c9a45c'],['indigo','霁蓝','Indigo','#2b5ea7','#8fb3e8']];
 function valid(t){return TH.some(function(x){return x[0]===t})}
 function cur(){try{var t=JSON.parse(localStorage.getItem('zw.theme3')||'null')||localStorage.getItem('zw.home.theme')||'xuan';return valid(t)?t:'xuan'}catch(e){return 'xuan'}}
 function persist(t){try{localStorage.setItem('zw.home.theme',t);localStorage.setItem('zw.theme3',JSON.stringify(t));var o=JSON.parse(localStorage.getItem('zhongwen-palace-v1')||'{}');o.theme=t;localStorage.setItem('zhongwen-palace-v1',JSON.stringify(o))}catch(e){}}
@@ -664,19 +670,7 @@ header .ml-auto .zw-lang button+button::after{content:"EN"}
 header .ml-auto #zwUserBtnH{position:relative;width:30px;height:30px;border-radius:6px;padding:0;font-size:14px;flex:none;overflow:hidden;border:1px solid var(--line-strong,#c89b4080);background:transparent;box-shadow:none;opacity:.75;transition:opacity .15s,border-color .15s}
 header .ml-auto #zwUserBtnH:hover{opacity:1;border-color:var(--gold,#c9a45c)}
 header .ml-auto #zwUserBtnH svg{width:17px;height:17px}
-header .ml-auto #zwUserBtnH img{width:17px;height:17px}
-/* 乌金/霁蓝：用户图标与相邻社交图标同色（采集 currentColor = 社交 SVG 的 color:inherit） */
-html[data-theme="ink"] header .ml-auto #zwUserBtnH img,
-html[data-theme="indigo"] header .ml-auto #zwUserBtnH img{
-  width:17px!important;
-  height:0!important;
-  padding:17px 0 0!important;
-  box-sizing:content-box!important;
-  overflow:hidden;
-  background-color:currentColor;
-  -webkit-mask:url("pro/user.png") no-repeat center/contain;
-  mask:url("pro/user.png") no-repeat center/contain;
-}
+
 
 header .ml-auto button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (min-width:1024px){header .ml-auto button[aria-label="Play the music"],header .ml-auto button[aria-label="Pause the music"]{display:none!important}}
@@ -741,13 +735,11 @@ html.zw-op-en .zw-jr-sh .sg{display:none}
 "use strict";
 var LS=function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 var SV=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-var curLang=function(){try{return localStorage.getItem('zw.lang')==='en'?'en':'zh'}catch(e){return 'zh'}};
+var curLang=function(){try{return localStorage.getItem('zw.lang')==='zh'?'zh':'en'}catch(e){return 'en'}};
 function syncOpLang(){var L=curLang();document.documentElement.classList.toggle('zw-op-en',L==='en');return L}
 var en=function(){try{var v=localStorage.getItem('zw.lang');if(v==='en')return true;if(v==='zh')return false}catch(e){}return document.documentElement.classList.contains('zw-op-en')};
 var T=function(k,z,e2){return en()?(e2||z):k};
-function sha256(ascii){function rightRotate(value,amount){return(value>>>amount)|(value<<(32-amount))}var mathPow=Math.pow;var result='';var words=[],asciiBitLength=ascii.length*8;var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];var primeCounter=k.length,isComposite={};for(var candidate=2;primeCounter<64;candidate++){if(!isComposite[candidate]){for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;hash[primeCounter]=(mathPow(candidate,0.5)*4294967296)|0;k[primeCounter++]=(mathPow(candidate,1/3)*4294967296)|0;}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(var i=0;i<ascii.length;i++){var j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8;}words[words.length]=(asciiBitLength/4294967296)|0;words[words.length]=asciiBitLength;for(var j=0;j<words.length;){var w=words.slice(j,j+=16),oldHash=hash;hash=hash.slice(0,8);for(var i=0;i<64;i++){var w15=w[i-15],w2=w[i-2];var a=hash[0],e=hash[4];var temp1=hash[7]+(rightRotate(e,6)^rightRotate(e,11)^rightRotate(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rightRotate(w15,7)^rightRotate(w15,18)^(w15>>>3))+w[i-7]+(rightRotate(w2,17)^rightRotate(w2,19)^(w2>>>10)))|0);var temp2=(rightRotate(a,2)^rightRotate(a,13)^rightRotate(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(temp1+temp2)|0].concat(hash);hash[4]=(hash[4]+temp1)|0;}for(var i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;}for(var i=0;i<8;i++){for(var j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16);}}return result;}
-function hashPw(s){return 's256:'+sha256(unescape(encodeURIComponent(String(s))))}
-function hashPwDjb2(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+function hashPw(s){var h=5381;s=String(s);for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
 var W=LS('zw.wallet',{bal:0,log:[],tier:{},all:false,shared:[],vouchers:[]});
 function saveW(){SV('zw.wallet',W)}
 window.zwCoin=function(amt,src,note){amt=Math.round(amt||0);if(!amt)return 0;
@@ -759,17 +751,17 @@ window.zwCoin=function(amt,src,note){amt=Math.round(amt||0);if(!amt)return 0;
  * 加人/删人只改这一个数组，部署即生效。 */
 var ZW_VIP=['zhouleo1979@gmail.com'];
 function zwVip(){try{if(window.__zwServerSession&&window.__zwServerSession.vip)return true;if(localStorage.getItem('zw.vip')==='1')return true}catch(e){}return false}
+function zwRedeemSig(amt){return hashPw('zwrdm.'+amt+'.cyrabits-2026').replace(/^h/,'').slice(0,4).toUpperCase()}
 window.zwRedeem=function(raw){var code=String(raw||'').trim();if(!code)return 'empty';
  var key=code.toLowerCase().replace(/\s+/g,'');
  if(ZW_VIP.indexOf(key)>=0){try{localStorage.setItem('zw.vip','1')}catch(e){}return 'vip'}
- var c=code.toUpperCase().replace(/\s+/g,'');
- if(!/^ZW-\d{1,6}-[0-9A-F]{8}$/.test(c))return 'bad';
+ var c=code.toUpperCase().replace(/\s+/g,''),m=/^ZW-(\d{1,6})-([0-9A-Z]{4})$/.exec(c);
+ if(!m)return 'bad';
+ var amt=+m[1];if(amt<1||amt>1000000)return 'bad';
+ if(m[2]!==zwRedeemSig(amt))return 'bad';
  W.vouchers=W.vouchers||[];
  if(W.vouchers.indexOf(c)>=0)return 'used';
- return fetch('/api/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c}),credentials:'same-origin'})
-  .then(function(r){return r.json().catch(function(){return{}})})
-  .then(function(j){if(j&&j.ok){W.vouchers.push(c);saveW();window.zwCoin(j.amt||0,'voucher',c);return 'ok'}return j&&j.err==='used'?'used':'err'})
-  .catch(function(){return'err'})};
+ W.vouchers.push(c);saveW();window.zwCoin(amt,'voucher',c);return 'ok'};
 function coinTxt(){return zwVip()?'♾️':W.bal.toLocaleString()}
 function coinPop(amt){if(!amt)return;var d=document.createElement('div');d.className='zw-coinpop';
  d.textContent=(amt>0?'+':'−')+Math.abs(amt).toLocaleString()+' '+T('铜钱','Coins','Coins');
@@ -857,7 +849,7 @@ function closeM(id){var m=document.getElementById(id);if(!m)return;var ret=m.__z
 var authStep='id',authId='';
 function avatarOf(u){var a=(u&&u.avatar)||'';if(/^[A-Za-z0-9]$/.test(a))return '<img src="pro/user.png" style="width:100%;height:100%;object-fit:contain">';return escH(a||'学')}
 function openAuth(){authStep='id';authId='';renderAuth();if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#login')}
-function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el)prev[id]=el.value});var lg=curLang();
+function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAPw2','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el)prev[id]=el.value});var lg=curLang();
  var m=mkModal('zwAuthM',
  '<div class="zw-uform"><button type="button" class="x" data-x="1" aria-label="'+T('关闭','Close','Close')+'" style="position:absolute;top:10px;right:12px;border:0;background:none;font-size:20px;cursor:pointer;opacity:.6">'+ix('x')+'</button>'+
  (authStep==='id'?'<h3>'+T('中文生活','Zhong Wen','Zhong Wen')+'</h3>':
@@ -877,20 +869,25 @@ function renderAuth(){syncOpLang();var prev={};['zwAId','zwAPw','zwAName'].forEa
  }else if(authStep==='pw'){
   body.innerHTML='<label class="zw-ufield"><span>'+T('密码','Password','Password')+'</span><input id="zwAPw" type="password" maxlength="60" autocomplete="current-password"></label>'+
   '<button class="zw-ubtn2" id="zwASubmit">'+T('登录','Log in','Log in')+'</button>'+
-  '<div class="zw-uswitch"><a data-back="1">'+T('换一个邮箱或用户名','Use a different email or username','Use a different email or username')+'</a></div>';
+  '<div class="zw-uswitch"><a data-back="1">'+T('换一个邮箱或用户名','Use a different email or username','Use a different email or username')+'</a></div>'+
+  '<div class="zw-uswitch"><a data-forgot="1">'+T('忘记密码？','Forgot password?','Forgot password?')+'</a></div>'+
+  '<p class="zw-note" id="zwForgotNote" hidden>'+T('密码重置需要邮件验证，后端正在建设中；如需帮助请写信给 zhouleo1979@gmail.com。','Password reset needs email verification, which is still being built; for help, write to zhouleo1979@gmail.com.','Password reset needs email verification, which is still being built; for help, write to zhouleo1979@gmail.com.')+'</p>';
   body.querySelector('#zwASubmit').onclick=authPwSubmit;
   body.querySelector('[data-back]').onclick=function(){authStep='id';renderAuth()};
+  body.querySelector('[data-forgot]').onclick=function(){var n=document.getElementById('zwForgotNote');if(n)n.hidden=false};
  }else{
-  var sug=authId.indexOf('@')<0?authId:authId.split('@')[0];
-  body.innerHTML='<label class="zw-ufield"><span>'+T('昵称','Nickname','Nickname')+'</span><input id="zwAName" maxlength="20" value="'+escH(sug)+'" placeholder="'+T('给自己起个名字','Pick a name','Pick a name')+'"></label>'+
+  body.innerHTML='<label class="zw-ufield"><span>'+T('昵称','Nickname','Nickname')+'</span><input id="zwAName" maxlength="20" placeholder="'+T('给自己起个名字','Pick a name','Pick a name')+'"></label>'+
+  '<p class="zw-note">'+T('昵称会公开显示，请自己起一个。','Your nickname is shown publicly. Pick your own.','Your nickname is shown publicly. Pick your own.')+'</p>'+
   '<label class="zw-ufield"><span>'+T('密码','Password','Password')+'</span><input id="zwAPw" type="password" maxlength="60" autocomplete="new-password"></label>'+
+  '<label class="zw-ufield"><span>'+T('确认密码','Confirm password','Confirm password')+'</span><input id="zwAPw2" type="password" maxlength="60" autocomplete="new-password"></label>'+
+  '<p class="zw-note">'+T('密码至少 8 位。','Password needs at least 8 characters.','Password needs at least 8 characters.')+'</p>'+
   '<button class="zw-ubtn2" id="zwASubmit">'+T('创建账号','Create account','Create account')+'</button>'+
   '<div class="zw-uswitch"><a data-back="1">'+T('返回','Back','Back')+'</a></div>';
   body.querySelector('#zwASubmit').onclick=authRegSubmit;
   body.querySelector('[data-back]').onclick=function(){authStep='id';renderAuth()};
  }
  m.querySelectorAll('.zw-lang button').forEach(function(btn){btn.onclick=function(){setLang(/EN/i.test(btn.textContent)?'en':'zh')}});
- ['zwAId','zwAPw','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el&&prev[id]!=null)el.value=prev[id]});
+ ['zwAId','zwAPw','zwAPw2','zwAName'].forEach(function(id){var el=document.getElementById(id);if(el&&prev[id]!=null)el.value=prev[id]});
  m.classList.remove('hidden')}
 function authIdNext(){authId=((document.getElementById('zwAId')||{}).value||'').trim();
  if(!authId){alert(T('请输入邮箱或用户名','Enter your email or username','Enter your email or username'));return}
@@ -900,11 +897,12 @@ function authIdNext(){authId=((document.getElementById('zwAId')||{}).value||'').
  renderAuth()}
 function authPwSubmit(){var pw=(document.getElementById('zwAPw')||{}).value||'',u=getU();
  if(!u||!u.pw||!pwMatches(pw,u.pw)){alert(T('密码不正确','Incorrect password','Incorrect password'));return}
- if(String(u.pw).slice(0,5)!=='s256:'){u.pw=hashPw(pw);setU(u)}
  afterLogin(T('欢迎回来， ','Welcome back, ','Welcome back, ')+u.nick)}
 function authRegSubmit(){var nick=((document.getElementById('zwAName')||{}).value||'').trim(),pw=(document.getElementById('zwAPw')||{}).value||'';
  if(!nick){alert(T('请填写昵称','Please enter your nickname','Please enter your nickname'));return}
  if(pw.length<8){alert(T('密码至少 8 位','Password needs at least 8 characters','Password needs at least 8 characters'));return}
+ var pw2=(document.getElementById('zwAPw2')||{}).value||'';
+ if(pw!==pw2){alert(T('两次输入的密码不一致','The two passwords do not match','The two passwords do not match'));return}
  var email=authId.indexOf('@')>=0?authId:'',user=nick.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||'learner';
  if(!email&&authId)user=authId.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20)||user;
  var u={nick:nick.slice(0,20),user:user,email:email,avatar:'学',pw:hashPw(pw),since:Date.now(),via:'password'};
@@ -996,7 +994,7 @@ function sheetCoinTxt(){try{if(typeof coinTxt==='function')return coinTxt();if(t
 function formatJoinDate(ts){var d=new Date(ts||Date.now());if(isNaN(d.getTime()))return '—';var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return en()?(mon[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()):(d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日')}
 function sheetStatus(el,msg,kind){if(!el)return;el.textContent=msg||'';el.classList.toggle('is-error',kind==='error');el.classList.toggle('is-success',kind==='success')}
 function sheetSeal(ch){return en()?'':'<span class="sg">'+ch+'</span>'}
-function pwMatches(input,stored){if(!stored)return false;if(stored===input)return true;if(String(stored).slice(0,5)==='s256:')return stored===hashPw(input);var h=hashPwDjb2(input);return stored===h||stored===h.slice(1)}
+function pwMatches(input,stored){if(!stored)return false;if(stored===input)return true;var h=hashPw(input);return stored===h||stored===h.slice(1)}
 function exportProgressFile(){try{var o={},ks=['zw-progress-local','zw.pos','zw.bests','zw.tier','zhongwen-palace-v1','zw.wallet','zw.credits','zw.joy','zw.lang','zw.chatName'];ks.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null){try{o[k]=JSON.parse(v)}catch(_){o[k]=v}}}catch(_){}});var txt=JSON.stringify(o,null,1);var blob=new Blob([txt],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zhongwen-progress.json';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(_){}a.remove()},400)}catch(_){}}
 function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#settings');var u=getU();if(!u){openAuth();return}
  var shared=hasShared();
@@ -1008,13 +1006,15 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
  var speed=(function(){try{var b2=JSON.parse(localStorage.getItem('zw.bests')||'{}');return b2.cpm?Math.round(b2.cpm):0}catch(e){return 0}})();
  var speedTxt=speed?speed+(en()?' CPM':' 字/分'):'—';
  var themeNow=document.documentElement.dataset.theme||'xuan';
- var themeOpts=[['xuan',T('素宣','Xuan paper','Xuan paper'),'#f6f1e4','#b3362b'],['palace',T('宫墙','Palace','Palace'),'#8a231d','#e8bd52'],['ink',T('乌金','Gold ink','Gold ink'),'#1a1714','#c9a45c'],['indigo',T('霁蓝','Indigo','Indigo'),'#17224a','#d6b46c']];
+ var themeOpts=[['xuan',T('素宣','Xuan paper','Xuan paper'),'#f6f1e4','#b3362b'],['palace',T('宫墙','Palace','Palace'),'#8a231d','#e8bd52'],['ink',T('乌金','Gold ink','Gold ink'),'#1a1714','#c9a45c'],['indigo',T('霁蓝','Indigo','Indigo'),'#2b5ea7','#8fb3e8']];
  var themeHtml=themeOpts.map(function(t){var on=t[0]===themeNow;return '<button type="button" class="zw-theme-choice'+(on?' on':'')+'" data-theme-choice="'+t[0]+'" role="radio" aria-checked="'+(on?'true':'false')+'"><span class="zw-theme-swatch" style="--sw1:'+t[2]+';--sw2:'+t[3]+'"></span><span>'+t[1]+'</span></button>'}).join('');
  var av=(u&&u.photo)?'<img src="'+escH(u.photo)+'" style="width:100%;height:100%;object-fit:cover">':avatarOf(u);
  var hasPw=!!u.pw;
  var securityBody='<form id="zwSProfForm" class="zw-form" novalidate>'+
   (hasPw?'<label class="zw-lbl" for="zwSPw0">'+T('当前密码','Current password','Current password')+'</label><input id="zwSPw0" type="password" class="zw-inp" autocomplete="current-password" aria-describedby="zwSPw0Error"><p class="zw-field-error" id="zwSPw0Error" hidden></p>':'')+
   '<label class="zw-lbl" for="zwSPw1">'+T('新密码','New password','New password')+'</label><input id="zwSPw1" type="password" class="zw-inp" autocomplete="new-password" aria-describedby="zwSPw1Error"><p class="zw-field-error" id="zwSPw1Error" hidden></p>'+
+  '<label class="zw-lbl" for="zwSPw2">'+T('确认新密码','Confirm new password','Confirm new password')+'</label><input id="zwSPw2" type="password" class="zw-inp" autocomplete="new-password" aria-describedby="zwSPw2Error"><p class="zw-field-error" id="zwSPw2Error" hidden></p>'+
+  '<p class="zw-note">'+T('新密码至少 8 位。','New password needs at least 8 characters.','New password needs at least 8 characters.')+'</p>'+
   '<button type="submit" class="zw-ubtn2" id="zwSProf">'+T(hasPw?'保存更改':'设置密码',hasPw?'Save changes':'Set password',hasPw?'Save changes':'Set password')+'</button>'+
   '<div id="zwSStatus" class="zw-form-status" role="status" aria-live="polite"></div></form>';
  var m=mkModal('zwSetM',
@@ -1032,7 +1032,7 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
   '<div class="zw-editav-actions"><button type="button" class="zw-ubtn2 ghost" id="zwEditAvCancel">'+T('取消','Cancel','Cancel')+'</button><button type="submit" class="zw-ubtn2" id="zwEditAvDone">'+T('保存更改','Save changes','Save changes')+'</button></div>'+
   '<div id="zwAvatarStatus" class="zw-form-status" role="status" aria-live="polite"></div></form></div>'+
   '<div class="zw-jr zw-desk">'+
-  '<section class="zw-settings-section" aria-labelledby="zwProgressTitle"><div class="zw-section-head"><h4 id="zwProgressTitle">'+T('学习进度','Your progress','Your progress')+'</h4><span class="zw-section-note">'+T('保存在此设备','Saved on this device','Saved on this device')+'</span></div>'+
+  '<section class="zw-settings-section" aria-labelledby="zwProgressTitle"><div class="zw-section-head"><h4 id="zwProgressTitle">'+T('学习进度','Your progress','Your progress')+'</h4><span class="zw-section-note">'+T('仅保存在此浏览器','Saved in this browser only','Saved in this browser only')+'</span></div>'+
   '<div class="zw-desk-stats">'+
   '<div class="zw-dstat"><span class="k">'+T('称号','Title','Title')+'</span><span class="v">'+rankTxt+'</span></div>'+
   '<div class="zw-dstat"><span class="k">'+T('完成卷目','Levels','Levels')+'</span><span class="v">'+tiers+'/4</span></div>'+
@@ -1068,13 +1068,14 @@ function openSettings(){syncOpLang();if(!isLogin()){openAuth();return}if(history
  m.querySelectorAll('.zw-pack button').forEach(function(b){b.onclick=function(){window.zwDonate(+b.dataset.p)}});
  var tipForm=m.querySelector('#zwSTipForm'),tipStatus=m.querySelector('#zwTipStatus');if(tipForm)tipForm.onsubmit=function(e){e.preventDefault();var input=m.querySelector('#zwSTipAmount'),v=input?Number(input.value):0;if(!isFinite(v)||v<=0){sheetStatus(tipStatus,T('请输入有效的美元金额','Enter a valid amount in USD','Enter a valid amount in USD'),'error');if(input)input.focus();return}sheetStatus(tipStatus,T('正在打开安全收银…','Opening secure checkout…','Opening secure checkout…'),'success');window.zwDonate(v)};
  var redeemForm=m.querySelector('#zwSRedeemForm'),rd=m.querySelector('#zwSRedeemBtn'),redeemStatus=m.querySelector('#zwRedeemStatus');if(redeemForm&&rd)redeemForm.onsubmit=function(e){e.preventDefault();var input=m.querySelector('#zwSRedeem'),v=input?(input.value||'').trim():'';if(!v){sheetStatus(redeemStatus,T('请输入兑换码或 VIP 邮箱','Enter a code or VIP email','Enter a code or VIP email'),'error');if(input)input.focus();return}rd.disabled=true;var old=rd.textContent;rd.textContent=T('兑换中…','Redeeming…','Redeeming…');sheetStatus(redeemStatus,'');
-  Promise.resolve().then(function(){return window.zwRedeem(v)}).then(function(r){if(r==='vip'){sheetStatus(redeemStatus,T('VIP 已激活 · 铜钱 ♾️','VIP activated · coins ♾️','VIP activated · coins ♾️'),'success')}else if(r==='ok'){if(input)input.value='';sheetStatus(redeemStatus,T('兑换成功','Code redeemed','Code redeemed'),'success')}else{sheetStatus(redeemStatus,r==='used'?T('该码已兑换','Code already used','Code already used'):r==='empty'?T('请输入兑换码','Enter a code','Enter a code'):r==='err'?T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'):T('兑换码无效','Invalid code','Invalid code'),'error')}var cc=m.querySelectorAll('.zw-coinnum');cc.forEach(function(x){x.textContent=sheetCoinTxt()});paintCoinLog(m)}).catch(function(err){sheetStatus(redeemStatus,T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'),'error')}).then(function(){rd.disabled=false;rd.textContent=old})};
+  Promise.resolve().then(function(){return window.zwRedeem(v)}).then(function(r){if(r==='vip'){sheetStatus(redeemStatus,T('VIP 已激活 · 铜钱 ♾️','VIP activated · coins ♾️','VIP activated · coins ♾️'),'success')}else if(r==='ok'){if(input)input.value='';sheetStatus(redeemStatus,T('兑换成功','Code redeemed','Code redeemed'),'success')}else{sheetStatus(redeemStatus,r==='used'?T('该码已兑换','Code already used','Code already used'):r==='empty'?T('请输入兑换码','Enter a code','Enter a code'):T('兑换码无效','Invalid code','Invalid code'),'error')}var cc=m.querySelectorAll('.zw-coinnum');cc.forEach(function(x){x.textContent=sheetCoinTxt()});paintCoinLog(m)}).catch(function(err){sheetStatus(redeemStatus,T('兑换暂时不可用，请稍后重试','Redemption is unavailable right now. Please try again.','Redemption is unavailable right now. Please try again.'),'error')}).then(function(){rd.disabled=false;rd.textContent=old})};
  function setFieldError(id,msg){var el=m.querySelector('#'+id),input=m.querySelector('#'+id.replace(/Error$/,''));if(el){el.textContent=msg||'';el.hidden=!msg}if(input)input.setAttribute('aria-invalid',msg?'true':'false')}
- var pf=m.querySelector('#zwSProfForm');if(pf)pf.onsubmit=function(e){e.preventDefault();var p0el=m.querySelector('#zwSPw0'),p1el=m.querySelector('#zwSPw1'),p0=p0el?p0el.value:'',p1=p1el?p1el.value:'',status=m.querySelector('#zwSStatus');setFieldError('zwSPw0Error','');setFieldError('zwSPw1Error','');sheetStatus(status,'');
+ var pf=m.querySelector('#zwSProfForm');if(pf)pf.onsubmit=function(e){e.preventDefault();var p0el=m.querySelector('#zwSPw0'),p1el=m.querySelector('#zwSPw1'),p2el=m.querySelector('#zwSPw2'),p0=p0el?p0el.value:'',p1=p1el?p1el.value:'',p2=p2el?p2el.value:'',status=m.querySelector('#zwSStatus');setFieldError('zwSPw0Error','');setFieldError('zwSPw1Error','');setFieldError('zwSPw2Error','');sheetStatus(status,'');
   if(hasPw){if(!p0||!p1){sheetStatus(status,T('请同时填写当前密码和新密码','Enter both current and new password','Enter both current and new password'),'error');return}if(!pwMatches(p0,u.pw)){setFieldError('zwSPw0Error',T('原密码不正确','Current password incorrect','Current password incorrect'));p0el.focus();return}}
   else if(!p1){sheetStatus(status,T('请输入新密码','Enter a new password','Enter a new password'),'error');p1el.focus();return}
   if(p1.length<8){setFieldError('zwSPw1Error',T('新密码至少 8 位','New password needs 8+ characters','New password needs 8+ characters'));p1el.focus();return}
-  u.pw=hashPw(p1);setU(u);if(p0el)p0el.value='';if(p1el)p1el.value='';sheetStatus(status,T(hasPw?'密码已更新':'密码已设置',hasPw?'Password updated':'Password set',hasPw?'Password updated':'Password set'),'success');
+  if(p1!==p2){setFieldError('zwSPw2Error',T('两次输入的新密码不一致','The new passwords do not match','The new passwords do not match'));p2el.focus();return}
+  u.pw=hashPw(p1);setU(u);if(p0el)p0el.value='';if(p1el)p1el.value='';if(p2el)p2el.value='';sheetStatus(status,T(hasPw?'密码已更新':'密码已设置',hasPw?'Password updated':'Password set',hasPw?'Password updated':'Password set'),'success');
   if(!hasPw){hasPw=true;setTimeout(function(){if(!m.classList.contains('hidden'))openSettings()},700)}};
  var sf=m.querySelector('#zwSFile');if(sf)sf.onchange=function(){var f=sf.files&&sf.files[0];if(!f)return;if(!/^image\/(jpeg|png)$/.test(f.type)){sheetStatus(avatarStatus,T('请选择 JPG 或 PNG 图片','Choose a JPG or PNG image','Choose a JPG or PNG image'),'error');return}if(f.size>1024*1024){sheetStatus(avatarStatus,T('图片需小于 1MB','Image must be under 1MB','Image must be under 1MB'),'error');return}
   var rdr=new FileReader();rdr.onerror=function(){sheetStatus(avatarStatus,T('图片读取失败，请重试','Could not read the image. Please try again.','Could not read the image. Please try again.'),'error')};rdr.onload=function(){var img=new Image();img.onerror=function(){sheetStatus(avatarStatus,T('图片格式无效','Invalid image format','Invalid image format'),'error')};img.onload=function(){var c=document.createElement('canvas'),S=160;c.width=c.height=S;var g=c.getContext('2d'),mm=Math.min(img.width,img.height);g.drawImage(img,(img.width-mm)/2,(img.height-mm)/2,mm,mm,0,0,S,S);u.photo=c.toDataURL('image/jpeg',.85);setU(u);var a1=m.querySelector('#zwSAv');if(a1)a1.innerHTML='<img src="'+escH(u.photo)+'" style="width:100%;height:100%;object-fit:cover">';try{if(typeof renderUserBtn==='function')renderUserBtn()}catch(e){}sheetStatus(avatarStatus,T('头像已更新','Photo updated','Photo updated'),'success')};img.src=rdr.result};rdr.readAsDataURL(f)};
@@ -1098,7 +1099,8 @@ function renderUserBtn(){var u=getU(),sig=(u&&u.nick)||'';
  var b=document.createElement('button');b.type='button';b.id='zwUserBtnH';b.className='zw-ubtn icon-btn';
  b.title=isLogin()?(u.nick+' · '+T('账户','Account','Account')):T('登录','Sign in','Sign in');
  b.setAttribute('aria-label',isLogin()?T('我的账户','My account','My account'):T('登录','Sign in','Sign in'));
- b.innerHTML='<img src="pro/user.png" alt="" style="width:17px;height:17px;display:block">';
+ /* ZW-FIX2-HEADER3 只留头像图标：不再设文字态宽样式，title/aria-label 保留 */
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;display:block;stroke-width:2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>'; /* ZW-FIX2-HEADER3 头像图标-only，可见文字删掉 */ /* ZW-USER-ICON 2026-12-03: Lucide user outline, currentColor (homepage) */
  b.onclick=function(){openSettings()};
  var soc=themes&&themes.parentElement.querySelector('.zw-social');
  if(soc)soc.parentElement.insertBefore(b,soc.nextSibling);else if(themes)themes.parentElement.insertBefore(b,themes.nextSibling);else if(gear)host.insertBefore(b,gear);else host.appendChild(b);return true}
@@ -1507,21 +1509,24 @@ section:has(#zw-pro-demo){scroll-margin-top:96px}
 #titles ol{gap:14px!important}
 #titles ol li{border-radius:10px!important;box-shadow:0 16px 30px -26px rgba(0,0,0,.8);transition:transform .2s var(--zw-ease),border-color .2s var(--zw-ease),background-color .2s var(--zw-ease)}
 #titles ol li:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 68%,transparent)!important}
+/* ZW-RANK-SEP 2026-12-04：速度与准确率之间加分隔符——"8 wpm" 与 "80% accurate" 原先上下紧贴、无分隔 */
+#titles ol li p span.block{margin-top:2px}
+#titles ol li p span.block::before{content:"· "}
 #advisers{scroll-margin-top:96px}
 #advisers [class*="select-none"]{scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:8px}
 #advisers article{scroll-snap-align:start;background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--paper) 78%,transparent));transition:background .2s var(--zw-ease)}
 #advisers article:hover{background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 100%,transparent),color-mix(in srgb,var(--gold) 7%,var(--paper)))}
 #advisers .btn{max-width:100%;white-space:normal;text-align:left}
 footer{border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}
-footer a{text-underline-offset:3px}
+footer a{text-underline-offset:3px}/* ZW-FIX2 页脚外链与“来信”同色：X/YouTube/Github 原无金色字码，继承浅色 #d9d0c0 */footer a[href*="x.com"],footer a[href*="youtube.com"],footer a[href*="github.com"]{color:#d9b262}
 .zw-um{backdrop-filter:blur(8px)}
 @media(max-width:1279px){header .ml-auto .zw-social a:not(:last-child){display:none}}
 @media(max-width:900px){header>div{height:72px!important;min-height:72px!important}}
 @media(max-width:639px){
- header>div{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;height:auto!important;min-height:0!important;padding:8px 16px 6px!important;gap:2px 8px!important}
- header>div>a:first-child{grid-column:1/3;grid-row:1;min-height:44px}
+ header>div{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;height:auto!important;min-height:0!important;padding:8px 16px 6px!important;gap:6px 8px!important}
+ header>div>a:first-child{grid-column:1/-1;grid-row:1;min-height:44px}
  header .ml-auto{display:contents!important}
- header .ml-auto #zwUserBtnH{grid-column:3;grid-row:1;justify-self:end}
+ header .ml-auto #zwUserBtnH{grid-column:4;grid-row:2;justify-self:end}/* ZW-FIX2-HEADER2/3 登录落到语言同一行靠右：[中|EN][头像图标] 同高同行，右缘齐页边距 */header .ml-auto #zwUserBtnH{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important}/* ZW-FIX2-HEADER3 只留头像图标 44x44 */header .ml-auto #zwUserBtnH>span{display:none!important}
  header .ml-auto>.icon-btn[aria-label="Play the music"],header .ml-auto>.icon-btn[aria-label="Pause the music"]{grid-column:1;grid-row:2;justify-self:start}
  header .ml-auto .zw-themes{grid-column:2;grid-row:2;justify-self:center}
  header .ml-auto .zw-lang{grid-column:3;grid-row:2;justify-self:end}
@@ -1542,7 +1547,7 @@ footer a{text-underline-offset:3px}
 <script>
 /* ZW-I18N: bilingual text patch layer — replaces text nodes/attrs only, reversible */
 (function(){
-var ZH={"Skip to the writing desk": "跳到习字台", "begin typing": "开始输入", "Play the music": "播放音乐", "Pause the music": "暂停音乐", "Chinese typing for the curious · no keyboard set-up": "写给好奇者的中文输入 · 无需中文键盘", "Learn to type Chinese in the halls of the Forbidden City.": "在紫禁城中，学会打出中文。", "— and the characters": "——汉字", "write themselves. Each one arrives with its pinyin, its meaning, its voice, and a note on where it came from.": "便自己写出来。每个字都带着拼音、释义、读音，和它的来历。", "Start": "开始", "Here": "从这里", "Example: typing the letters g u g o n g produces the characters 故宫, the Forbidden City.": "示例：敲入字母 g u g o n g，便得到汉字「故宫」——紫禁城。", "you type": "你输入", "it writes": "它写下", "Candidates appear here as you type": "输入拼音，候选字会出现在这里", "Characters": "", "Words": "", "Classics": "", "cards ·": "张 ·", "Single characters and the pictures inside them": "单字，以及字里藏的图画", "Palace treasures and everyday phrases": "宫廷珍宝与日常词语", "Lines of poetry, calligraphy and scripture": "诗词、书法与经卷", "The writing desk": "动手写一写", "Read the pinyin above each character and type those letters on any keyboard. The built-in input method finds the character and sets it down for you.": "看着每个字上方的拼音，在任何键盘上敲出那些字母。自带输入法会找到汉字，把它请到纸上。", "Titles of the brush": "金榜题名", "For thirteen centuries China chose its officials by written examination. Your speed and accuracy are read against that ladder — from a newcomer at the gate to Grand Secretary of the Wenyuan Pavilion, the imperial library.": "十三个世纪里，中国以笔试选拔官员。你的速度与准确，会被放在这架梯子上衡量——从初入门墙的童生，一直到文渊阁大学士，帝国的文渊。", "Speed": "速度", "wpm": "字/分", "Accuracy": "准确率", "Young candidate, admitted to sit the examinations": "初入仕途的年轻考生", "Cultivated talent — passed at county level": "秀才——县试及格", "Recommended man — passed at provincial level": "举人——乡试及格", "Presented scholar — passed in the capital": "进士——会试及格", "Member of the imperial academy of letters": "翰林院成员", "The highest scholar-official at court": "朝中最高的文臣", "Speed counts five correct keystrokes as one word, the usual typing measure; pauses longer than two seconds are treated as reading and left out. Titles, once conferred, are kept on this device.": "速度按五个正确击键计一字词，与通常打字计量相同；停顿超过两秒视为阅读，不计入。称号一经授予，便保存在本机。", "The advisory circle": "翰林雅集", "Four ways of looking at a character — a Palace Museum researcher, a thangka collector, a calligrapher and a master of ink painting — unrolled as a handscroll, with one character to study each day.": "四种看待汉字的眼光——故宫研究员、唐卡收藏家、书法家与国画大师——如手卷般徐徐展开，每天认一字。", "Words from the advisers. Unroll to the right.": "名家的话。向右徐徐展开。", "A character a day": "一日一字", "middle; centre": "中央；中心", "Shown in clerical script; as printed it is": "此处作隶书；楷体写作", "A banner pole planted through the centre of a space. 中国, the Middle Country, is China.": "一根旗杆插在空间正中。「中国」，即中央之国。", "Practise": "去练一练", "at the desk": "在习字台", "Palace Museum researcher": "", "Court history and objects": "", "Thangka collector": "", "Tibetan Buddhist painting": "", "A thangka is coloured with ground stone and does not fade; a character is built on its strokes and does not lose them. Go slowly — that is how you begin to see.": "唐卡以矿石为色，历久不褪；汉字以笔画为骨，万变不离。慢一点，才看得见。", "Calligrapher": "", "Clerical and regular script": "", "First seek balance, then pursue daring — so the old treatise on calligraphy teaches. The keyboard is no different: accuracy first, speed after.": "先求平正，后追险绝——这是古代书论的教诲。键盘也一样：先准，再快。", "Master of ink painting": "", "Blue-green landscape": "", "The blank silk is not empty; it is where the landscape breathes. A language is the same: meaning arrives in the pauses.": "留白不是空，是山水呼吸的地方。语言也一样：停顿之处，意思才生。", "The scroll ends here. The characters are waiting at the desk.": "卷终请赏字。汉字正在案上等你。", "Back to the desk": "回到习字台", "A place to learn the Chinese keyboard slowly, one character at a time, in good company.": "一个慢慢学中文键盘的地方，一次一字，好伙伴相伴。", "Walk the halls": "游历殿宇", "Back to the gate": "回到宫门", "Colophon": "跋", "The homepage title is set in 朝华标题 B. Practice text is set in Noto Serif SC, English in Cormorant Garamond, and tone-marked pinyin in Merriweather.": "首页标题使用朝华标题 B。练习文本用 Noto Serif SC，英文用 Cormorant Garamond，带声调拼音用 Merriweather。", "The landscape at the top of the page is a new illustration in the blue-green manner, made for this site. It is not an object from any museum collection. The design is by Shuimo Studio.": "页首山水是本站新绘的青绿山水，并非任何博物馆藏品。设计由 Shuimo Studio 完成。", "All speech is from Azure.": "全部语音由 Azure 提供。", "Every character, like every object in the collection, has a provenance. Learn to read 宫 and you have already pushed open the first gate.": "一字一器，皆有来处。认得「宫」字，便已推开了第一道门。", "Type the sounds you see —": "照见读音，敲下字母——", "Newcomer at the Gate": "", "Hanlin Academician": "", "Grand Secretary of the Wenyuan Pavilion": "", "A first glimpse through the doorway": "门墙前的第一眼", "Where everyone begins": "人人起步之处", "WALK THE HALLS": "游历殿宇", "COLOPHON": "跋"}, EN={"字 / min": "chars / min"}, SC=[["h2", "习字台", "习字台", "The Writing Desk"], ["h2", "雅号", "雅号", "Titles of the Brush"], ["h2", "名家长廊", "名家长廊", "The Advisory Circle"], ["p", "名家寄语", "名家寄语", "Words from the Advisers"], ["h3", "每日一字", "每日一字", "A Character a Day"], ["p", "卷终请赏字", "卷终请赏字", "The Scroll Ends Here"], ["footer a", "The writing desk", "", "The writing desk"], ["footer a", "Titles of the brush", "", "Titles of the brush"], ["footer a", "The advisory circle", "", "The advisory circle"], ["footer a", "Back to the gate", "", "Back to the gate"], ["footer a", "习字台", "习字台", ""], ["footer a", "雅号", "雅号", ""], ["footer a", "名家长廊", "名家长廊", ""], ["footer a", "入宫", "入宫", ""], ["section", "识字", "识字", ""], ["section", "词语", "词语", ""], ["section", "名句", "名句", ""]];
+var ZH={"Skip to the writing desk": "跳到习字台", "begin typing": "开始输入", "Play the music": "播放音乐", "Pause the music": "暂停音乐", "Experience Chinese culture, without leaving home.": "无需走出家门，就能感悟中国文化", "Learn to type Chinese to the sound of the keyboard.": "在键盘声中，学会打出中文。", "— and the characters": "——汉字", "write themselves. Each one arrives with its pinyin, its meaning, its voice, and a note on where it came from.": "便自己写出来。每个字都带着拼音、释义、读音，和它的来历。", "Start": "开始", "Here": "从这里", "Example: typing the letters g u g o n g produces the characters 故宫, the Forbidden City.": "示例：敲入字母 g u g o n g，便得到汉字「故宫」——紫禁城。", "you type": "你输入", "it writes": "它写下", "Candidates appear here as you type": "输入拼音，候选字会出现在这里", "Characters": "", "Words": "", "Classics": "", "cards ·": "张 ·", "Single characters and the pictures inside them": "单字，以及字里藏的图画", "Palace treasures and everyday phrases": "宫廷珍宝与日常词语", "Lines of poetry, calligraphy and scripture": "诗词、书法与经卷", "The writing desk": "动手写一写", "Read the pinyin above each character and type those letters on any keyboard. The built-in input method finds the character and sets it down for you.": "看着每个字上方的拼音，在任何键盘上敲出那些字母。自带输入法会找到汉字，把它请到纸上。", "Titles of the brush": "金榜题名", "For thirteen centuries China chose its officials by written examination. Your speed and accuracy are read against that ladder — from a newcomer at the gate to Grand Secretary of the Wenyuan Pavilion, the imperial library.": "十三个世纪里，中国以笔试选拔官员。你的速度与准确，会被放在这架梯子上衡量——从初入门墙的童生，一直到文渊阁大学士，帝国的文渊。", "Speed": "速度", "wpm": "字/分", "Accuracy": "准确率", "Young candidate, admitted to sit the examinations": "初入仕途的年轻考生", "Cultivated talent — passed at county level": "秀才——县试及格", "Recommended man — passed at provincial level": "举人——乡试及格", "Presented scholar — passed in the capital": "进士——会试及格", "Member of the imperial academy of letters": "翰林院成员", "The highest scholar-official at court": "朝中最高的文臣", "Speed counts five correct keystrokes as one word, the usual typing measure; pauses longer than two seconds are treated as reading and left out. Titles, once conferred, are kept on this device.": "速度按五个正确击键计一字词，与通常打字计量相同；停顿超过两秒视为阅读，不计入。称号一经授予，便保存在本机。", "The advisory circle": "翰林雅集", "Four ways of looking at a character — a Palace Museum researcher, a thangka collector, a calligrapher and a master of ink painting — unrolled as a handscroll, with one character to study each day.": "四种看待汉字的眼光——故宫研究员、唐卡收藏家、书法家与国画大师——如手卷般徐徐展开，每天认一字。", "Words from the advisers. Unroll to the right.": "名家的话。向右徐徐展开。", "A character a day": "一日一字", "middle; centre": "中央；中心", "Shown in clerical script; as printed it is": "此处作隶书；楷体写作", "A banner pole planted through the centre of a space. 中国, the Middle Country, is China.": "一根旗杆插在空间正中。「中国」，即中央之国。", "Practise": "去练一练", "at the desk": "在习字台", "Palace Museum researcher": "", "Court history and objects": "", "Thangka collector": "", "Tibetan Buddhist painting": "", "A thangka is coloured with ground stone and does not fade; a character is built on its strokes and does not lose them. Go slowly — that is how you begin to see.": "唐卡以矿石为色，历久不褪；汉字以笔画为骨，万变不离。慢一点，才看得见。", "Calligrapher": "", "Clerical and regular script": "", "First seek balance, then pursue daring — so the old treatise on calligraphy teaches. The keyboard is no different: accuracy first, speed after.": "先求平正，后追险绝——这是古代书论的教诲。键盘也一样：先准，再快。", "Master of ink painting": "", "Blue-green landscape": "", "The blank silk is not empty; it is where the landscape breathes. A language is the same: meaning arrives in the pauses.": "留白不是空，是山水呼吸的地方。语言也一样：停顿之处，意思才生。", "The scroll ends here. The characters are waiting at the desk.": "卷终请赏字。汉字正在案上等你。", "Back to the desk": "回到习字台", "A place to learn the Chinese keyboard slowly, one character at a time, in good company.": "一个慢慢学中文键盘的地方，一次一字，好伙伴相伴。", "Back to the gate": "回到宫门", "The homepage title is set in 朝华标题 B. Practice text is set in Noto Serif SC, English in Cormorant Garamond, and tone-marked pinyin in Merriweather.": "首页标题使用朝华标题 B。练习文本用 Noto Serif SC，英文用 Cormorant Garamond，带声调拼音用 Merriweather。", "The landscape at the top of the page is a new illustration in the blue-green manner, made for this site. It is not an object from any museum collection. The design is by Shuimo Studio.": "页首山水是本站新绘的青绿山水，并非任何博物馆藏品。设计由 Shuimo Studio 完成。", "All speech is from Azure.": "全部语音由 Azure 提供。", "Every character, like every object in the collection, has a provenance. Learn to read 宫 and you have already pushed open the first gate.": "一字一器，皆有来处。认得「宫」字，便已推开了第一道门。", "Type the sounds you see —": "照见读音，敲下字母——", "Newcomer at the Gate": "", "Hanlin Academician": "", "Grand Secretary of the Wenyuan Pavilion": "", "A first glimpse through the doorway": "门墙前的第一眼", "Where everyone begins": "人人起步之处", }, EN={"字 / min": "chars / min"}, SC=[["h2", "习字台", "习字台", "The Writing Desk"], ["h2", "雅号", "雅号", "Titles of the Brush"], ["h2", "名家长廊", "名家长廊", "The Advisory Circle"], ["p", "名家寄语", "名家寄语", "Words from the Advisers"], ["h3", "每日一字", "每日一字", "A Character a Day"], ["p", "卷终请赏字", "卷终请赏字", "The Scroll Ends Here"], ["footer a", "The writing desk", "", "The writing desk"], ["footer a", "Titles of the brush", "", "Titles of the brush"], ["footer a", "The advisory circle", "", "The advisory circle"], ["footer a", "Back to the gate", "", "Back to the gate"], ["footer a", "Contact", "", "Contact"], ["footer a", "习字台", "习字台", ""], ["footer a", "雅号", "雅号", ""], ["footer a", "名家长廊", "名家长廊", ""], ["footer a", "入宫", "入宫", ""], ["footer a", "来信", "来信", ""], ["section", "识字", "识字", ""], ["section", "词语", "词语", ""], ["section", "名句", "名句", ""]];
 var RXZ=[
  [/^(\d+) wpm$/,function(m){return m[1]+' 字/分'}],
  [/^% accurate$/,function(){return '% 准确率'}],

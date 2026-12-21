@@ -59,7 +59,7 @@
     var sec = practiceSection();
     var scope = sec || document.body;
     var txt = scope.textContent || "";
-    var mNo = txt.match(/No\.\s*(\d+)/);
+    var mNo = txt.match(/(?:No.?|号)\s*(\d+)/);
     if (mNo) pos = +mNo[1];
     var mGuan = txt.match(/第\s*([0-9]+|[一二两三四五六七八九十]+)\s*关/);
     if (mGuan) level = cnNum(mGuan[1]);
@@ -351,9 +351,11 @@
       if (ime) {
         ime.target = toks;
         ime.reset();
+        ime.sectionLast = (c.pos > 0 && c.pos % 10 === 0);
       } else {
         mountIme();
         ime.target = toks;
+        ime.sectionLast = (c.pos > 0 && c.pos % 10 === 0);
         ime.render();
       }
     }
@@ -410,7 +412,7 @@
 
   /* styles */
   var css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = "./ime/ime.css";
+  css.rel = "stylesheet"; css.href = "./ime/ime.css?v=20261220";
   document.head.appendChild(css);
 
   setInterval(detect, 400);

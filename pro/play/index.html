@@ -218,7 +218,7 @@ main{position:relative;z-index:10;flex:1;display:flex;align-items:center;justify
 .chartabs button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line2);background:var(--surface2);cursor:pointer;font-size:13px;color:var(--fg2)}
 .chartabs button.on{border-color:var(--gold);color:var(--hl);background:var(--chip2)}
 .syl{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line2)}
-.syl .py{font-family:var(--mono);font-size:27px;font-weight:700;color:var(--hl);letter-spacing:.02em}
+.syl .py{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--hl);letter-spacing:.02em}
 .syl .tn{font-size:12px;font-weight:500;padding:5px 7px;border-radius:6px;background:color-mix(in srgb,var(--lapis) 20%,transparent);color:var(--lapis);border:1px solid color-mix(in srgb,var(--lapis) 50%,transparent);line-height:1.25;text-align:center}
 .contour{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .contour svg{display:block}
@@ -226,7 +226,7 @@ main{position:relative;z-index:10;flex:1;display:flex;align-items:center;justify
 .ifs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .if{padding:9px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2)}
 .if .k{font-family:var(--courier);font-size:12px;color:var(--fg3);font-weight:400}
-.if .v{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--lapis);margin:4px 0 2px}
+.if .v{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--lapis);margin:4px 0 2px}
 .if .d{font-size:11.5px;color:var(--fg2)}
 .tip{font-size:11.5px;line-height:1.75;color:var(--fg2)}.tip b{color:var(--lapis)}
 /* 中栏 */
@@ -942,6 +942,8 @@ img.ub-av{display:block}
 .rv-boxes b{display:block;font-family:var(--mono);font-size:17px;color:var(--hl)}.rv-boxes span{font-family:var(--courier);font-size:10.5px;color:var(--fg3)}
 /* 新手引导 */
 .onboard{max-width:560px!important;padding:30px 30px 26px!important;position:relative}
+#onboard-modal .mbox{overflow-y:auto}
+@media (max-height:560px){#onboard-modal{align-items:flex-start}#onboard-modal .mbox{max-height:calc(100dvh - 16px)!important}}
 .ob-x{position:absolute;top:14px;right:14px}
 .ob-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}.ob-dots i{width:26px;height:4px;border-radius:2px;background:var(--line2)}.ob-dots i.on{background:var(--gold)}
 .ob-step h3{font-family:var(--courier);font-size:22px;color:var(--hl);margin:6px 0 10px;text-align:center;font-weight:700}
@@ -2856,7 +2858,7 @@ function shareRecord(k){const u=typeof getUser==="function"&&getUser(),rec={user
 /* =================================================================
    F · 打字核心
    ================================================================= */
-let tier=LS.get("zw.tier","single"),lesson=LS.get("zw.lesson",1);
+let tier="single",lesson=1;
 if(!CUR[tier])tier="single";if(!CUR[tier][lesson])lesson=1;
 let wordList=CUR[tier][lesson],idx=0,buf="",good=0,strokes=0,charsDone=0,t0=null,busy=false,cdTimer=null,focusChar=null;
 const completed=LS.get("zw.done",{});
@@ -3175,7 +3177,7 @@ function unlockGo(){const id=unlockId,p=UNLOCK_PRICE[id];if(!id||CR.bal<p)return
 function switchTier(t,e){
   if(e)e.stopPropagation();tier=t;
   document.querySelectorAll(".tier").forEach(b=>b.classList.toggle("on",b.dataset.tier===t));
-  selectLesson(lesson,true);
+  selectLesson(1,true);
   closeDrops();$("lessonPop").classList.remove("hidden");
   const on=$("lessons").querySelector(".on");if(on)on.scrollIntoView({block:"nearest"});
 }
@@ -3385,10 +3387,8 @@ function gamRetry(){GAM.bannerOff=false;relay.check();setTimeout(()=>{renderGamS
    ================================================================= */
 const AV_CHARS=["学","文","墨","雅","竹","梅","兰","菊","山","月"];
 const getUser=()=>LS.get("zw.user",null),isLogged=()=>LS.get("zw.session",false)&&!!getUser();
-function sha256(ascii){function rightRotate(value,amount){return(value>>>amount)|(value<<(32-amount))}var mathPow=Math.pow;var result='';var words=[],asciiBitLength=ascii.length*8;var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];var primeCounter=k.length,isComposite={};for(var candidate=2;primeCounter<64;candidate++){if(!isComposite[candidate]){for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;hash[primeCounter]=(mathPow(candidate,0.5)*4294967296)|0;k[primeCounter++]=(mathPow(candidate,1/3)*4294967296)|0;}}ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(var i=0;i<ascii.length;i++){var j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8;}words[words.length]=(asciiBitLength/4294967296)|0;words[words.length]=asciiBitLength;for(var j=0;j<words.length;){var w=words.slice(j,j+=16),oldHash=hash;hash=hash.slice(0,8);for(var i=0;i<64;i++){var w15=w[i-15],w2=w[i-2];var a=hash[0],e=hash[4];var temp1=hash[7]+(rightRotate(e,6)^rightRotate(e,11)^rightRotate(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rightRotate(w15,7)^rightRotate(w15,18)^(w15>>>3))+w[i-7]+(rightRotate(w2,17)^rightRotate(w2,19)^(w2>>>10)))|0);var temp2=(rightRotate(a,2)^rightRotate(a,13)^rightRotate(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(temp1+temp2)|0].concat(hash);hash[4]=(hash[4]+temp1)|0;}for(var i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;}for(var i=0;i<8;i++){for(var j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16);}}return result;}
-const hashPw=s=>'s256:'+sha256(unescape(encodeURIComponent(String(s))));
-function hashPwDjb2(s){let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return'h'+h.toString(36);}
-function pwMatches(input,stored){if(!stored)return false;if(stored===input)return true;if(String(stored).slice(0,5)==='s256:')return stored===hashPw(input);const h=hashPwDjb2(input);return stored===h||stored===h.slice(1);}
+const hashPw=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))|0;return(h>>>0).toString(36);};
+function pwMatches(input,stored){if(!stored)return false;const h=hashPw(input);return stored===input||stored===h||stored==="h"+h;}
 let authTab="login",regAv="学",pwShow=false;
 function avatarHTML(u,cls){return u&&u.photo?`<img class="${cls||""}" src="${esc(u.photo)}" alt="">`:`<span class="${cls||""}" style="font-family:var(--brush);color:var(--gold)">${esc((u&&u.avatar)||"学")}</span>`;}
 function renderUser(){const u=getUser();$("userBtn").innerHTML=isLogged()?avatarHTML(u,"ub-av"):I("user-round");$("userBtn").title=isLogged()?"Profile: "+u.nick:"Sign in";
@@ -3428,7 +3428,6 @@ function authSubmit(){
     const u=getUser(),id=$("aEmail").value.trim();
     if(!u){toast("No account on this device yet — please create one","warn");authTab="register";renderAuth();return;}
     if((id!==u.nick&&id!==u.email)||!pwMatches(pw,u.pw)){toast("Nickname/email or password is incorrect","err");$("aPw").parentNode.classList.add("shake");return;}
-    if(String(u.pw).slice(0,5)!=='s256:'){u.pw=hashPw(pw);LS.set("zw.user",u);}
     LS.set("zw.session",true);toast("Welcome back, "+u.nick);
   }
   renderUser();renderRanks();lbSubmit(LS.get("zw.chalBest",0));closeModal("auth-modal");setTimeout(()=>{renderAcct();openModal("account-modal");},250);
@@ -4762,6 +4761,7 @@ function obOpen() { obGo(0); openModal("onboard-modal"); }
 function obGo(n) {
   obStep = n;
   document.querySelectorAll("#onboard-modal .ob-step").forEach((s) => s.classList.toggle("hidden", +s.dataset.s !== n));
+  const _obBox = document.querySelector("#onboard-modal .mbox"); if (_obBox) _obBox.scrollTop = 0;
   document.querySelectorAll("#obDots i").forEach((d, i) => d.classList.toggle("on", i <= n));
   if (n === 1) { obRenderLetters(""); $("obInput").value = ""; $("obNext1").textContent = "Skip"; setTimeout(() => { $("obInput").focus(); speak("female", "你好"); }, 200); }
   icons();
@@ -4909,9 +4909,6 @@ function extrasInit() {
   if (LS.get("hanzi_native_lang", "EN") === "ZH") setZhUI(true);
   renderDaily(); renderToneToggle(); renderRewards();
   if (!LS.get("zw.onboarded", false)) setTimeout(obOpen, 500);
-  else if (LS.get("zw.lastVisit", "") !== dayKey()) {
-    setTimeout(() => toast(`Welcome back! Continuing ${TIER_NAME[tier]} · Level ${lesson} · ${lvEn(tier, lesson)}`), 900);
-  }
   LS.set("zw.lastVisit", dayKey());
 }
 /* 听写 / 听力 / 方言 / 发音 答对也算进每日目标 */

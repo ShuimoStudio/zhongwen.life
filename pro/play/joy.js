@@ -86,7 +86,7 @@ function toast(msg,kind){try{
   d.style.cssText="position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:2147483600;padding:10px 18px;border-radius:12px;background:rgba(24,18,10,.92);color:#f5ead0;font:600 14px/1.4 system-ui;box-shadow:0 8px 30px rgba(0,0,0,.35);animation:zwjTin .3s ease";
   d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.style.opacity="0";d.style.transition="opacity .4s";setTimeout(function(){d.remove()},400)},2600)}
 function overlay(html){var w=document.createElement("div");w.className="zwj-ov";
-  w.style.cssText="position:fixed;inset:0;z-index:550;display:flex;align-items:center;justify-content:center;background:rgba(15,10,5,.55);backdrop-filter:blur(4px);animation:zwjFin .25s ease";
+  w.style.cssText="position:fixed;inset:0;z-index:2300;display:flex;align-items:center;justify-content:center;background:rgba(15,10,5,.55);backdrop-filter:blur(4px);animation:zwjFin .25s ease";
   w.innerHTML='<div class="zwj-card" style="position:relative;width:min(420px,92vw);max-height:86vh;overflow:auto;border-radius:20px;background:linear-gradient(160deg,#fbf5e6,#f1e6cf);color:#3a2d1c;padding:26px 24px;box-shadow:0 24px 80px rgba(0,0,0,.45);font-family:Georgia,\'Songti SC\',serif"></div>';
   w.querySelector(".zwj-card").innerHTML=html;
   w.addEventListener("click",function(e){if(e.target===w)close()});
@@ -99,7 +99,15 @@ var TIERS=[{k:"dixia",w:50,amt:2,nm:"下下签",en2:"Lowest"},{k:"zhong",w:30,am
 function drawTier(){var r=Math.random()*100,acc=0;
   for(var i=0;i<TIERS.length;i++){acc+=TIERS[i].w;if(r<acc)return TIERS[i]}return TIERS[0]}
 function chest(reason,big){
-  if(document.querySelector(".zwj-ov"))return null;
+  /* 若已有摇签/机缘浮层开着，别悄悄丢掉这次奖励：等它关了再补弹（最多等 30 秒） */
+  if(document.querySelector(".zwj-ov")){
+    var tries=0;
+    var iv=setInterval(function(){
+      if(!document.querySelector(".zwj-ov")){clearInterval(iv);chest(reason,big);}
+      else if(++tries>=30){clearInterval(iv);}
+    },1000);
+    return null;
+  }
   var t=big?{k:"zhuang",w:5,amt:50,nm:"状元签",en2:"Top"}:drawTier();
   var got=earn(t.amt,"chest",T("摇签 · ","Fortune · ")+T(t.nm,t.en2));
   bump("chest_"+t.k,1);bump("chestAny",1);if(t.k==="zhuang")track("jackpot");

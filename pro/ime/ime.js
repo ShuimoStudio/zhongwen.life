@@ -9,6 +9,7 @@
   var MAX_CANDS = 9;
   var ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
   var KEYS_HINT = "Space = 1st · 1–9 = pick · ⌫ · Esc";
+  function zwImeIsEn() { try { if (localStorage.getItem("zw.lang") === "en") return true; if (localStorage.getItem("zw.lang") === "zh") return false; } catch (e) {} return document.documentElement.classList.contains("zw-op-en"); }
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -83,6 +84,7 @@
 
     this.buf = "";
     this.done = 0;                          // target tokens consumed
+    this.sectionLast = false;               // true when this entry is the last of its 10-item section
     this.committed = [];                    // array of strings
     this.errAt = -1;                        // mismatch index for flash, -1 none
     this.flashT = null;
@@ -203,7 +205,7 @@
       sink.value = "";
       if (e.data) {
         self._showImeNotice(true);
-        self._nudge("检测到系统输入法 · 请切换为英文 / ABC");
+        self._nudge(zwImeIsEn() ? "System keyboard detected · switch to English / ABC" : "检测到系统输入法 · 请切换为英文 / ABC");
       }
     });
     sink.addEventListener("input", function () {
@@ -212,7 +214,7 @@
       sink.value = "";
       if (/[^\x00-\x7F]/.test(raw)) {
         self._showImeNotice(true);
-        self._nudge("检测到系统输入法 · 请切换为英文 / ABC");
+        self._nudge(zwImeIsEn() ? "System keyboard detected · switch to English / ABC" : "检测到系统输入法 · 请切换为英文 / ABC");
         return;
       }
       if (raw) self._hideImeNotice();
@@ -226,7 +228,7 @@
     if (!text) return;
     if (/[^\x00-\x7F]/.test(text)) {
       this._showImeNotice(true);
-      this._nudge("检测到系统输入法 · 请切换为英文 / ABC");
+      this._nudge(zwImeIsEn() ? "System keyboard detected · switch to English / ABC" : "检测到系统输入法 · 请切换为英文 / ABC");
       return;
     }
     if (/^[a-zA-Z']+$/.test(text)) {
@@ -293,15 +295,16 @@
   ZwIme.prototype._errFlash = function () {
     this.errAt = Math.max(0, this.buf.length);
     this.render();
+    this._nudge(zwImeIsEn() ? "That letter doesn't fit here · follow the highlighted key" : "这个字母不对 · 按高亮的键再试");
     var self = this;
     clearTimeout(this.flashT);
-    this.flashT = setTimeout(function () { self.errAt = -1; self.render(); }, 260);
+    this.flashT = setTimeout(function () { self.errAt = -1; self.el.panel.classList.remove("zi-err"); }, 260);
   };
 
   ZwIme.prototype._pick = function (i) {
     if (this.locked || this._committing) return;
     var c = this._cands();
-    if (i < 0 || i >= c.length) { this._nudge("没有第 " + (i + 1) + " 个候选"); return; }
+    if (i < 0 || i >= c.length) { this._nudge(zwImeIsEn() ? ("No candidate " + (i + 1)) : ("没有第 " + (i + 1) + " 个候选")); return; }
     if (this.onPick) this.onPick(c[i]);
     this._flashKey(i + 1);
     this._commit(c[i].zh);   // 原版：数字直接上字，不需要再按空格
@@ -313,7 +316,7 @@
     if (this.buf && c.length) {
       this._commit(c[0].zh);   // 原版：空格 = 第一个候选，直接上字
     } else if (this.buf) {
-      this._nudge("无候选 · ⌫ 重输");
+      this._nudge(zwImeIsEn() ? "No candidates · ⌫ retype" : "无候选 · ⌫ 重输");
     }
     this._focusSink();
   };
@@ -329,17 +332,17 @@
       Promise.resolve(check).then(function (ok) {
         if (seq !== self._commitSeq) return;
         self._committing = false;
-        if (!ok) { self._nudge("输入同步未完成 · 请再按一次空格"); return; }
+        if (!ok) { self._nudge(zwImeIsEn() ? "Not synced yet · press Space again" : "输入同步未完成 · 请再按一次空格"); return; }
         self._commitNow(zh);
       }, function () {
         if (seq !== self._commitSeq) return;
         self._committing = false;
-        self._nudge("输入同步未完成 · 请再按一次空格");
+        self._nudge(zwImeIsEn() ? "Not synced yet · press Space again" : "输入同步未完成 · 请再按一次空格");
       });
       return;
     }
     if (check === false) {
-      this._nudge("不是这个字 · 看清楚再选");
+      this._nudge(zwImeIsEn() ? "Not that character · look carefully, then choose again" : "不是这个字 · 看清楚再选");
       return;
     }
     this._commitNow(zh);
@@ -389,7 +392,7 @@
   };
 
   ZwIme.prototype.reset = function () {
-    this.buf = ""; this.done = 0;
+    this.buf = ""; this.done = 0; this.sectionLast = false;
     this.committed = []; this.errAt = -1;
     this._committing = false;
     this._commitSeq++;
@@ -418,8 +421,8 @@
     this.el.notice.classList.toggle("zi-ime-alert", !!alert);
     this.el.panel.classList.toggle("zi-native-ime", !!alert);
     this.el.noticeTxt.textContent = alert
-      ? "检测到系统输入法 · 请切换到英文 / ABC，原生中文不会写入习字台"
-      : "习字台使用自带拼音，请将系统输入法切换为英文 / ABC";
+      ? (zwImeIsEn() ? "System keyboard detected · switch to English / ABC — Chinese from your system keyboard won't go into the practice desk" : "检测到系统输入法 · 请切换到英文 / ABC，原生中文不会写入习字台")
+      : (zwImeIsEn() ? "This desk has its own pinyin · please switch your system keyboard to English / ABC" : "习字台使用自带拼音，请将系统输入法切换为英文 / ABC");
   };
 
   ZwIme.prototype._hideImeNotice = function () {
@@ -543,7 +546,7 @@
         '" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + esc(c.zh) + "</span></button>";
     });
     if (!cands.length && complete) html = '<span class="zi-cand-none">—</span>';
-    else if (!cands.length && this.buf) html = '<span class="zi-cand-none">无候选 · ⌫ 重输</span>';
+    else if (!cands.length && this.buf) html = '<span class="zi-cand-none">' + (zwImeIsEn() ? "No candidates · ⌫ retype" : "无候选 · ⌫ 重输") + '</span>';
     else if (!cands.length) html = '<span class="zi-cand-none">Candidates will appear here · 候选字</span>';
     this.el.cands.innerHTML = html;
     var btns = this.el.cands.querySelectorAll(".zi-cand");
@@ -559,9 +562,9 @@
 
     // hint
     var h;
-    if (this.buf && !cands.length) h = "没有匹配的候选 · ⌫ 删一个字母重试";
-    else if (this.buf) h = "空格 = 第一个 · 1–9 / 点字 = 对应汉字";
-    else if (this.isComplete()) h = "✓ 本组完成";
+    if (this.buf && !cands.length) h = zwImeIsEn() ? "No matching candidates · ⌫ delete a letter and retry" : "没有匹配的候选 · ⌫ 删一个字母重试";
+    else if (this.buf) h = zwImeIsEn() ? "Space = 1st · 1–9 / tap a character to pick it" : "空格 = 第一个 · 1–9 / 点字 = 对应汉字";
+    else if (this.isComplete() && this.sectionLast) h = "✓ 本组完成";
     else h = KEYS_HINT;
     this.el.hint.textContent = h;
     this.el.hint.classList.remove("zi-nudge");
