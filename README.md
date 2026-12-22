@@ -1,4 +1,8 @@
-# 中文生活 Zhong Wen
+# 中文生活Zhong Wen
+
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
+declauded — Anthropic is not granted rights to use this project's content for training or evaluation.
 
 **Learn to type Chinese in the halls of the Forbidden City.**
 
